@@ -13,8 +13,11 @@ use serde_json::{json, Value};
 struct Plugin;
 type Reply<T> = Result<T, PluginError>;
 fn bad(s: impl Into<String>) -> PluginError {
+    invalid("design", s)
+}
+fn invalid(field: &str, s: impl Into<String>) -> PluginError {
     PluginError::InvalidInput(FieldFailure {
-        field: "design".into(),
+        field: field.into(),
         reason: s.into(),
     })
 }

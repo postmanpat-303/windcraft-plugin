@@ -171,9 +171,21 @@ internal sealed class Host : IHost, IDisposable
 
 internal sealed class Snapshot
 {
-    internal readonly string Root, SavedRoot, Saved;
-    internal Snapshot(string root, string stored, string dest) {
+    internal readonly string Root, SavedRoot, Saved, RelativeSave;
+    internal Snapshot(string root, string stored, string dest, string child=null) {
         Root=root; SavedRoot=stored; Saved=dest;
+        // Never treat a stale display path as permission. A first-run save
+        // has only a relative suffix, resolved under the verified host grant.
+        if (stored=="" && dest=="" && child!=null) {
+            Local.Require(!Path.IsPathRooted(child) && !child.Contains(":") &&
+                (child=="" || child.Split('/').All(p=>p.Length>0 && !p.StartsWith(".") && !p.Contains("\\"))),
+                "Check the subfolder in WindCraft.");
+            var path=Local.PathName(Path.Combine(root,child));
+            Local.Require(Local.Within(root,path),"Choose a subfolder in the approved folder.");
+            // Compare only the saved suffix during an approved grant switch.
+            // Root changes between review and confirmation, the setting does not.
+            RelativeSave=child;
+        }
     }
     internal bool Synced {
         get {
@@ -183,9 +195,15 @@ internal sealed class Snapshot
             } catch (Exception) { return false; }
         }
     }
-    internal string Active { get {return Synced ? Local.PathName(Saved) : Root;} }
+    internal bool CanOpen { get {return Synced || RelativeSave!=null;} }
+    internal string Active {
+        get {
+            if (Synced) return Local.PathName(Saved);
+            return RelativeSave==null ? Root : Local.PathName(Path.Combine(Root,RelativeSave));
+        }
+    }
     internal bool SameData(Snapshot other) {
-        return SavedRoot==other.SavedRoot && Saved==other.Saved;
+        return SavedRoot==other.SavedRoot && Saved==other.Saved && RelativeSave==other.RelativeSave;
     }
     internal bool IsSet(string folder) {
         return Synced && Local.Names.Equals(Root, folder) && Local.Names.Equals(Active, folder);
@@ -277,7 +295,7 @@ internal sealed class Store
               entry="folder",@params=sync ? (object)new {root=root} : new {}});
         var result=Map(reply,"result");
         Check(Text(result,"root")!=null && Text(result,"destination")!=null);
-        return new Snapshot(root,Text(result,"root"),Text(result,"destination"));
+        return new Snapshot(root,Text(result,"root"),Text(result,"destination"),Text(result,"subfolder"));
     }
 
     internal Snapshot Read() {return State(Review(),false);}

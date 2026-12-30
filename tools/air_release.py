@@ -7,7 +7,7 @@ from manifest import ROOT, PACKAGE, make, eq, no, all_of, STYLES
 WORK=ROOT/'work'
 TARGET=WORK/'u1-release'/'windcraft'
 ART=WORK/'air-art'
-VERSION='2.4.1'
+VERSION='2.4.2'
 SLICERS=json.loads((ROOT/'src/u1/slicers.json').read_text(encoding='utf-8'))
 OUT=ROOT/'dist'/f'WindCraft-{VERSION}.zip'
 SAVE_AS=ROOT/'dist'/f'WindCraft-Save-As-{VERSION}.zip'
@@ -47,6 +47,11 @@ def save_entry(choose=False):
     fields={
       **slicer_fields(),
       'current':information('Windmill'),
+      'save_to':dict(type='string',title='Save to',default='approved',
+           oneOf=[dict(const='approved',title='Approved folder'),dict(const='subfolder',title='Subfolder')],
+           description='Use the plates folder chosen during installation or a subfolder inside it.'),
+      'subfolder':{'type':'string','title':'Subfolder','maxLength':160,VISIBLE:eq('save_to','subfolder'),
+           'description':'Type a name such as Garden or Garden/Blue. WindCraft will create missing subfolders.'},
       'destination':dict(type='string',title='Save to',format='directory',maxLength=760,
            description='Browse for a subfolder or paste its full path. For another folder, use File → Export → Additional Formats → WindCraft plates.'),
       'scope':dict(type='string',title='Parts',default='all',oneOf=[
@@ -74,6 +79,8 @@ def save_entry(choose=False):
             'x-solidcraft-submit-label':'Save plates','x-solidcraft-field-order':'declared',
             'x-solidcraft-preview':False,'additionalProperties':False,'properties':fields}
     if choose:
+        fields.pop('save_to')
+        fields.pop('subfolder')
         fields.pop('destination')
         fields['name']['description']='Optional. Choose a different name to keep both copies in the same folder.'
         schema.pop('x-solidcraft-submit-label')
@@ -214,6 +221,11 @@ def run(test=True,choose=False):
     refs=set()
     for entry in m['runtime']['entries']:
         for field in entry['input_schema']['properties'].values():
+            # SolidCraft's desktop form rejects unrecognised keywords even
+            # when the CLI accepts the schema. Catch accidental VISIBLE=...
+            # literals from Python dict() before shipping a disabled button.
+            if any(key.isupper() for key in field):
+                raise ValueError(f'Unsupported desktop field keyword in {field.get("title")}')
             for option in field.get('oneOf',[]):
                 for key in (IMAGE,'x-solidcraft-swatch'):
                     if key in option: refs.add(option[key])

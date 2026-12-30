@@ -54,7 +54,7 @@ internal static class Desktop
 
     internal static string Latest(Snapshot info)
     {
-        Local.Require(info.Synced,"Open Change WindCraft folder and confirm the current folder before opening a project.");
+        Local.Require(info.CanOpen,"Save a project with Export plates first, or confirm your folder in Change WindCraft folder.");
         var root=Local.Folder(info.Active);
         var candidates=new DirectoryInfo(root).EnumerateFiles("WindCraft - *.3mf",SearchOption.TopDirectoryOnly)
             .Where(f=>(f.Attributes & (FileAttributes.ReparsePoint|FileAttributes.Hidden|FileAttributes.System))==0
@@ -105,7 +105,7 @@ internal static class Desktop
             using (var client=new Host(args[2],args[1])) {
                 var store=new Store(client,ZipPath);
                 var state=store.Read();
-                string latest=state.Synced ? Latest(state) : null;
+                string latest=state.CanOpen ? Latest(state) : null;
                 CheckResult(new {root=state.Root,destination=state.Active,
                     synced=state.Synced,latest=latest,archive=store.Available});
                 return 0;
@@ -243,7 +243,7 @@ internal sealed class Picker : Form
     void EnableActions() {
         target.Enabled=browse.Enabled=!working && info!=null;
         close.Enabled=!working;
-        open.Enabled=!working && info!=null && info.Synced && Directory.Exists(info.Active);
+        open.Enabled=!working && info!=null && info.CanOpen && Directory.Exists(info.Active);
         use.Enabled=!working && info!=null && target.Text.Length!=0;
         if (use.Enabled) try {use.Enabled=!info.IsSet(Local.PathName(target.Text));} catch(Exception){}
         use.BackColor=use.Enabled ? accent : Color.FromArgb(224,231,233);
@@ -286,7 +286,8 @@ internal sealed class Picker : Form
         current.Text=info.Active;
         target.Text=info.Root;
         string note=changed ? "Saved. Close and reopen Export plates in SolidCraft to see this location."
-            : !info.Synced ? "Choose Use this folder to confirm the location already approved in SolidCraft."
+            : info.RelativeSave!=null ? "Open shows your current saves. Use this folder switches future saves to the approved folder below and enables Browse in Export plates."
+            : !info.Synced ? "Choose Use this folder to show the full path and enable Browse in Export plates."
             : !store.Available ? Store.Missing
             : "Choose a local folder for future saves. WindCraft gets write access only there and in its subfolders. Your existing projects stay in place.";
         Busy(false,note);

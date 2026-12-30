@@ -1,6 +1,6 @@
 """Noninteractive Windows integration tests, isolated from the installed plugin and its settings.
 
-python tests/folder_picker.py --zip <WindCraft-2.4.1.zip> --archive <sha256> --approval <approval> --cli <solidcraft-cli.exe>
+python tests/folder_picker.py --zip <WindCraft-2.4.2.zip> --archive <sha256> --approval <approval> --cli <solidcraft-cli.exe>
 """
 import argparse
 import hashlib
@@ -110,12 +110,27 @@ def tests(out,args):
                                      input_folder=False,net=False)
     assert request(('plugin.install',pkg))[0]['installed']
     status(start,valid=False)
+    # Quick saves and the two shortcuts must agree before the user ever
+    # confirms an absolute display path with Change WindCraft folder.
+    for mode,suffix in [('approved',''),('subfolder','Web/Blue')]:
+        params={'save_to':mode}
+        if suffix: params['subfolder']=suffix
+        result=request(call('air',style='web'),call('plates',**params))[1]['result']
+        expected=start/suffix
+        latest=expected/result['file']
+        assert result['destination'] is None and result['subfolder']==suffix
+        assert request(call('folder'))[0]['result']==dict(root='',destination='',subfolder=suffix)
+        assert verify(latest) and (expected/result['workshop']).is_file()
+        status(expected,latest,valid=False)
+    check('rollback')
+    status(expected,latest,valid=False)
     check('sync')
     check('same')
-    status(start)
+    root_latest=next(start.glob('WindCraft - *.3mf'))
+    status(start,root_latest)
     check('reject')
     check('rollback')
-    status(start)
+    status(start,root_latest)
     original=save(start,'sunflower')
     before=verify(original)
     check('move')

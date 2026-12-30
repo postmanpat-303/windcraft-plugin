@@ -266,7 +266,7 @@ dependencies = [
 
 [[package]]
 name = "windcraft"
-version = "2.4.1"
+version = "2.4.2"
 dependencies = [
  "crc32fast",
  "miniz_oxide",

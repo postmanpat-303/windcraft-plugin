@@ -2,7 +2,7 @@
 
 Design a printable windmill with one rotor or two layers that turn in opposite directions. Preview the motion in WindCraft Studio, build the assembly in SolidCraft or go straight to the slicer.
 
-**[Open in SolidCraft Workshop](https://workshop.solidcraft.io/plugin/mrgreen/windcraft)** · **[Download the plugin · v2.4.1](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.1/windcraft-2.4.1.zip)** · [Standalone Studio](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.1/WindCraft-Studio.html) · [Complete kit with animated guide](https://github.com/postmanpat-303/windcraft-plugin/releases/download/kit-2.4.1/WindCraft-Complete-Kit-2.4.1.zip) · [All 15 designs](gallery/README.md) · [Assembly videos](ASSEMBLY.md)
+**[Open in SolidCraft Workshop](https://workshop.solidcraft.io/plugin/mrgreen/windcraft)** · **[Download the plugin · v2.4.2](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/windcraft-2.4.2.zip)** · [Standalone Studio](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/WindCraft-Studio.html) · [Complete kit with animated guide](https://github.com/postmanpat-303/windcraft-plugin/releases/download/kit-2.4.2/WindCraft-Complete-Kit-2.4.2.zip) · [All 15 designs](gallery/README.md) · [Assembly videos](ASSEMBLY.md)
 
 [![WindCraft with a golden double sunflower, a turquoise loop spinner and a berry rose](gallery/windcraft.png)](gallery/README.md)
 
@@ -23,13 +23,13 @@ Choose from nine blade patterns and eight palettes. Set 5–20 blades per rotor,
 
 | I want to… | Best place to start |
 | --- | --- |
-| Watch the two layers spin, change their relative speeds or try an optical effect | [Standalone Studio](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.1/WindCraft-Studio.html) in a browser |
+| Watch the two layers spin, change their relative speeds or try an optical effect | [Standalone Studio](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/WindCraft-Studio.html) in a browser |
 | Print on a Snapmaker U1 | Either tool. Studio can save a complete 3MF directly. |
 | Keep editing the settings without CAD | **Save design** in Studio. Open the JSON file in Studio to continue. |
 | Check fit against a part I designed, or reopen a `.sc` assembly | [SolidCraft plugin](https://workshop.solidcraft.io/plugin/mrgreen/windcraft). The recipe and individual mesh parts travel with the CAD document. |
 | Choose Bambu Lab, Creality, Anycubic, OrcaSlicer or Other | **Model → Export plates** in SolidCraft. Choose your actual printer, material and colours in the slicer. |
 
-**For a quick print**, download [Studio](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.1/WindCraft-Studio.html) and open the HTML file in a browser. It works offline without SolidCraft. Check your pole size, choose **Save Snapmaker U1 3MF** and open the file as a project in Snapmaker Orca. For individual meshes and plates, use **Separate STLs & plates**. The optional **Buy me a coffee** link opens a separate website only when you select it.
+**For a quick print**, download [Studio](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/WindCraft-Studio.html) and open the HTML file in a browser. It works offline without SolidCraft. Check your pole size, choose **Save Snapmaker U1 3MF** and open the file as a project in Snapmaker Orca. For individual meshes and plates, use **Separate STLs & plates**. The optional **Buy me a coffee** link opens a separate website only when you select it.
 
 **To move a design into SolidCraft**, select **Copy code** in Studio. In **Model → WindCraft**, set **Start with** to **Load recipe**, paste into **Recipe** and choose **Build or update**.
 
@@ -41,27 +41,35 @@ Keep the generated mesh parts together, unchanged and last in the timeline while
 
 ## Install the SolidCraft plugin
 
-1. With SolidCraft 0.78 or later, select **Open in SolidCraft** on the [Workshop page](https://workshop.solidcraft.io/plugin/mrgreen/windcraft). You can also use **Preferences → Plugins → Install from URL** and paste `postmanpat-303/windcraft-plugin`. Alternatively, download the [WindCraft plugin ZIP](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.1/windcraft-2.4.1.zip) and select **Install plugin**. Leave the ZIP intact.
-2. Review the package. For quick saves, grant `plates` write access to one dedicated folder. Windows users can confirm the location with **Change WindCraft folder.exe** from the [complete kit](https://github.com/postmanpat-303/windcraft-plugin/releases/download/kit-2.4.1/WindCraft-Complete-Kit-2.4.1.zip). Keep the Windows tools beside the two plugin ZIPs.
-3. For a one-off destination, install the [optional Save As companion](https://github.com/postmanpat-303/windcraft-plugin/releases/download/kit-2.4.1/WindCraft-Save-As-2.4.1.zip) using **Install plugin**. It adds **File → Export → Additional Formats → Export WindCraft plates**. Choose a folder or ZIP there.
+1. With SolidCraft 0.78 or later, select **Open in SolidCraft** on the [Workshop page](https://workshop.solidcraft.io/plugin/mrgreen/windcraft). You can also use **Preferences → Plugins → Install from URL** and paste `postmanpat-303/windcraft-plugin`. Alternatively, download the [WindCraft plugin ZIP](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/windcraft-2.4.2.zip) and select **Install plugin**. Leave the ZIP intact.
+2. Grant `plates` write access to a dedicated folder you can find easily, such as **Documents → WindCraft plates**. SolidCraft stores that choice. With this permission, your first quick save works immediately.
+3. For a one-off destination, install the [optional Save As companion](https://github.com/postmanpat-303/windcraft-plugin/releases/download/kit-2.4.2/WindCraft-Save-As-2.4.2.zip) using **Install plugin**. It adds **File → Export → Additional Formats → Export WindCraft plates**. Choose a folder or ZIP there.
 4. Open **Model → WindCraft**. Try **Starter pair → Sun garden**. For a custom design, choose **My design**, enter the pole size and select **Build or update**.
-5. Select **Model → Export plates**. Pick a slicer, check the destination and leave **Save workshop list** selected for a matching shopping list. Try **Fit samples only** before the full kit.
+5. In **Model → Export plates**, choose your slicer and select **Save plates**. Keep **Save workshop list** selected for a matching hardware list. Try **Fit samples only** before the full kit.
+
+### Where do my plates go?
+
+**Approved folder** means the folder you chose during installation. SolidCraft keeps its full path private from the plugin. Choose **Subfolder** and type `Garden/Blue` to create two nested folders there. If a name is blank or invalid, correct it and select **Save plates** again. Failed saves do not use a project number. WindCraft remembers the last successful destination.
+
+On Windows, **Change WindCraft folder.exe** in the [complete kit](https://github.com/postmanpat-303/windcraft-plugin/releases/download/kit-2.4.2/WindCraft-Complete-Kit-2.4.2.zip) shows the current path. Choose **Open** to see your files, or **Use this folder** to confirm a default. Reopen **Export plates** to see the full path and **Browse**. Existing setups with a confirmed path keep that view. Keep the matching ZIPs and Windows tools together.
+
+If SolidCraft reports **permission denied**, open **Preferences → Plugins → Install plugin**, review the same ZIP, choose a dedicated folder for `plates` and grant write access. Reopen **Export plates**. You can also use the optional File exporter to choose a one-off destination.
 
 ## Try it offline
 
-Extract the [complete kit](https://github.com/postmanpat-303/windcraft-plugin/releases/download/kit-2.4.1/WindCraft-Complete-Kit-2.4.1.zip) and open **Start here.html**. Play the 15-design slideshow, copy a recipe or watch the close-ups. The printed axle is the default. No 608 bearings or steel bolt are needed for that version.
+Extract the [complete kit](https://github.com/postmanpat-303/windcraft-plugin/releases/download/kit-2.4.2/WindCraft-Complete-Kit-2.4.2.zip) and open **Start here.html**. Play the 15-design slideshow, copy a recipe or watch the close-ups. The printed axle is the default. No 608 bearings or steel bolt are needed for that version.
 
 ## Pick an axle
 
 | Build | Extra hardware for the double sunflower | Watch | Snapmaker U1 |
 | --- | --- | --- | --- |
-| **A · Printed axle** | Round pole only. Plain hubs, shaft, sleeves and key are printed. | [1:03](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.1/printed-axle.mp4) | [Six plates](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.1/printed-axle-u1.3mf) |
-| **B · Printed 608 shaft** | Round pole and two sealed 608 bearings. Trial for gentle, supervised airflow. | [1:09](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.1/printed-608-shaft.mp4) | [Six plates](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.1/printed-608-shaft-u1.3mf) |
-| **C · Steel axle** | Round pole, two sealed 608 bearings, M8 × 100 mm partly threaded bolt, washer and locknut. | [1:07](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.1/steel-bolt.mp4) | [Six plates](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.1/steel-bolt-u1.3mf) |
+| **A · Printed axle** | Round pole only. Plain hubs, shaft, sleeves and key are printed. | [1:03](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/printed-axle.mp4) | [Six plates](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/printed-axle-u1.3mf) |
+| **B · Printed 608 shaft** | Round pole and two sealed 608 bearings. Trial for gentle, supervised airflow. | [1:09](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/printed-608-shaft.mp4) | [Six plates](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/printed-608-shaft-u1.3mf) |
+| **C · Steel axle** | Round pole, two sealed 608 bearings, M8 × 100 mm partly threaded bolt, washer and locknut. | [1:07](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/steel-bolt.mp4) | [Six plates](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/steel-bolt-u1.3mf) |
 
 All three examples use a **24.3 mm round pole**. A new plugin design starts with a **20 mm** pole. Measure the outside diameter and set your own size before building the mount.
 
-[Watch the full assembly · 2:01](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.1/full-assembly.mp4) · [Interactive cutaway guide](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.1/WindCraft-Assembly.html) · [Hardware checklist](examples/hardware.pdf) · [Editable examples and print times](ASSEMBLY.md)
+[Watch the full assembly · 2:01](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/full-assembly.mp4) · [Interactive cutaway guide](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/WindCraft-Assembly.html) · [Hardware checklist](examples/hardware.pdf) · [Editable examples and print times](ASSEMBLY.md)
 
 ## Print settings
 
@@ -81,6 +89,8 @@ When plugin update checks are enabled, SolidCraft checks this repository for new
 
 ## Project
 
-[Build and test](BUILDING.md) · [Release notes](https://github.com/postmanpat-303/windcraft-plugin/releases/tag/v2.4.1) · [All SolidCraft plugins](https://github.com/postmanpat-303/solidcraft-plugins) · [Report an issue](https://github.com/postmanpat-303/windcraft-plugin/issues)
+[Inspiration and credits](WORKSHOP.md#inspiration-and-credits) · [Third-party notices](THIRD-PARTY-NOTICES.txt)
+
+[Build and test](BUILDING.md) · [Release notes](https://github.com/postmanpat-303/windcraft-plugin/releases/tag/v2.4.2) · [All SolidCraft plugins](https://github.com/postmanpat-303/solidcraft-plugins) · [Report an issue](https://github.com/postmanpat-303/windcraft-plugin/issues)
 
 WindCraft is an independent project by Del (postmanpat). The code and original examples are available under the [MIT licence](LICENSE). See [third-party notices](THIRD-PARTY-NOTICES.txt) for bundled components and acknowledgements.

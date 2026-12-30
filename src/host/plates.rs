@@ -1,11 +1,28 @@
 //! Save only after the user submits the dedicated, preview-disabled entry.
 use super::craft::plugin::{files, log, user_storage};
-use super::{bad, control, json, old_features, PluginError, Reply, Settings, Value};
-use crate::destination::{Location, KEY};
+use super::{bad, control, invalid, json, old_features, PluginError, Reply, Settings, Value};
+use crate::destination::{subfolder, Location, Target, KEY};
 use crate::plate_state::{self, fields, mount, settings};
 use crate::{u1, workshop};
 
 const COUNTER: &str = "u1.serial";
+const RELATIVE: &str = "u1.subfolder";
+const APPROVED_HINT: &str = "The folder chosen at installation. To check or grant write access to ‘plates’, review WindCraft in Preferences → Plugins.";
+const CHILD_HINT: &str =
+    "Enter a name such as Garden or Garden/Blue. Missing subfolders are created when you save.";
+
+fn last_child() -> Reply<Option<String>> {
+    let value = user_storage::get(RELATIVE)?;
+    Ok(value
+        .and_then(|s| serde_json::from_str::<String>(&s).ok())
+        .and_then(|s| {
+            if s.is_empty() {
+                Some(s)
+            } else {
+                subfolder(&s).ok()
+            }
+        }))
+}
 
 fn location() -> Reply<Location> {
     Ok(Location::from_saved(user_storage::get(KEY)?.as_deref()))
@@ -33,7 +50,15 @@ pub(super) fn configure(v: Value) -> Reply<String> {
             loc
         }
     };
-    Ok(json!(loc).to_string())
+    let mut result = json!(loc);
+    if loc.root.is_empty() {
+        // The Windows helper can resolve the last successful relative save
+        // against the host's current grant. This does not grant any access.
+        if let Some(child) = last_child()? {
+            result["subfolder"] = json!(child);
+        }
+    }
+    Ok(result.to_string())
 }
 
 pub(super) fn report(s: &Settings, hints: &mut Value) {
@@ -77,6 +102,36 @@ pub(super) fn report(s: &Settings, hints: &mut Value) {
 pub(super) fn dialog(d: &Value, v: &Value) -> Reply<Value> {
     let mut hints = plate_state::hints(Ok(d), v, false);
     let loc = location()?;
+    // Install grants and per-user settings have different lifetimes. On a
+    // clean install the host knows the folder but the plugin knows only its
+    // grant name. Don't show Browse until we can validate an absolute path.
+    if loc.root.is_empty() {
+        let last = last_child()?.unwrap_or_default();
+        let mode = if last.is_empty() {
+            "approved"
+        } else {
+            "subfolder"
+        };
+        hints["save_to"] = json!({"default":mode,"hint":APPROVED_HINT});
+        let child = v["subfolder"].as_str().unwrap_or(&last);
+        let hint = if child.is_empty() {
+            CHILD_HINT.to_owned()
+        } else {
+            subfolder(child)
+                .map(|s| format!("Inside the approved plates folder / {s}"))
+                .unwrap_or_else(|e| e)
+        };
+        hints["subfolder"] = json!({"default":last,"hint":hint});
+        // Never drop a supplied full path from a script or a stale dialog.
+        // The save handler must reject it rather than writing somewhere else.
+        hints["destination"] = match v["destination"].as_str() {
+            Some(p) if !p.is_empty() => json!({"hint":loc.hint(Some(p))}),
+            _ => json!({"visible":false}),
+        };
+        return Ok(hints);
+    }
+    hints["save_to"] = json!({"visible":false});
+    hints["subfolder"] = json!({"visible":false});
     if let Ok(t) = loc.select(v["destination"].as_str()) {
         if t.location.destination != t.location.root {
             hints["scope"] = json!({"hint":format!("Approved folder · {} · Use File → Export → Additional Formats for other locations.",loc.root)});
@@ -92,7 +147,20 @@ pub(super) fn save(d: &Value, v: Value) -> Reply<String> {
     old_features(d)?;
     let o = fields(&v).map_err(bad)?;
     let loc = location()?;
-    let target = loc.select(v["destination"].as_str()).map_err(bad)?;
+    let choice = v["destination"].as_str();
+    let target = if loc.root.is_empty() {
+        if choice.is_some_and(|s| !s.is_empty()) {
+            return Err(invalid("destination", loc.hint(choice)));
+        }
+        let child = match v["save_to"].as_str() {
+            Some("approved") => None,
+            Some("subfolder") => Some(v["subfolder"].as_str().unwrap_or("")),
+            _ => return Err(invalid("save_to", "Choose Approved folder or Subfolder.")),
+        };
+        Target::approved(child).map_err(|s| invalid("subfolder", s))?
+    } else {
+        loc.select(choice).map_err(|s| invalid("destination", s))?
+    };
     let notes = v["notes"].as_bool().unwrap_or(true);
     if control::cancelled() {
         return Err(PluginError::Cancelled);
@@ -118,14 +186,17 @@ pub(super) fn save(d: &Value, v: Value) -> Reply<String> {
         }
         files::write_file("plates", &target.file(&asset.path), &asset.data)?;
     }
-    if target.location != loc {
+    if loc.root.is_empty() {
+        let child = serde_json::to_string(target.relative()).map_err(|e| bad(e.to_string()))?;
+        user_storage::set(RELATIVE, &child)?;
+    } else if target.location != loc {
         remember(&target.location)?;
     }
     user_storage::set(COUNTER, &serial.to_string())?;
     if control::cancelled() {
         return Err(PluginError::Cancelled);
     }
-    let destination = target.location.destination;
+    let destination = target.display();
     let saved = match file.split_once('/') {
         None => destination.clone(),
         Some((dir, _)) => format!(
@@ -155,7 +226,8 @@ pub(super) fn save(d: &Value, v: Value) -> Reply<String> {
         )
     };
     Ok(
-        json!({"destination":destination,"folder":saved,"file":file,
+        json!({"destination":(!loc.root.is_empty()).then_some(&target.location.destination),
+              "subfolder":target.relative(),"folder":saved,"file":file,
               "files":p.models.iter().map(|m| &m.path).collect::<Vec<_>>(),
               "workshop":p.workshop.as_ref().map(|m| &m.path),
               "plates":p.plates,"parts":p.objects,"bytes":p.models.iter().map(|m|m.data.len()).sum::<usize>(),

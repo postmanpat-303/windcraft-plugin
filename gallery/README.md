@@ -1,6 +1,6 @@
 # WindCraft gallery
 
-[WindCraft](https://github.com/postmanpat-303/windcraft-plugin) · [Download Studio](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.1/WindCraft-Studio.html) · [Full offline gallery](https://github.com/postmanpat-303/windcraft-plugin/releases/download/kit-2.4.1/WindCraft-Complete-Kit-2.4.1.zip)
+[WindCraft](https://github.com/postmanpat-303/windcraft-plugin) · [Download Studio](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/WindCraft-Studio.html) · [Full offline gallery](https://github.com/postmanpat-303/windcraft-plugin/releases/download/kit-2.4.2/WindCraft-Complete-Kit-2.4.2.zip)
 
 Select a picture to see its animation. In SolidCraft, open **Model → WindCraft**, choose **Start with → Load recipe**, paste the code and select **Build or update**. Reopen **My design** for custom colours, dimensions and hardware.
 

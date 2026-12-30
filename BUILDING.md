@@ -1,10 +1,10 @@
-# Building and testing WindCraft 2.4.1
+# Building and testing WindCraft 2.4.2
 
 [Return to WindCraft](README.md)
 
 ## Release layout
 
-Use the repository root as the working directory. The main release has one plugin ZIP, named `windcraft-2.4.1.zip`, so SolidCraft can resolve both Install from URL and updates. The build writes `WindCraft-2.4.1.zip`. Use the same bytes with the lowercase name on GitHub. Keep the optional exporter and the complete kit on the separate `kit-2.4.1` release. Only the main release is marked latest.
+Use the repository root as the working directory. The main release has one plugin ZIP, named `windcraft-2.4.2.zip`, so SolidCraft can resolve both Install from URL and updates. The build writes `WindCraft-2.4.2.zip`. Use the same bytes with the lowercase name on GitHub. Keep the optional exporter and the complete kit on the separate `kit-2.4.2` release. Only the main release is marked latest.
 
 The Workshop manifest names the main ZIP and nineteen images. Keep the default branch and release tag in sync. The first image is the AI artwork. The animations show the model geometry.
 
@@ -14,7 +14,7 @@ The verification machine used Rust 1.99.1, the wasm32-unknown-unknown target, wa
 
     python tools/build_air.py --verify
 
-The command checks both components, runs the plugin tests in a private profile and compares the ZIPs with tools/windcraft-2.4.1.sha256. It does not install a live plugin. Keep work/air-art and windcraft/tiles to reproduce the artwork. Any new build needs its own review. The internal air entry name and the construction field preserve older editable designs.
+The command checks both components, runs the plugin tests in a private profile and compares the ZIPs with tools/windcraft-2.4.2.sha256. It does not install a live plugin. Keep work/air-art and windcraft/tiles to reproduce the artwork. Any new build needs its own review. The internal air entry name and the construction field preserve older editable designs.
 
     npm ci --prefix lab
     python tools/build_air.py --studio --verify
@@ -24,6 +24,12 @@ The command checks both components, runs the plugin tests in a private profile a
     node test-air.mjs
 
 The browser tests use the installed Edge browser and intercept external requests. The resulting self-contained HTML can be opened locally. The Studio can save a design JSON, a U1 3MF or a ZIP of the printable parts.
+
+## Checking first saves in SolidCraft
+
+The location tests below install into disposable profiles, including one without a saved display path. They check a first save, a corrected subfolder, remembered choices, missing permission and later approval, plus the full-path picker and both File export destinations. The [helper tests](tools/folder_picker/README.md) check the same locations from the two Windows tools.
+
+For a desktop check, grant a new empty folder to `plates` in a clean SolidCraft profile. Leave the Windows folder tool closed. Create a 218 mm double Web with 12 front and 14 rear blades, a printed axle and 20 mm pole. Check that **Export plates** starts at **Approved folder** with a six-plate plan. Choose **Subfolder**, try a blank name and then `..`. Both should leave the folder empty. In the same dialog enter `Garden/Blue` and save. Expect project 0001 and a matching workshop sheet there. Reopen the command and check that the subfolder is still selected. Switch back to **Approved folder** and check for project 0002 in the root. Recheck **Browse** after confirming a full path in the folder manager.
 
 ## Assembly player and movies
 
@@ -48,7 +54,7 @@ To rebuild the cutaways from scratch after building mill and installing the opti
 
 To verify defaults and backward compatibility in a private SolidCraft profile, supply an original reviewed WindCraft 2.3 archive if you have one. This optional migration test is for maintainers with that historical archive.
 
-    python tests/axle_defaults.py --reviewed e92bee6abed9138e4de975677bfb45f4f9bb659a29599def9405761d8f60d8e6 --legacy-archive <path-to-WindCraft-2.3.0.zip>
+    python tests/axle_defaults.py --reviewed 227ab03dc3d5509b7dd5776f93a801eb6b625d27e29457c98cbbd3ad0ce72499 --legacy-archive <path-to-WindCraft-2.3.0.zip>
 
 ## Tests
 
@@ -63,10 +69,10 @@ From the repository root, install the optional Python test dependencies and run 
 
 Set WINDCRAFT_U1_MATRIX=1 for the expanded native export suite. tests/u1_desktop.py uses a private SolidCraft profile and requires a reviewed ZIP digest. The optional --designs folder accepts the original three saved design filenames.
 
-    python tests/u1_desktop.py --reviewed e92bee6abed9138e4de975677bfb45f4f9bb659a29599def9405761d8f60d8e6
-    python tests/u1_locations.py --reviewed e92bee6abed9138e4de975677bfb45f4f9bb659a29599def9405761d8f60d8e6 --companion 5d60b59cfb41feb85d486bf93c219401520d27529951e2fda0056db449857527
+    python tests/u1_desktop.py --reviewed 227ab03dc3d5509b7dd5776f93a801eb6b625d27e29457c98cbbd3ad0ce72499
+    python tests/u1_locations.py --reviewed 227ab03dc3d5509b7dd5776f93a801eb6b625d27e29457c98cbbd3ad0ce72499 --companion 91a5d8e00673391fd1f4ada14cc370bceecd4925939bd67b69bb5b61ea2473bd
 
-    python tests/export_targets.py --reviewed e92bee6abed9138e4de975677bfb45f4f9bb659a29599def9405761d8f60d8e6 --companion 5d60b59cfb41feb85d486bf93c219401520d27529951e2fda0056db449857527
+    python tests/export_targets.py --reviewed 227ab03dc3d5509b7dd5776f93a801eb6b625d27e29457c98cbbd3ad0ce72499 --companion 91a5d8e00673391fd1f4ada14cc370bceecd4925939bd67b69bb5b61ea2473bd
 
 To check portable files using separately installed slicers, run `python tests/slicer_imports.py <folder>`. For process tests, `tests/portable_slices.py` expects six 608 sunflower plates under each of bambu, orca and anycubic. The separate `tests/creality_slice.py <folder> --exe <CrealityPrint.exe>` checks the same example against Creality Print 7.3.3 and K1 PETG. The scripts use private profiles and save local test artifacts only.
 

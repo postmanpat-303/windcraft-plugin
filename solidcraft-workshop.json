@@ -3,7 +3,7 @@
   "id": "windcraft",
   "name": "WindCraft",
   "kind": "plugin",
-  "version": "2.4.1",
+  "version": "2.4.2",
   "licence": "MIT",
   "min_app_version": "0.78.0",
   "summary": "Design 3D-printable windmills with counter-rotating blades, a printed axle or 608 bearings, custom pole mounts and ready-to-slice 3MF plates.",
@@ -30,7 +30,7 @@
   ],
   "files": [
     {
-      "asset": "windcraft-2.4.1.zip",
+      "asset": "windcraft-2.4.2.zip",
       "role": "package"
     },
     {

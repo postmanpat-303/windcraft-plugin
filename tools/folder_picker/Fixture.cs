@@ -76,6 +76,13 @@ internal class Tests : IHost
                     Refuses(()=>Local.PlateFolder(path),"Choose");
                 Refuses(()=>store.Change(new Snapshot(next,"",""),first.Root),"changed while");
                 Assert(!Local.Within(first.Root,first.Root+" more"),"sibling prefix");
+                foreach (string invalid in new[]{"/outside","../outside","a/b/..","a/.hidden",
+                        @"C:\Outside",@"\\share\folder",@"a\..\b","a:stream","a//b"})
+                    Refuses(()=>new Snapshot(first.Root,"","",invalid),"subfolder");
+                Assert(!new Snapshot(first.Root,next,next,"Web").CanOpen,"stale mapping cannot use relative shortcuts");
+                var previous=new Snapshot(first.Root,"","","Web/Blue");
+                Assert(previous.SameData(new Snapshot(next,"","","Web/Blue")),"same preference on a grant switch");
+                Assert(!previous.SameData(new Snapshot(next,"","","Web/Red")),"concurrent subfolder change");
                 Assert(writes==0 && installs==0,"refusals are read-only");
                 break;
             case "sync":

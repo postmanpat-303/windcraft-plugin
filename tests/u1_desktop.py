@@ -12,7 +12,7 @@ inspect=('document.inspect',dict(timeline='summary',bodies=False,measure=False,h
 count=('inspect.measure',dict(count_only=True))
 sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
 
-def install(h,reviewed,grant=True):
+def install(h,reviewed,grant=True,sync=True):
     p=h.inspect()
     assert p['version']==air_release.VERSION and p['id']=='windcraft'
     assert sha(host.ZIP)==reviewed==p['archive']
@@ -38,7 +38,7 @@ def install(h,reviewed,grant=True):
     h.approval=p['approval']
     result=h.cmd([('plugin.install',{'path':str(host.ZIP),'approval':p['approval'],'archive':p['archive'],'approve':approve})])[0]
     assert result['id']=='windcraft'
-    if grant:
+    if grant and sync:
         result=h.cmd([h.entry(dict(root=str(h.folder)),'folder')])[0]['result']
         assert Path(result['root'])==Path(result['destination'])==h.folder
 
