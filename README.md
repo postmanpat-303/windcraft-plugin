@@ -1,6 +1,6 @@
 # WindCraft
 
-Build a windmill in SolidCraft, watch the rotors turn and export the parts to your slicer. Choose a single rotor or layer two patterns that spin in opposite directions.
+Design a printable windmill with one rotor or two layers that turn in opposite directions. Preview the motion in WindCraft Studio, build the assembly in SolidCraft or go straight to the slicer.
 
 **[Open in SolidCraft Workshop](https://workshop.solidcraft.io/plugin/mrgreen/windcraft)** · **[Download the plugin · v2.4.1](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.1/windcraft-2.4.1.zip)** · [Standalone Studio](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.1/WindCraft-Studio.html) · [Complete kit with animated guide](https://github.com/postmanpat-303/windcraft-plugin/releases/download/kit-2.4.1/WindCraft-Complete-Kit-2.4.1.zip) · [All 15 designs](gallery/README.md) · [Assembly videos](ASSEMBLY.md)
 
@@ -19,13 +19,25 @@ The **double sunflower** has a 12-petal front rotor and a 14-petal rear rotor. W
 
 Choose from nine blade patterns and eight palettes. Set 5–20 blades per rotor, a 120–240 mm diameter and a 12–32 mm round pole. You can also use a stake, post clamp or no mount.
 
-## Choose how to build
+## Studio or the SolidCraft plugin?
 
-**Just want a print?** Download [WindCraft Studio](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.1/WindCraft-Studio.html) and open the HTML file in a browser. It works offline without SolidCraft. Choose a design and check the pole size. Use **Save Snapmaker U1 3MF**, then open the file as a project in Snapmaker Orca. For individual meshes and plates, choose **Separate STLs & plates**. Use **Save design** to keep an editable JSON file for Studio. The optional **Buy me a coffee** link opens a separate website only when you select it.
+| I want to… | Best place to start |
+| --- | --- |
+| Watch the two layers spin, change their relative speeds or try an optical effect | [Standalone Studio](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.1/WindCraft-Studio.html) in a browser |
+| Print on a Snapmaker U1 | Either tool. Studio can save a complete 3MF directly. |
+| Keep editing the settings without CAD | **Save design** in Studio. Open the JSON file in Studio to continue. |
+| Check fit against a part I designed, or reopen a `.sc` assembly | [SolidCraft plugin](https://workshop.solidcraft.io/plugin/mrgreen/windcraft). The recipe and individual mesh parts travel with the CAD document. |
+| Choose Bambu Lab, Creality, Anycubic, OrcaSlicer or Other | **Model → Export plates** in SolidCraft. Choose your actual printer, material and colours in the slicer. |
 
-**Want an editable SolidCraft model?** Install WindCraft to work in your CAD document and use the printer choices in **Export plates**. To bring a Studio design into SolidCraft, choose **Copy code** in Studio. In **Model → WindCraft**, set **Start with** to **Load recipe**, paste into **Recipe** and choose **Build or update**.
+**For a quick print**, download [Studio](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.1/WindCraft-Studio.html) and open the HTML file in a browser. It works offline without SolidCraft. Check your pole size, choose **Save Snapmaker U1 3MF** and open the file as a project in Snapmaker Orca. For individual meshes and plates, use **Separate STLs & plates**. The optional **Buy me a coffee** link opens a separate website only when you select it.
 
-**Planning a custom mount?** Model the bracket first, then build the windmill to check clearances in the same document. WindCraft saves the recipe and adds individual mesh parts to the timeline. Use the plugin to adjust settings while those parts are intact at the end of the timeline. If you have already added later features or changed the generated parts, use the recipe from **WindCraft report** in a fresh design. Export plates includes WindCraft parts only. Export your custom bracket separately.
+**To move a design into SolidCraft**, select **Copy code** in Studio. In **Model → WindCraft**, set **Start with** to **Load recipe**, paste into **Recipe** and choose **Build or update**.
+
+### Fitting the windmill to a custom bracket
+
+Model your bracket first. Build the windmill and check the clearance against the bracket. In a test with a bracket blank, changing the pole from 20 to 28.4 mm rebuilt the 15 windmill parts, kept the original bracket and exported six WindCraft plates. Export a custom bracket separately.
+
+Keep the generated mesh parts together, unchanged and last in the timeline while you adjust the WindCraft settings. If you change those parts or add later features, WindCraft blocks updates and plate export to protect your work. Copy the recipe from **WindCraft report** and use **Load recipe** in a fresh design to regenerate the windmill on its own.
 
 ## Install the SolidCraft plugin
 
