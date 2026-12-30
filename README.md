@@ -2,7 +2,7 @@
 
 Build a windmill in SolidCraft, watch the rotors turn and export the parts to your slicer. Choose a single rotor or layer two patterns that spin in opposite directions.
 
-**[Download the plugin · v2.4.1](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.1/windcraft-2.4.1.zip)** · [Standalone Studio](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.1/WindCraft-Studio.html) · [Complete kit with animated guide](https://github.com/postmanpat-303/windcraft-plugin/releases/download/kit-2.4.1/WindCraft-Complete-Kit-2.4.1.zip) · [All 15 designs](gallery/README.md) · [Assembly videos](ASSEMBLY.md)
+**[Open in SolidCraft Workshop](https://workshop.solidcraft.io/plugin/mrgreen/windcraft)** · **[Download the plugin · v2.4.1](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.1/windcraft-2.4.1.zip)** · [Standalone Studio](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.1/WindCraft-Studio.html) · [Complete kit with animated guide](https://github.com/postmanpat-303/windcraft-plugin/releases/download/kit-2.4.1/WindCraft-Complete-Kit-2.4.1.zip) · [All 15 designs](gallery/README.md) · [Assembly videos](ASSEMBLY.md)
 
 [![WindCraft with a golden double sunflower, a turquoise loop spinner and a berry rose](gallery/windcraft.png)](gallery/README.md)
 
@@ -21,13 +21,15 @@ Choose from nine blade patterns and eight palettes. Set 5–20 blades per rotor,
 
 ## Choose how to build
 
-**Just want a print?** Download [WindCraft Studio](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.1/WindCraft-Studio.html) and open the HTML file in a browser. It works offline without SolidCraft. Choose a design and check the pole size. Use **Save Snapmaker U1 3MF**, then open the file as a project in Snapmaker Orca. For individual meshes and plates, choose **Separate STLs & plates**. Use **Save design** to keep an editable JSON file for Studio. The optional coffee support link opens a separate website only when you select it.
+**Just want a print?** Download [WindCraft Studio](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.1/WindCraft-Studio.html) and open the HTML file in a browser. It works offline without SolidCraft. Choose a design and check the pole size. Use **Save Snapmaker U1 3MF**, then open the file as a project in Snapmaker Orca. For individual meshes and plates, choose **Separate STLs & plates**. Use **Save design** to keep an editable JSON file for Studio. The optional **Buy me a coffee** link opens a separate website only when you select it.
 
 **Want an editable SolidCraft model?** Install WindCraft to work in your CAD document and use the printer choices in **Export plates**. To bring a Studio design into SolidCraft, choose **Copy code** in Studio. In **Model → WindCraft**, set **Start with** to **Load recipe**, paste into **Recipe** and choose **Build or update**.
 
+**Planning a custom mount?** Model the bracket first, then build the windmill to check clearances in the same document. WindCraft saves the recipe and adds individual mesh parts to the timeline. Use the plugin to adjust settings while those parts are intact at the end of the timeline. If you have already added later features or changed the generated parts, use the recipe from **WindCraft report** in a fresh design. Export plates includes WindCraft parts only. Export your custom bracket separately.
+
 ## Install the SolidCraft plugin
 
-1. In SolidCraft 0.78 or later, open **Preferences → Plugins → Install from URL** and paste `postmanpat-303/windcraft-plugin`. Alternatively, download the [WindCraft plugin ZIP](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.1/windcraft-2.4.1.zip) and select **Install plugin**. Leave the ZIP intact.
+1. With SolidCraft 0.78 or later, select **Open in SolidCraft** on the [Workshop page](https://workshop.solidcraft.io/plugin/mrgreen/windcraft). You can also use **Preferences → Plugins → Install from URL** and paste `postmanpat-303/windcraft-plugin`. Alternatively, download the [WindCraft plugin ZIP](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.1/windcraft-2.4.1.zip) and select **Install plugin**. Leave the ZIP intact.
 2. Review the package. For quick saves, grant `plates` write access to one dedicated folder. Windows users can confirm the location with **Change WindCraft folder.exe** from the [complete kit](https://github.com/postmanpat-303/windcraft-plugin/releases/download/kit-2.4.1/WindCraft-Complete-Kit-2.4.1.zip). Keep the Windows tools beside the two plugin ZIPs.
 3. For a one-off destination, install the [optional Save As companion](https://github.com/postmanpat-303/windcraft-plugin/releases/download/kit-2.4.1/WindCraft-Save-As-2.4.1.zip) using **Install plugin**. It adds **File → Export → Additional Formats → Export WindCraft plates**. Choose a folder or ZIP there.
 4. Open **Model → WindCraft**. Try **Starter pair → Sun garden**. For a custom design, choose **My design**, enter the pole size and select **Build or update**.
@@ -61,7 +63,7 @@ The supplied U1 examples and fit tests were checked in the slicer. Their toolpat
 
 ## Access and updates
 
-The main plugin builds editable geometry, reads the open design and stores WindCraft preferences. Quick saves use a write-only folder that you choose. The companion returns files through SolidCraft’s export dialog. Neither plugin has network access or starts a print.
+The main plugin builds mesh parts from editable settings, reads the open design and stores WindCraft preferences. Quick saves use a write-only folder that you choose. The companion returns files through SolidCraft’s export dialog. Neither plugin has network access or starts a print.
 
 When plugin update checks are enabled, SolidCraft checks this repository for new WindCraft releases. The optional exporter and the Windows tools are distributed separately. Match them to your main plugin version. The supplied Windows helpers target SolidCraft 0.78.0.
 
