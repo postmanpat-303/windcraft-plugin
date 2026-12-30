@@ -89,7 +89,7 @@ When plugin update checks are enabled, SolidCraft checks this repository for new
 
 ## Project
 
-[Inspiration and credits](WORKSHOP.md#inspiration-and-credits) · [Third-party notices](THIRD-PARTY-NOTICES.txt)
+[Inspiration and credits](CREDITS.md) · [Third-party notices](THIRD-PARTY-NOTICES.txt)
 
 [Build and test](BUILDING.md) · [Release notes](https://github.com/postmanpat-303/windcraft-plugin/releases/tag/v2.4.2) · [All SolidCraft plugins](https://github.com/postmanpat-303/solidcraft-plugins) · [Report an issue](https://github.com/postmanpat-303/windcraft-plugin/issues)
 
