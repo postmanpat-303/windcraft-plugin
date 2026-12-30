@@ -1,0 +1,18 @@
+WINDCRAFT   /   FIRST FIT CHECK    /    A
+Snapmaker U1, 0.4 mm PETG at 0.20 mm. Open the 3MF as a project in
+Snapmaker Orca. Check the four filament slots, the first layer and the
+shaft slot. Use 100% scale with supports and rotor brims off.
+
+This is a test plate, not a complete windmill. It includes the printed
+8 mm shaft, two short 13.6 mm keys and the two nominal 8.50 mm through
+bores, one per rotor colour. All five meshes match the full A kit.
+
+Try the shaft through both test rings. Each ring should turn freely through a
+full revolution without rocking. Pinch the split tips of one key and slide
+it through the shaft slot. Both tips should spring open on the far side.
+
+If a ring binds or rocks, use plate 1 in A - Printed axle.3mf to compare
+8.40, 8.50 and 8.60 mm. Fit the smallest free-running size in both colours.
+If the chosen bore differs from 8.50 mm, adjust Bore correction, rebuild
+and export again before printing the rotors. Use the same materials and
+settings. Reject a warped shaft, cracks or a key that stays closed.

@@ -1,0 +1,10 @@
+const fs=require('node:fs'),path=require('node:path');
+const src=__dirname,dep=path.resolve('lab','node_modules');
+let read=n=>fs.readFileSync(path.resolve(src,n),'utf8');
+let built=require('esbuild').buildSync({entryPoints:[path.resolve(src,'movie.js')],bundle:true,format:'iife',minify:true,write:false,nodePaths:[dep],legalComments:'inline',target:'es2022',define:{BINARY:JSON.stringify(read('model-data.txt').trim())}});
+const js=built.outputFiles[0].text.replaceAll('</script','<\\/script');
+let html=read('player.html').replace('/*FILM*/',()=>js);
+const lic=['three','fflate'].map(k=>read(path.join(dep,k,'LICENSE'))).join('\n').replaceAll('--','–');
+html+='\n<!--\n'+lic+'\n-->\n';
+fs.writeFileSync(path.join(src,'WindCraft Assembly.html'),html);
+console.log('Player size',html.length);

@@ -1,0 +1,11 @@
+* -text
+*.png binary
+*.jpg binary
+*.gif binary
+*.webp binary
+*.mp4 binary
+*.pdf binary
+*.wasm binary
+*.zip binary
+*.sc binary
+*.3mf binary

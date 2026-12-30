@@ -1,0 +1,84 @@
+# Building and testing WindCraft 2.4.1
+
+[Return to WindCraft](README.md)
+
+## Release layout
+
+Use the repository root as the working directory. The main release has one plugin ZIP, named `windcraft-2.4.1.zip`, so SolidCraft can resolve both Install from URL and updates. The build writes `WindCraft-2.4.1.zip`. Use the same bytes with the lowercase name on GitHub. Keep the optional exporter and the complete kit on the separate `kit-2.4.1` release. Only the main release is marked latest.
+
+The Workshop manifest names the main ZIP and nineteen images. Keep the default branch and release tag in sync. The first image is the AI artwork. The animations show the model geometry.
+
+## Rebuild
+
+The verification machine used Rust 1.99.1, the wasm32-unknown-unknown target, wasm-tools 1.243.0, Python 3.12.10, SolidCraft CLI 0.78.0 and Node 24. Put cargo, wasm-tools and solidcraft-cli on PATH or set WASM_TOOLS for the component tool. Extract the source into a short, clean directory and run from the folder with Cargo.toml.
+
+    python tools/build_air.py --verify
+
+The command checks both components, runs the plugin tests in a private profile and compares the ZIPs with tools/windcraft-2.4.1.sha256. It does not install a live plugin. Keep work/air-art and windcraft/tiles to reproduce the artwork. Any new build needs its own review. The internal air entry name and the construction field preserve older editable designs.
+
+    npm ci --prefix lab
+    python tools/build_air.py --studio --verify
+    cd lab
+    node test-air.mjs --core-only
+    node test-air.mjs --cpu
+    node test-air.mjs
+
+The browser tests use the installed Edge browser and intercept external requests. The resulting self-contained HTML can be opened locally. The Studio can save a design JSON, a U1 3MF or a ZIP of the printable parts.
+
+## Assembly player and movies
+
+The offline player uses actual parts from the 24.3 mm example. From the project root run npm ci --prefix lab, then use the following PowerShell commands. The packed meshes are supplied. Edge and FFmpeg are used for testing and rendering.
+
+    $env:NODE_PATH=(Resolve-Path lab/node_modules).Path
+    node film/build.cjs
+    node film/test_ui.cjs
+    $env:FFMPEG=(Get-Command ffmpeg.exe).Source
+    node film/render.cjs plain keyed steel mount
+    python film/audit.py $env:FFMPEG plain keyed steel mount
+    python film/full.py $env:FFMPEG
+    python film/short.py $env:FFMPEG
+    node film/hero.cjs
+
+To rebuild the cutaways from scratch after building mill and installing the optional Python requirements, run the following first on Windows.
+
+    python tests/axle_motion.py --out assembly
+    python tests/insertion_check.py
+    python tests/tail_check.py
+    python film/models.py
+
+To verify defaults and backward compatibility in a private SolidCraft profile, supply an original reviewed WindCraft 2.3 archive if you have one. This optional migration test is for maintainers with that historical archive.
+
+    python tests/axle_defaults.py --reviewed e92bee6abed9138e4de975677bfb45f4f9bb659a29599def9405761d8f60d8e6 --legacy-archive <path-to-WindCraft-2.3.0.zip>
+
+## Tests
+
+From the repository root, install the optional Python test dependencies and run the suites.
+
+    python -m pip install -r tests/requirements.txt
+    cargo test --release --locked --lib -- --include-ignored
+    cargo build --release --locked --bin mill --bin plates
+    python -m unittest discover -s tests -p test_u1_validate.py
+    python tests/mount/poles.py
+    python tests/mount/air.py
+
+Set WINDCRAFT_U1_MATRIX=1 for the expanded native export suite. tests/u1_desktop.py uses a private SolidCraft profile and requires a reviewed ZIP digest. The optional --designs folder accepts the original three saved design filenames.
+
+    python tests/u1_desktop.py --reviewed e92bee6abed9138e4de975677bfb45f4f9bb659a29599def9405761d8f60d8e6
+    python tests/u1_locations.py --reviewed e92bee6abed9138e4de975677bfb45f4f9bb659a29599def9405761d8f60d8e6 --companion 5d60b59cfb41feb85d486bf93c219401520d27529951e2fda0056db449857527
+
+    python tests/export_targets.py --reviewed e92bee6abed9138e4de975677bfb45f4f9bb659a29599def9405761d8f60d8e6 --companion 5d60b59cfb41feb85d486bf93c219401520d27529951e2fda0056db449857527
+
+To check portable files using separately installed slicers, run `python tests/slicer_imports.py <folder>`. For process tests, `tests/portable_slices.py` expects six 608 sunflower plates under each of bambu, orca and anycubic. The separate `tests/creality_slice.py <folder> --exe <CrealityPrint.exe>` checks the same example against Creality Print 7.3.3 and K1 PETG. The scripts use private profiles and save local test artifacts only.
+
+The development plates binary reads one JSON object with settings and options on standard input and writes a 3MF to the first argument. Supply a second path for a text workshop sheet. A minimal input is {"settings":{"construction":"air","pole_mm":25.4},"options":{"scope":"all","brim":false,"stabilize":true}}.
+
+## How the project fits together
+
+- src/settings.rs preserves 20 mm WC2 codes. A nonstandard round pole appends the measured diameter. The range is 12 to 32 mm, with up to two decimals.
+- src/mount builds the mast, cross-hole and matching key. docs/air-mount.md lists hardware and fitting dimensions.
+- src/u1/slicers.json is the common catalogue. src/u1/portable.rs places geometry and writes 3MF Core. src/u1/output.rs prepares the same files for the ribbon and native File export.
+- src/u1 writes the print-oriented component meshes, plate assignments, profile, preview and object selection bitmaps. The project includes model geometry and process settings without generated toolpaths.
+- src/host/plates.rs validates the open document, generates numbered files and writes them into the granted folder. src/workshop.rs derives quantities and instructions from the recipe.
+- src/destination.rs checks the selected path and computes a relative file name. The host enforces the write grant on every file.
+- src/plate_state.rs is shared with the native exporter in src/save_as.rs. On build the designer publishes the WC2 settings and feature identifiers in org.windcraft.plates. The exporter only inspects the open design, then returns an in-memory archive. Personal folder paths stay out of the design.
+- tests/u1_validate.py checks effective settings, positions, brims, recipes and mesh equivalence. A digital check cannot establish fit, strength, wear, first-layer adhesion or how much wind a physical rotor needs.

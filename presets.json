@@ -1,0 +1,197 @@
+[
+  {
+    "id": "sun-garden",
+    "title": "Sun garden",
+    "params": {
+      "style": "sunflower",
+      "ratio": 85,
+      "count": 12,
+      "rear_count": 14,
+      "phase": 12,
+      "palette": "sunrise"
+    }
+  },
+  {
+    "id": "tidal-rings",
+    "title": "Tidal rings",
+    "params": {
+      "style": "optical",
+      "ratio": 96,
+      "count": 16,
+      "rear_count": 16,
+      "sweep": 48,
+      "phase": 10,
+      "palette": "peacock",
+      "pitch": 28
+    }
+  },
+  {
+    "id": "slow-wave",
+    "title": "Slow wave",
+    "params": {
+      "style": "spiral",
+      "ratio": 94,
+      "count": 9,
+      "rear_count": 10,
+      "sweep": 38,
+      "phase": 18,
+      "palette": "eclipse",
+      "thickness": 2.4,
+      "gap": 14,
+      "pitch": 29
+    }
+  },
+  {
+    "id": "golden-hive",
+    "title": "Golden hive",
+    "params": {
+      "style": "honeycomb",
+      "rear_style": "sunflower",
+      "ratio": 92,
+      "count": 8,
+      "rear_count": 12,
+      "palette": "orchard",
+      "pitch": 30
+    }
+  },
+  {
+    "id": "frost-lace",
+    "title": "Frost lace",
+    "params": {
+      "style": "snowflake",
+      "rear_style": "web",
+      "count": 6,
+      "rear_count": 12,
+      "ratio": 96,
+      "sweep": 42,
+      "palette": "frost",
+      "pitch": 28
+    }
+  },
+  {
+    "id": "double-rose",
+    "title": "Double rose",
+    "params": {
+      "style": "rose",
+      "count": 8,
+      "rear_count": 11,
+      "ratio": 80,
+      "sweep": 32,
+      "palette": "berry",
+      "pitch": 28
+    }
+  },
+  {
+    "id": "sea-glass",
+    "title": "Sea glass",
+    "params": {
+      "style": "toroidal",
+      "count": 10,
+      "rear_count": 12,
+      "ratio": 92,
+      "sweep": 68,
+      "phase": 0,
+      "palette": "lagoon",
+      "pitch": 27
+    }
+  },
+  {
+    "id": "ember-web",
+    "title": "Ember web",
+    "params": {
+      "style": "web",
+      "rear_style": "optical",
+      "count": 12,
+      "rear_count": 15,
+      "ratio": 96,
+      "sweep": 50,
+      "palette": "ember",
+      "pitch": 30
+    }
+  },
+  {
+    "id": "berry-dahlia",
+    "title": "Berry dahlia",
+    "params": {
+      "style": "rose",
+      "rear_style": "sunflower",
+      "count": 9,
+      "rear_count": 11,
+      "ratio": 88,
+      "pitch": 32,
+      "sweep": 24,
+      "phase": 20,
+      "palette": "berry",
+      "thickness": 2.2,
+      "gap": 12
+    }
+  },
+  {
+    "id": "lagoon-loops",
+    "title": "Lagoon loops",
+    "params": {
+      "style": "toroidal",
+      "rear_style": "spiral",
+      "count": 10,
+      "rear_count": 12,
+      "ratio": 98,
+      "pitch": 26,
+      "sweep": 24,
+      "phase": 18,
+      "palette": "peacock",
+      "thickness": 2.4,
+      "gap": 14
+    }
+  },
+  {
+    "id": "winter-lattice",
+    "title": "Winter lattice",
+    "params": {
+      "style": "snowflake",
+      "rear_style": "honeycomb",
+      "count": 8,
+      "rear_count": 10,
+      "ratio": 88,
+      "pitch": 26,
+      "sweep": 72,
+      "phase": 23,
+      "palette": "frost",
+      "thickness": 2.2,
+      "gap": 12
+    }
+  },
+  {
+    "id": "ember-halo",
+    "title": "Ember halo",
+    "params": {
+      "style": "honeycomb",
+      "rear_style": "optical",
+      "count": 10,
+      "rear_count": 12,
+      "ratio": 98,
+      "pitch": 26,
+      "sweep": 24,
+      "phase": 18,
+      "palette": "ember",
+      "thickness": 2.2,
+      "gap": 12
+    }
+  },
+  {
+    "id": "midnight-tide",
+    "title": "Midnight tide",
+    "params": {
+      "style": "optical",
+      "rear_style": "web",
+      "count": 17,
+      "rear_count": 19,
+      "ratio": 82,
+      "pitch": 32,
+      "sweep": 48,
+      "phase": 11,
+      "palette": "eclipse",
+      "thickness": 2.2,
+      "gap": 12
+    }
+  }
+]

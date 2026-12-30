@@ -1,0 +1,16 @@
+/target/
+/dist/
+/assembly/
+/lab/node_modules/
+/tools/folder_picker/build/
+/work/*
+!/work/air-art/
+/film/WindCraft Assembly.html
+/film/output/
+**/__pycache__/
+*.pyc
+*.log
+*.tmp
+.env
+.DS_Store
+Thumbs.db

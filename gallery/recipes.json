@@ -1,0 +1,92 @@
+[
+  {
+    "id": "sun-garden",
+    "name": "Sun garden",
+    "recipe": "WC2/sunflower/match/9/180/85/12/14/52/55/1/12/12/0/pole/leaf/sunrise",
+    "image": "sun-garden.webp"
+  },
+  {
+    "id": "loop-dance",
+    "name": "Loop dance",
+    "recipe": "WC2/toroidal/match/9/180/88/8/10/52/55/1/12/12/0/pole/leaf/lagoon",
+    "image": "loop-dance.webp"
+  },
+  {
+    "id": "fan-duet",
+    "name": "Fan duet",
+    "recipe": "WC2/fan/match/9/180/90/9/11/52/40/1/12/12/0/pole/leaf/ember",
+    "image": "fan-duet.webp"
+  },
+  {
+    "id": "double-rose",
+    "name": "Double rose",
+    "recipe": "WC2/rose/match/9/180/80/8/11/52/32/1/12/12/0/pole/leaf/berry",
+    "image": "double-rose.webp"
+  },
+  {
+    "id": "tidal-rings",
+    "name": "Tidal rings",
+    "recipe": "WC2/optical/match/9/180/96/16/16/52/45/1/10/12/0/pole/leaf/peacock",
+    "image": "tidal-rings.webp"
+  },
+  {
+    "id": "frost-lace",
+    "name": "Frost lace",
+    "recipe": "WC2/snowflake/web/9/180/96/6/12/52/42/1/12/12/0/pole/leaf/frost",
+    "image": "frost-lace.webp"
+  },
+  {
+    "id": "slow-wave",
+    "name": "Slow wave",
+    "recipe": "WC2/spiral/match/9/180/94/9/10/52/35/1/18/14/0/pole/leaf/eclipse",
+    "image": "slow-wave.webp"
+  },
+  {
+    "id": "ember-web",
+    "name": "Ember web",
+    "recipe": "WC2/web/optical/9/180/96/12/15/52/50/1/12/12/0/pole/leaf/ember",
+    "image": "ember-web.webp"
+  },
+  {
+    "id": "sea-glass",
+    "name": "Sea glass",
+    "recipe": "WC2/toroidal/match/9/180/92/10/12/52/64/1/0/12/0/pole/leaf/lagoon",
+    "image": "sea-glass.webp"
+  },
+  {
+    "id": "berry-dahlia",
+    "name": "Berry dahlia",
+    "recipe": "WC2/rose/sunflower/9/180/88/9/11/52/24/1/20/12/0/pole/leaf/berry",
+    "image": "berry-dahlia.webp"
+  },
+  {
+    "id": "golden-hive",
+    "name": "Golden hive",
+    "recipe": "WC2/honeycomb/sunflower/9/180/92/8/12/52/55/1/12/12/0/pole/leaf/orchard",
+    "image": "golden-hive.webp"
+  },
+  {
+    "id": "midnight-tide",
+    "name": "Midnight tide",
+    "recipe": "WC2/optical/web/9/180/82/17/19/52/48/1/11/12/0/pole/leaf/eclipse",
+    "image": "midnight-tide.webp"
+  },
+  {
+    "id": "lagoon-loops",
+    "name": "Lagoon loops",
+    "recipe": "WC2/toroidal/spiral/9/180/98/10/12/52/24/1/18/14/0/pole/leaf/peacock",
+    "image": "lagoon-loops.webp"
+  },
+  {
+    "id": "winter-lattice",
+    "name": "Winter lattice",
+    "recipe": "WC2/snowflake/honeycomb/9/180/88/8/10/52/72/1/23/12/0/pole/leaf/frost",
+    "image": "winter-lattice.webp"
+  },
+  {
+    "id": "ember-halo",
+    "name": "Ember halo",
+    "recipe": "WC2/honeycomb/optical/9/180/98/10/12/52/24/1/18/12/0/pole/leaf/ember",
+    "image": "ember-halo.webp"
+  }
+]

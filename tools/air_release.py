@@ -1,0 +1,255 @@
+"""Build the Air-only desktop designer with Snapmaker U1 project export."""
+from pathlib import Path
+from copy import deepcopy
+import argparse, hashlib, json, os, shutil, subprocess, zipfile
+from manifest import ROOT, PACKAGE, make, eq, no, all_of, STYLES
+
+WORK=ROOT/'work'
+TARGET=WORK/'u1-release'/'windcraft'
+ART=WORK/'air-art'
+VERSION='2.4.1'
+SLICERS=json.loads((ROOT/'src/u1/slicers.json').read_text(encoding='utf-8'))
+OUT=ROOT/'dist'/f'WindCraft-{VERSION}.zip'
+SAVE_AS=ROOT/'dist'/f'WindCraft-Save-As-{VERSION}.zip'
+AS_TARGET=WORK/'u1-release'/'windcraft-save-as'
+IMAGE='x-solidcraft-image'
+VISIBLE='x-solidcraft-visible-when'
+DEFAULTS='x-solidcraft-defaults'
+AIR_PRESETS=json.loads((ROOT/'air-presets.json').read_text(encoding='utf-8'))
+
+def information(title):
+    return {'type':'string','title':title,'default':'','maxLength':768,
+            'x-solidcraft-enabled-when':{'any':[]}}
+
+def slicer_fields():
+    fields={'slicer':dict(type='string',title='Slicer',default='u1',
+            description='Choose the slicer you will use. Snapmaker U1 opens as a project. Other slicers receive a separate 3MF model for each plate.',
+            oneOf=[dict(const=p['id'],title=p['label']) for p in SLICERS])}
+    custom=[]
+    for profile in SLICERS[1:]:
+        target=profile['id']
+        key='bed_'+target
+        sizes=profile['beds']
+        fields[key]=dict(type='string',title='Bed size' if target in ('orca','generic') else 'Printer',
+            default=sizes[0][0],description='Choose the bed to lay out your parts. Select your actual printer, nozzle and material in the slicer.',
+            oneOf=[dict(const=b[0],title=b[1]) for b in sizes]+[dict(const='custom',title='Custom size…')])
+        fields[key][VISIBLE]=eq('slicer',target)
+        custom.append(all_of(eq('slicer',target),eq(key,'custom')))
+    for axis,label in [('x','Bed width'),('y','Bed depth')]:
+        fields['size_'+axis]=dict(type='number',title=label,unit='mm',default=220.,minimum=120.,maximum=500.,
+            description='Usable rectangular print area in mm. WindCraft leaves 5 mm at each edge.')
+        fields['size_'+axis][VISIBLE]={'any':custom}
+    return fields
+
+def save_entry(choose=False):
+    native=eq('slicer','u1')
+    rotors={'field':'scope','in':['all','rotors','front','rear']}
+    fields={
+      **slicer_fields(),
+      'current':information('Windmill'),
+      'destination':dict(type='string',title='Save to',format='directory',maxLength=760,
+           description='Browse for a subfolder or paste its full path. For another folder, use File → Export → Additional Formats → WindCraft plates.'),
+      'scope':dict(type='string',title='Parts',default='all',oneOf=[
+          dict(const=key,title=label) for key,label in [
+            ('all','Complete kit'),('rotors','Rotors only'),('front','Front rotor'),
+            ('rear','Rear rotor'),('mount','Mount and fittings'),('axle','Printed axle and key'),('fit','Fit samples only')]]),
+      'fits':{'type':'boolean','title':'Include fit samples','default':True,VISIBLE:eq('scope','all')},
+      'spares':{'type':'boolean','title':'Include spare keys','default':True,VISIBLE:{'field':'scope','in':['all','mount','axle']}},
+      'brim':{'type':'boolean','title':'2 mm rotor brims','default':False,
+              'description':'Optional. Try a 2 mm outer brim if the petal tips lift.',
+              VISIBLE:all_of(native,rotors)},
+      'reserve':{'type':'boolean','title':'Allow space for 2 mm rotor brims','default':False,
+              'description':'Leaves room around the rotor only. Set a brim in the slicer if the petal tips lift.',
+              VISIBLE:all_of(no(native),rotors)},
+      'stabilize':{'type':'boolean','title':'4–6 mm fitting brims','default':True,
+              'description':'Adds grip to tall or narrow parts such as the mast and yoke. Turn off to omit fitting brims.',
+              VISIBLE:all_of(native,{'field':'scope','in':['all','mount']})},
+      'notes':dict(type='boolean',title='Save workshop list',default=True,
+                   description='Write a matching text file with hardware quantities, pole dimensions, plate names and assembly order.'),
+      'name':dict(type='string',title='Project name',default='',maxLength=56,
+                  description='Optional. Leave blank for the current model name. Each export is numbered.'),
+      'summary':information('Print plan'),
+    }
+    schema={'type':'object','title':'WindCraft · Export plates','x-solidcraft-icon':'windcraft.svg',
+            'x-solidcraft-submit-label':'Save plates','x-solidcraft-field-order':'declared',
+            'x-solidcraft-preview':False,'additionalProperties':False,'properties':fields}
+    if choose:
+        fields.pop('destination')
+        fields['name']['description']='Optional. Choose a different name to keep both copies in the same folder.'
+        schema.pop('x-solidcraft-submit-label')
+        schema.pop('x-solidcraft-preview')
+        schema['title']='WindCraft · Export plates as'
+        return dict(name='plates',kind='exporter',effect='read',extensions=['wcplates'],output='files',
+             label='WindCraft plates',dialog_hook=True,input_schema=schema,
+             host_ui=False,slots=[])
+    return dict(name='plates',effect='edit',dialog_hook=True,input_schema=schema,
+                slots=[dict(kind='ribbon',name='Model',label='Export plates')])
+
+def save_as_manifest():
+    return dict(id='windcraft-save-as',name='WindCraft file export',version=VERSION,min_host_version='0.78.0',
+        description='File → Export. Choose a folder or ZIP for WindCraft plates and the workshop list.',
+        capabilities=['formats@0.2','dialog@0.1'],
+        runtime=dict(module='windcraft.wasm',commands=['document.inspect'],
+                     limits=dict(fuel=10_000_000_000,memory_mib=64,host_calls=24,deadline_ms=5000),
+                     entries=[save_entry(True)]))
+
+def folder_entry():
+    return dict(name='folder',effect='edit',host_ui=False,slots=[],
+        input_schema={'type':'object','title':'WindCraft folder','x-solidcraft-preview':False,
+        'additionalProperties':False,'properties':{'root':{
+            'title':'Approved folder','type':'string','maxLength':760,
+            'description':'Record the folder already approved for plates. This setting never grants write access.'}}})
+
+def manifest():
+    m=make(True)
+    m.update(version=VERSION,min_host_version='0.78.0',updates={'github':'postmanpat-303/windcraft-plugin'},
+             description='Design thin self-supporting windmills. Export a Snapmaker U1 project or 3MF plates for Bambu Lab, Creality, Anycubic, OrcaSlicer and other slicers.')
+    m['capabilities'].append('user-storage@0.1')
+    air,report=m['runtime']['entries']
+    m['runtime']['entries']=[air,save_entry(),report,folder_entry()]
+    m['runtime']['commands'].append('document.metadata.set')
+    m['runtime']['permissions']={'files':[dict(name='plates',write=True)]}
+    m['runtime']['limits'].update(fuel=10_000_000_000,memory_mib=64)
+    for entry,label in [(air,'WindCraft'),(report,'WindCraft report')]:
+        entry['slots'][0]['label']=label
+    air['name']='air'
+    air['input_schema']['title']='WindCraft'
+    report['input_schema']['properties']['recipe']['title']='Design code'
+    details=report['input_schema']['properties']
+    details.update(drive=information('Axle hardware'),mounting=information('Mount hardware'),
+                   fitting=information('Workshop'))
+    details['recipe']=details.pop('recipe')
+    fields=air['input_schema']['properties']
+    fields['bearing'].update(default=False,description='Off uses a printed 8 mm axle with plain hubs. Turn on for 608 bearings and choose a steel or printed shaft.')
+    fields['gap'].update(default=12.)
+    fields['base']['oneOf'][0]['title']='Round pole socket'
+    pole={'type':'number','title':'Pole outside diameter','default':20.,'minimum':12.,'maximum':32.,'unit':'mm',
+          'description':'Measure the pole across its outside. Enter 12 to 32 mm, including 19.05 or 25.4. The socket adds 0.6 mm clearance.',
+          VISIBLE:all_of(no(eq('mode','code')),eq('base','pole'))}
+    ordered={}
+    for k,v in fields.items():
+        ordered[k]=v
+        if k=='bearing':
+            ordered['keyed']={'type':'boolean','title':'Print 608 axle','default':False,
+                'description':'Trial for light airflow. Keep the 608 bearings and replace the bolt, washer and nut with a 7.90 mm shaft and key.',
+                VISIBLE:all_of(no(eq('mode','code')),eq('bearing',True),no(eq('base','none')))}
+        if k=='base':ordered['pole_mm']=pole
+    fields=air['input_schema']['properties']=ordered
+    fields['mode']['oneOf'][-1]['title']='Load recipe'
+    fields['code']['description']='Load a WC2 design or convert a WC1 design to a 1 mm skin and 52° fin.'
+    fields['thickness'].update(title='Petal skin',default=1.,minimum=.8,maximum=1.4,
+        description='Base skin in mm. At 0.20 mm, 1 mm gives five flat layers. Roots are reinforced.')
+    fields['pitch'].update(title='Fin angle',default=52.,minimum=50.,maximum=62.,
+        description='Angle above the bed. The raised edge catches the wind while its base prints flat.')
+    for key in ['thickness','pitch']:
+        fields[key][VISIBLE]=no(eq('mode','code'))
+    fields['layout']['description']='Build your design, then choose Export plates and select your slicer. Assembly includes reference hardware.'
+    fields['layout']['oneOf'][-1]['title']='Fit samples first'
+    fields['bed'].update(default=270.,description='Usable print width. The Snapmaker U1 has a 270 mm square bed.')
+    fields['margin'].update(default=8.)
+    fields['wind']['description']='Open WindCraft report after building for estimates of starting torque, bending and clearance.'
+    for k in ['style','rear_style']:
+        fields[k]['oneOf'].append(dict(const='fan',title='Swept fan'))
+        for choice in fields[k]['oneOf']:
+            name=choice['const']
+            if name=='match':name='sunflower'
+            if name=='toroidal':choice['title']='Open loop'
+            choice[IMAGE]=f'tiles/air-{name}.png'
+    fields['count'][DEFAULTS].append({'when':eq('style','fan'),'value':9})
+    fields['rear_count'][DEFAULTS].append({'when':{'any':[eq('rear_style','fan'),all_of(eq('style','fan'),eq('rear_style','match'))]},'value':11})
+    fields['preset']['oneOf'].extend(dict(const=x['id'],title=x['title']) for x in AIR_PRESETS)
+    for choice in fields['preset']['oneOf']:
+        choice[IMAGE]='tiles/air-'+choice['const']+'.png'
+    return m
+
+def cases(folder, m):
+    folder.mkdir(parents=True,exist_ok=True)
+    def case(name,params,n=None,reply=None,fail=None):
+        expect={'error':'invalid_input','message':fail} if fail else {
+            'model':{'body_count':n},'reply':{'result':{'settings':{'construction':'air'},**(reply or {})}}}
+        obj=dict(entry='air',params=params,expect=expect)
+        (folder/f'air-{name}.json').write_text(json.dumps(obj,indent=2)+'\n',encoding='utf-8')
+    code='WC2/sunflower/match/11/180/85/12/14/52/55/1/12/10/0/pole/leaf/sunrise'
+    plain=code.replace('/11/180','/9/180').replace('/12/10/0/','/12/12/0/')
+    keyed=code.replace('/11/180','/27/180')
+    case('default',{},15,{'code':plain,'settings':{'construction':'air','bearing':False,'keyed':False,'gap':12.}})
+    case('print',{'layout':'print'},14)
+    case('steel',{'bearing':True,'gap':10.},18,{'code':code})
+    case('keyed',{'bearing':True,'keyed':True,'gap':10.},17,{'code':keyed})
+    case('keyed-recipe',{'mode':'code','code':keyed},17,{'code':keyed})
+    case('keyed-print',{'layout':'print','bearing':True,'keyed':True},14)
+    case('keyed-no-bearing',{'bearing':False,'keyed':True},15,{'code':plain})
+    case('keyed-no-frame',{'base':'none','bearing':True,'keyed':True},2,{'settings':{'construction':'air','bearing':True,'keyed':False}})
+    case('keyed-single',{'double':False,'bearing':True,'keyed':True},14)
+    case('keyed-starter',{'mode':'preset','preset':'sun-garden','bearing':True,'keyed':True},17,{'settings':{'construction':'air','bearing':True,'keyed':True}})
+    case('keyed-invalid',{'mode':'code','code':plain.replace('/9/180','/25/180')},fail='complete')
+    case('fit',{'layout':'fit'},3)
+    case('old-recipe',{'mode':'code','code':code.replace('WC2','WC1').replace('/52/55/1/','/25/55/2/')},18,{'code':code})
+    case('new-recipe',{'mode':'code','code':code},18,{'code':code})
+    case('bad-code',{'mode':'code','code':'WC2/bad'},fail='complete')
+    for d in [12,19.05,25.4,32]:
+        case('pole-'+str(d),dict(pole_mm=d),15,{'code':plain+'/'+str(d)})
+    case('too-wide',dict(pole_mm=33),fail='at most 32')
+    case('too-small',dict(pole_mm=11),fail='at least 12')
+    (folder/'report-blank.json').write_text(json.dumps(dict(entry='report',params={},
+        expect=dict(error='invalid_input',message='Build a WindCraft design'))),encoding='utf-8')
+    (folder/'plates-blank.json').write_text(json.dumps(dict(entry='plates',params={},
+        expect=dict(error='invalid_input',message='WindCraft'))),encoding='utf-8')
+    for s in [*STYLES,'fan']:
+        case('dense-'+s,dict(layout='rotors',count=20,rear_count=20,style=s,diameter=240,ratio=100,
+            pitch=50,sweep=100,thickness=.8,gap=18,fit=-.15),2,{'report':{'front_mm':240,'beats':0}})
+    for p in m['runtime']['entries'][0]['input_schema']['properties']['preset']['oneOf']:
+        case('pair-'+p['const'],dict(mode='preset',preset=p['const'],layout='rotors'),2)
+
+def run(test=True,choose=False):
+    target=AS_TARGET if choose else TARGET
+    out=SAVE_AS if choose else OUT
+    m=save_as_manifest() if choose else manifest()
+    target.mkdir(parents=True,exist_ok=True)
+    (target/'plugin.json').write_text(json.dumps(m,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+    shutil.copy2(WORK/('save-as.wasm' if choose else 'air-plugin.wasm'),target/'windcraft.wasm')
+    shutil.copy2(PACKAGE/'windcraft.svg',target/'windcraft.svg')
+    names=['plugin.json','windcraft.wasm','windcraft.svg']
+    if not choose:(target/'tiles').mkdir(exist_ok=True)
+    refs=set()
+    for entry in m['runtime']['entries']:
+        for field in entry['input_schema']['properties'].values():
+            for option in field.get('oneOf',[]):
+                for key in (IMAGE,'x-solidcraft-swatch'):
+                    if key in option: refs.add(option[key])
+    for name in sorted(refs):
+        src=ART/name[10:] if name.startswith('tiles/air-') else PACKAGE/name
+        shutil.copy2(src,target/name)
+        names.append(name)
+    if choose:
+        folder=target/'tests'
+        folder.mkdir(exist_ok=True)
+        for name,params in [('blank',{}),('no-sheet',{'notes':False}),('rotors',{'scope':'rotors'})]:
+            (folder/f'{name}.json').write_text(json.dumps(dict(entry='plates',params=params,
+                expect={'error':'invalid_input','message':'Build or update'})),encoding='utf-8')
+    else:
+        cases(target/'tests',m)
+    (WORK/'air-check').mkdir(exist_ok=True)
+    env=dict(os.environ,LOCALAPPDATA=str(WORK/'air-check'/'local'),APPDATA=str(WORK/'air-check'/'roaming'))
+    def command(*args,**kw):
+        subprocess.run(['solidcraft-cli','plugin',*args],check=True,cwd=ROOT,env=env,**kw)
+    command('check',target)
+    if test:
+        report=WORK/('u1-save-as-cases.json' if choose else 'u1-cases.json')
+        with report.open('wb') as stream:
+            command('test',target,'--require-cases','--json','--out',report.with_suffix(''),stdout=stream)
+        print('Host cases passed',json.loads(report.read_bytes())['passed'])
+    out.parent.mkdir(exist_ok=True)
+    with zipfile.ZipFile(out,'w') as archive:
+        for name in names:
+            meta=zipfile.ZipInfo(name,date_time=(2026,1,1,0,0,0))
+            archive.writestr(meta,(target/name).read_bytes(),compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)
+    command('check',out)
+    print(out,out.stat().st_size,hashlib.sha256(out.read_bytes()).hexdigest())
+
+if __name__=='__main__':
+    args=argparse.ArgumentParser()
+    args.add_argument('--skip-cases',action='store_true')
+    args.add_argument('--save-as',action='store_true')
+    options=args.parse_args()
+    run(not options.skip_cases,choose=options.save_as)

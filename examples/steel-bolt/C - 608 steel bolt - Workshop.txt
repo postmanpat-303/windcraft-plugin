@@ -1,0 +1,36 @@
+WINDCRAFT    /    SNAPMAKER U1
+Double sunflower 180mm 608
+
+WHAT TO BUY OR HAVE ON HAND FOR THE COMPLETE DESIGN
+[ ] 2 × 608 sealed bearing, 8 × 22 × 7 mm
+[ ] 1 × M8 × 1.25 × 100 mm partly threaded hex bolt (DIN 931)
+[ ] 1 × M8 flat washer, 8.4 × 16 × 1.6 mm (ISO 7089)
+[ ] 1 × M8 nylon locknut (DIN 985)
+[ ] 1 × round pole, 24.3 mm outside diameter, length to suit your site
+
+PLATES IN THIS FILE
+[ ] 01 608 fit samples
+[ ] 02 Front sunflower 12 CCW
+[ ] 03 Rear sunflower 14 CW
+[ ] 04 Tail and spacers
+[ ] 05 24.3 mm mast and yoke
+[ ] 06 Nose and keys
+
+PRINT AND ASSEMBLE
+Open the 3MF as a project in Snapmaker Orca. Check the four PETG slots and the U1 0.4 mm profile.
+Keep 100% scale, 0.20 mm layers and supports off. Check adhesion, short bridges and the layer preview.
+Printed keys labelled Spare are extras. Bought hardware is excluded from all plates.
+
+Rotor brims are off. If the petal tips lift, try an optional 2 mm outer brim. Keep the hub pockets up.
+Tall fittings use separate 4–6 mm outer brims. Trim them flush before assembly.
+
+1. Test the 22.15 mm bearing pocket first. Count the bumps. One is 0.10 mm tighter, two match the design, three are 0.10 mm looser.
+2. Measure the actual pole outside diameter. For 24.3 mm the socket bore is 24.9 mm and the key is 39.3 mm long. Insert 41 mm. Centre a 6 mm through-hole 26 mm below the pole top. Confirm alignment before drilling. The 110 mm model is a reference.
+3. Remove any burrs. Align the pole hole with the socket slots. Press the matching socket key through until both tips open.
+4. Fit the tail in the yoke with the two tail keys. Fit the yoke on the mast spindle with the swivel key. Check that the head turns freely.
+5. Check that the smooth M8 shank fits each bearing. Seat each bearing flush in its hub, pressing on the outer ring only.
+6. From the bolt head, fit nose cap → front rotor → middle 608 support → rear rotor → rear 608 support → yoke → washer → locknut. The spacers contact the inner rings. Check that the thread passes through the nylon insert.
+7. Turn each rotor and the complete head by hand. Check blade clearance, wobble and retention before trying light airflow. Inspect the printed keys and short bridges before use.
+
+WINDCRAFT RECIPE
+WC2/sunflower/match/11/180/85/12/14/52/55/1/12/10/0/pole/leaf/sunrise/24.3

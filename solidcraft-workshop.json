@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "id": "windcraft",
+  "name": "WindCraft",
+  "kind": "plugin",
+  "version": "2.4.1",
+  "licence": "MIT",
+  "min_app_version": "0.78.0",
+  "summary": "Design 3D-printable windmills with counter-rotating blades, a printed axle or 608 bearings, custom pole mounts and ready-to-slice 3MF plates.",
+  "description": "WORKSHOP.md",
+  "category": "generators",
+  "tags": [
+    "windmill",
+    "wind-spinner",
+    "kinetic-art",
+    "garden",
+    "sunflower",
+    "rotors",
+    "bearings",
+    "3d-printing",
+    "3mf",
+    "snapmaker"
+  ],
+  "permissions": [
+    "commands:document",
+    "commands:storage",
+    "commands:timeline",
+    "commands:view",
+    "files:write"
+  ],
+  "files": [
+    {
+      "asset": "windcraft-2.4.1.zip",
+      "role": "package"
+    },
+    {
+      "path": "gallery/windcraft.png",
+      "role": "image"
+    },
+    {
+      "path": "gallery/sun-garden.webp",
+      "role": "image"
+    },
+    {
+      "path": "gallery/loop-dance.webp",
+      "role": "image"
+    },
+    {
+      "path": "gallery/tidal-rings.webp",
+      "role": "image"
+    },
+    {
+      "path": "gallery/printed-axle.webp",
+      "role": "image"
+    },
+    {
+      "path": "gallery/printed-608-shaft.webp",
+      "role": "image"
+    },
+    {
+      "path": "gallery/steel-bolt.webp",
+      "role": "image"
+    },
+    {
+      "path": "gallery/tail-and-pole.webp",
+      "role": "image"
+    },
+    {
+      "path": "gallery/fan-duet.webp",
+      "role": "image"
+    },
+    {
+      "path": "gallery/double-rose.webp",
+      "role": "image"
+    },
+    {
+      "path": "gallery/frost-lace.webp",
+      "role": "image"
+    },
+    {
+      "path": "gallery/slow-wave.webp",
+      "role": "image"
+    },
+    {
+      "path": "gallery/ember-web.webp",
+      "role": "image"
+    },
+    {
+      "path": "gallery/berry-dahlia.webp",
+      "role": "image"
+    },
+    {
+      "path": "gallery/golden-hive.webp",
+      "role": "image"
+    },
+    {
+      "path": "gallery/midnight-tide.webp",
+      "role": "image"
+    },
+    {
+      "path": "gallery/lagoon-loops.webp",
+      "role": "image"
+    },
+    {
+      "path": "gallery/winter-lattice.webp",
+      "role": "image"
+    },
+    {
+      "path": "gallery/ember-halo.webp",
+      "role": "image"
+    }
+  ]
+}

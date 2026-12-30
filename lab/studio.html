@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>WindCraft</title>
+<style>/*STYLES*/</style>
+</head>
+<body>
+<header>
+  <div class="identity">
+    <div class="brand"><svg id="mark" viewBox="-32 -32 64 64" aria-hidden="true"></svg><strong>WindCraft</strong></div>
+    <a id="coffee" href="https://buymeacoffee.com/postmanpat" target="_blank" rel="noopener noreferrer" aria-label="Buy me a coffee (opens in a new tab)" title="Support WindCraft on Buy Me a Coffee (opens in a new tab)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z" fill="#ffcc5d"/><path d="M17 10h1.7a3 3 0 1 1 0 6H17M3 21h16M8 6c1-1.6-1-2.1 0-3.8M12.5 6c1-1.6-1-2.1 0-3.8"/></svg>
+      Buy me a coffee
+    </a>
+  </div>
+  <div id="actions">
+    <button class="bare" id="reset" title="Reset to the double sunflower" aria-label="Reset to the double sunflower"><i data-icon="reset"></i></button>
+    <button id="open" class="bare" title="Open a design or paste a recipe"><i data-icon="open"></i>Open</button>
+    <button id="save" title="Save editable design as JSON"><i data-icon="save"></i>Save<span class="wide"> design</span></button>
+    <button id="u1" class="primary" title="Download the complete Snapmaker U1 project with supports off" aria-label="Save Snapmaker U1 project as 3MF"><i data-icon="download"></i><span class="wide">Save Snapmaker</span> U1 3MF</button>
+  </div>
+</header>
+<div id="workspace">
+  <aside id="controls" aria-label="Design settings">
+    <div class="tabs" role="group" aria-label="Settings">
+      <button data-panel="rotor" class="on">Rotors</button><button data-panel="hardware">Mount &amp; fit</button>
+    </div>
+    <div id="options">
+      <section id="rotor">
+        <div class="row"><h2>Pattern</h2><button class="light" id="shuffle"><i data-icon="shuffle"></i>Shuffle</button></div>
+        <div id="patterns" class="pattern-grid"></div>
+        <p id="description" class="sub"></p>
+        <div class="row"><h2>Colours</h2><span id="palette-name" class="sub"></span></div>
+        <div id="colours"></div>
+        <hr>
+        <div class="row"><h2>Geometry</h2><label class="switch">Twin<input type="checkbox" data-key="double"><span></span></label></div>
+        <div data-slot="diameter"></div>
+        <div class="twin" data-slot="ratio"></div>
+        <div class="twin"><label class="field">Rear pattern<select data-key="rear_style" id="rearStyle"></select></label></div>
+        <div class="columns">
+          <div data-slot="count"></div><div class="twin" data-slot="rear_count"></div>
+        </div>
+        <div data-slot="pitch"></div>
+        <div data-slot="sweep"></div>
+        <div data-slot="thickness"></div>
+        <p id="buildHint" class="sub"></p>
+        <div class="twin" data-slot="gap"></div>
+        <label class="switch line twin">Opposing rotation<input type="checkbox" data-key="counter"><span></span></label>
+        <label class="switch line">Reverse front direction<input type="checkbox" data-key="clockwise"><span></span></label>
+        <div class="twin" data-slot="phase"></div>
+      </section>
+      <section id="hardware" hidden>
+        <h2>Axle</h2>
+        <div class="choice" id="axles">
+          <button data-axle="printed"><strong>Printed axle</strong><span>Ø8 mm shaft with running clearance. Allow more room for wobble.</span></button>
+          <button data-axle="608"><strong>608 bearings</strong><span>One 8 × 22 × 7 mm bearing per rotor.</span></button>
+        </div>
+        <div id="axle608" hidden>
+          <label class="switch line" for="keyed">Print 608 axle<input id="keyed" type="checkbox" data-key="keyed" aria-describedby="axleHint"><span></span></label>
+          <p class="sub" id="axleHint"></p>
+        </div>
+        <div id="bore" class="sub"></div>
+        <div data-slot="fit"></div>
+        <button id="fit" class="full"><i data-icon="download"></i>Test three fits · 3MF</button>
+        <p class="sub">Count bumps on the rim. One is 0.10 mm tighter, two use your setting and three are 0.10 mm looser.</p>
+        <hr>
+        <h2>Mounting</h2>
+        <label class="field">Base<select data-key="base"><option value="pole">Round pole</option><option value="stake">Garden stake</option><option value="clamp">Post clamp</option><option value="none">Rotors only</option></select></label>
+        <div id="pole">
+          <div data-slot="pole_mm"></div>
+          <div id="poleSizes" role="group" aria-label="Common pole diameters in millimetres"></div>
+          <p id="poleHelp" class="sub">Measure across the outside of the pole. Enter 12 to 32 mm or pick a size above.</p>
+        </div>
+        <label class="field mount">Tail vane<select data-key="tail"><option value="leaf">Leaf</option><option value="arrow">Arrow</option></select></label>
+        <div class="sub" id="mountcopy"></div>
+        <button id="workshopList" class="full"><i data-icon="layers"></i>Hardware &amp; assembly notes</button>
+        <hr>
+        <h2>Separate plate files</h2>
+        <div data-slot="bed"></div>
+        <div data-slot="margin"></div>
+        <p class="sub">Use the shorter usable bed dimension for individual plate files. Allow space for brims. The U1 project uses its own layout.</p>
+      </section>
+    </div>
+  </aside>
+  <main>
+    <div id="view">
+      <div id="modes" role="group" aria-label="View">
+        <button data-view="rotors" class="on">Front</button>
+        <button data-view="assembly">3D kit</button>
+        <button data-view="exploded">Exploded</button>
+        <button data-view="plates">Plates</button>
+      </div>
+      <div id="viewport" aria-label="Three dimensional windmill preview" tabindex="0"></div>
+      <div id="history">
+        <button id="undo" title="Undo the last change (Ctrl + Z)" aria-label="Undo the last change" disabled><i data-icon="undo"></i></button>
+        <button id="redo" title="Redo the last change (Ctrl + Y)" aria-label="Redo the last change" disabled><i data-icon="redo"></i></button>
+      </div>
+      <div id="stageLabel"><span id="stageName"></span><small id="stageSize"></small></div>
+      <div class="viewtools">
+        <button id="enlarge" title="Focus view" aria-label="Focus view" aria-pressed="false"><i data-icon="focus"></i></button>
+        <button id="in" title="Zoom in" aria-label="Zoom in"><i data-icon="plus"></i></button>
+        <button id="out" title="Zoom out" aria-label="Zoom out"><i data-icon="minus"></i></button>
+        <button id="home" title="Frame the model" aria-label="Frame the model"><i data-icon="frame"></i></button>
+      </div>
+      <div class="playbar" id="playbar">
+        <button id="play" class="primary" aria-label="Play optical preview"><i data-icon="play"></i></button>
+        <div class="scrub"><div class="row"><strong>Motion study</strong><span>Illustrative</span></div><input id="time" type="range" min="0" max="360" step="0.1" value="0" aria-label="Rotate the windmill"></div>
+        <select id="speed" aria-label="Preview speed"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+      </div>
+      <div id="platebar" hidden></div>
+      <div id="message" role="alert" hidden></div>
+    </div>
+    <div id="gallery">
+      <div class="row"><h2 id="shelfTitle">Try a design</h2><button class="light" id="morePairs" aria-controls="presets" title="Keeps your size, mount and axle">5 more pairs →</button></div>
+      <div id="presets"></div>
+    </div>
+  </main>
+  <aside id="inspector" aria-label="Print settings and test results">
+    <h2><i data-icon="layers"></i>Snapmaker U1</h2>
+    <label class="switch line" for="rotorBrim">2 mm outer rotor brims<input type="checkbox" id="rotorBrim" aria-describedby="brimHint"><span></span></label>
+    <p class="hint" id="brimHint">Optional if petal tips lift.</p>
+    <label class="switch line" for="stabilize">Stabilise tall fittings (4–6 mm)<input type="checkbox" id="stabilize" checked><span></span></label>
+    <p class="sub">Open the 3MF as a project in Snapmaker Orca. Includes fit samples and spare mount keys. Supports are off.</p>
+    <hr>
+    <div class="row"><h2><i data-icon="breeze"></i>Wind check</h2><button id="info" class="bare" aria-label="How the estimates work" title="How the estimates work"><i data-icon="info"></i></button></div>
+    <div data-slot="wind"></div>
+    <div id="results"></div>
+    <hr>
+    <div id="illusion"></div>
+    <details id="motionOptions">
+      <summary>Try optical effects</summary>
+      <div id="looks"></div>
+      <div id="ratios" class="twin">
+        <label class="row" for="rearSpeed">Rear speed<select id="rearSpeed">
+          <option value="1">Same speed</option><option value="0.85">85%</option>
+          <option value="0.65">65%</option><option value="0.35">35%</option>
+          <option value="0">Hold still</option><option value="lock" id="lock">Match bands</option>
+        </select></label>
+        <p id="beat" class="hint"></p>
+        <button id="patternCheck" class="full"><i data-icon="eye"></i>Measure the pattern</button>
+      </div>
+      <p class="hint">Effects change the design. Rear speed only changes the preview. Wind and friction set the real speeds.</p>
+    </details>
+    <hr>
+    <div class="row"><h2>What to buy</h2><button id="copyList" class="light" title="Copy purchases and workshop notes"><i data-icon="copy"></i>Copy</button></div>
+    <ul class="supply" id="shopping"></ul>
+    <details id="workshopNotes"><summary>Workshop notes</summary><ul class="supply" id="workshop"></ul></details>
+    <hr>
+    <div id="readiness"></div>
+    <details id="kitlist"><summary>Printable parts</summary><div id="pieces"></div></details>
+    <button id="export" class="full"><i data-icon="download"></i>Separate STLs &amp; plates</button>
+    <hr>
+    <div class="row"><h2>SolidCraft</h2><button id="copy" class="light"><i data-icon="copy"></i>Copy code</button></div>
+    <p class="sub" id="recipeHint">In SolidCraft, open Model → WindCraft. Set Start with to Load recipe, then paste this code into Recipe.</p>
+    <input id="recipe" readonly aria-label="WindCraft recipe for SolidCraft">
+  </aside>
+</div>
+<dialog id="modal"><div class="row"><h1 id="modalTitle"></h1><button class="bare" id="close" aria-label="Close"><i data-icon="close"></i></button></div><div id="dialogBody"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>Enable JavaScript in a local browser to use the offline WindCraft designer.</noscript>
+<script>/*APP*/</script>
+</body></html>

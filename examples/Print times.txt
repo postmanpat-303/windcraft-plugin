@@ -1,0 +1,52 @@
+WINDCRAFT   /   DOUBLE SUNFLOWER   /   24.3 mm POLE
+
+Slice estimates from Snapmaker Orca 2.4.3. U1, 0.4 mm nozzle, 0.20 mm layers,
+PETG. Times use hours, minutes, seconds. Each complete kit includes six fit
+samples and one spare of each key. The short trials repeat parts of the
+complete kit. Print only the parts you still need.
+
+A - Printed axle   /   10:13:01   /   208.04 g
+01 Axle fit samples                 1:37:55    34.26 g
+02 Front sunflower 12 CCW           1:11:40    22.64 g
+03 Rear sunflower 14 CW             1:29:06    28.44 g
+04 Tail and spacers                 1:22:05    33.19 g
+05 24.3 mm mast and yoke            4:02:22    79.23 g
+06 Axle, nose and keys              0:29:53    10.28 g
+
+B - 608 printed shaft   /   10:18:48   /   209.85 g
+01 608 fit samples                  1:28:21    30.65 g
+02 Front sunflower 12 CCW           1:10:32    22.09 g
+03 Rear sunflower 14 CW             1:28:03    27.89 g
+04 Tail and spacers                 1:31:34    37.00 g
+05 24.3 mm mast and yoke            4:02:22    79.23 g
+06 Axle, nose and keys              0:37:56    12.99 g
+
+C - 608 steel bolt   /   10:06:00   /   203.82 g
+01 608 fit samples                  1:28:21    30.65 g
+02 Front sunflower 12 CCW           1:10:32    22.09 g
+03 Rear sunflower 14 CW             1:28:03    27.89 g
+04 Tail and spacers                 1:31:34    37.00 g
+05 24.3 mm mast and yoke            4:02:22    79.23 g
+06 Nose and keys                    0:25:08     6.96 g
+
+A - Shaft and key   /   0:14:20   /   5.91 g
+01 Printed axle and key             0:14:20     5.91 g
+
+B - Shaft and key   /   0:14:40   /   6.07 g
+01 Printed axle and key             0:14:40     6.07 g
+
+A - Fit check   /   1:00:32   /   20.77 g
+01 Test both colours on the printed axle  1:00:32    20.77 g
+
+All 21 plates were sliced independently. The audited extrusions contained
+zero support material. Rotor brims were off. Separate fitting brims were
+enabled for tall fittings. Check the first layer, small features, short
+bridges, seams and the complete printed fits. Actual results vary with
+filament, settings and machine calibration. No part has been physically
+printed or load-tested here.
+
+The plain kit needs the matching through-bore rotors. It cannot replace
+the steel bolt in a 608 hub. Version B keeps the 608 kit's rotor, yoke,
+nose and spacers and uses the 7.90 mm printed shaft with a short key.
+Only try B by hand and in gentle, supervised airflow. A printed key cannot
+clamp the bearing stack like a steel bolt. Stop if anything rocks or binds.

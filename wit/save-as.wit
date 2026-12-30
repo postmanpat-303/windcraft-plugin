@@ -1,0 +1,7 @@
+package craft:plugin@0.2.0;
+
+// Combine two existing 0.78 interfaces. No file or folder imports.
+world exporter-dialog-plugin {
+    include exporter-plugin;
+    export dialog-provider;
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "loop-dance",
+    "title": "Loop dance",
+    "params": {
+      "style": "toroidal", "ratio": 88, "count": 8, "rear_count": 10,
+      "sweep": 55, "phase": 12, "palette": "lagoon"
+    }
+  },
+  {
+    "id": "fan-duet",
+    "title": "Fan duet",
+    "params": {
+      "style": "fan", "ratio": 90, "count": 9, "rear_count": 11,
+      "sweep": 40, "phase": 12, "palette": "ember"
+    }
+  }
+]
