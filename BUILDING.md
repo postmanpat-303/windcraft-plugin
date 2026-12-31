@@ -32,6 +32,9 @@ The latest Studio is published separately from the pinned 2.6.0 plugin and kit. 
     node test-blade-advice.mjs
     node test-wind-ui.mjs
     node test-wind-ui.mjs --cpu
+    node test-slider-reset.mjs
+    node test-colours.mjs
+    node test-colours.mjs --cpu
     node test-regions.mjs
     node test-regions.mjs --cpu
     node package-studio.mjs

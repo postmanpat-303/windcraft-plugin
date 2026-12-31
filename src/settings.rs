@@ -3,37 +3,6 @@ use crate::rotor::Rotor;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
-pub const STYLES: [&str; 8] = [
-    "sunflower",
-    "spiral",
-    "optical",
-    "honeycomb",
-    "web",
-    "snowflake",
-    "rose",
-    "toroidal",
-];
-pub const AIR_STYLES: [&str; 9] = [
-    "sunflower",
-    "spiral",
-    "optical",
-    "honeycomb",
-    "web",
-    "snowflake",
-    "rose",
-    "toroidal",
-    "fan",
-];
-pub const COLORS: [(&str, &str, &str); 8] = [
-    ("sunrise", "#FFB51D", "#D55323"),
-    ("lagoon", "#12A99A", "#164769"),
-    ("eclipse", "#F2EDDA", "#273146"),
-    ("berry", "#DC356A", "#542457"),
-    ("peacock", "#1BC2BB", "#4935B8"),
-    ("frost", "#D9F9FF", "#357DC8"),
-    ("orchard", "#C1D634", "#126156"),
-    ("ember", "#FD7047", "#622247"),
-];
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
 #[serde(default, deny_unknown_fields)]
 pub struct Settings {
@@ -74,6 +43,12 @@ pub struct Settings {
     pub vane_colour: String,
     pub vane_code: String,
     pub palette: String,
+    #[cfg(all(
+        target_arch = "wasm32",
+        not(any(feature = "plugin", feature = "save-as"))
+    ))]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotor_colours: Option<[String; 2]>,
     pub layout: String,
     pub hardware: bool,
     pub bed: f64,
@@ -115,6 +90,11 @@ impl Default for Settings {
             vane_colour: "gold".into(),
             vane_code: String::new(),
             palette: "sunrise".into(),
+            #[cfg(all(
+                target_arch = "wasm32",
+                not(any(feature = "plugin", feature = "save-as"))
+            ))]
+            rotor_colours: None,
             layout: "assembly".into(),
             hardware: true,
             bed: 256.,
@@ -341,6 +321,19 @@ impl Settings {
         if !COLORS.iter().any(|c| c.0 == self.palette) {
             return Err("Choose a colour palette.".into());
         }
+        #[cfg(all(
+            target_arch = "wasm32",
+            not(any(feature = "plugin", feature = "save-as"))
+        ))]
+        if let Some(pair) = &self.rotor_colours {
+            if pair.iter().any(|c| {
+                c.len() != 7
+                    || !c.starts_with('#')
+                    || !c[1..].bytes().all(|b| b.is_ascii_hexdigit())
+            }) {
+                return Err("Choose two rotor colours in #RRGGBB format.".into());
+            }
+        }
         Ok(())
     }
     pub fn front_diameter(&self) -> f64 {
@@ -381,7 +374,14 @@ impl Settings {
         });
         (front, rear)
     }
-    pub fn colors(&self) -> (&'static str, &'static str) {
+    pub fn colors(&self) -> (&str, &str) {
+        #[cfg(all(
+            target_arch = "wasm32",
+            not(any(feature = "plugin", feature = "save-as"))
+        ))]
+        if let Some([front, rear]) = &self.rotor_colours {
+            return (front, rear);
+        }
         let (_, f, r) = COLORS
             .iter()
             .find(|c| c.0 == self.palette)
@@ -480,6 +480,41 @@ impl Settings {
         Ok(p)
     }
 }
+
+// WC1 and WC2 use this fixed catalogue. Studio stores optional custom RGB
+// values separately so both editions can open the same recipe code.
+pub const STYLES: [&str; 8] = [
+    "sunflower",
+    "spiral",
+    "optical",
+    "honeycomb",
+    "web",
+    "snowflake",
+    "rose",
+    "toroidal",
+];
+pub const AIR_STYLES: [&str; 9] = [
+    "sunflower",
+    "spiral",
+    "optical",
+    "honeycomb",
+    "web",
+    "snowflake",
+    "rose",
+    "toroidal",
+    "fan",
+];
+pub const COLORS: [(&str, &str, &str); 8] = [
+    ("sunrise", "#FFB51D", "#D55323"),
+    ("lagoon", "#12A99A", "#164769"),
+    ("eclipse", "#F2EDDA", "#273146"),
+    ("berry", "#DC356A", "#542457"),
+    ("peacock", "#1BC2BB", "#4935B8"),
+    ("frost", "#D9F9FF", "#357DC8"),
+    ("orchard", "#C1D634", "#126156"),
+    ("ember", "#FD7047", "#622247"),
+];
+
 #[cfg(test)]
 mod tests {
     use super::*;

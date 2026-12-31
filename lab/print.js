@@ -53,8 +53,18 @@ function mf(parts,settings){
   if(settings.construction!=='air')throw Error('Choose a WindCraft design to prepare these plates.');
   const app='WindCraft';
   let lines=[cp,'<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">'+app+'</metadata><resources>'];
+  // Keep the original material-free plates for the built-in palettes. Only
+  // custom rotor objects receive a core 3MF base material, never the fit parts.
+  const inks=settings.rotor_colours?[...new Set(parts.filter(p=>p.isRotor).map(p=>p.color))]:[];
+  const materialId=parts.length+1;
+  if(inks.length){
+    lines.push('<basematerials id="'+materialId+'">');
+    inks.forEach(c=>lines.push('<base name="Rotor '+xml(c)+'" displaycolor="'+xml(c)+'"/>'));
+    lines.push('</basematerials>');
+  }
   parts.forEach((p,i)=>{
-    lines.push('<object id="'+(i+1)+'" type="model" name="'+xml(p.name)+'"><mesh><vertices>');
+    const material=inks.length&&p.isRotor?' pid="'+materialId+'" pindex="'+inks.indexOf(p.color)+'"':'';
+    lines.push('<object id="'+(i+1)+'" type="model" name="'+xml(p.name)+'"'+material+'><mesh><vertices>');
     for(let j=0;j<p.pos.length;j+=3){
       lines.push('<vertex x="'+p.pos[j].toFixed(5)+'" y="'+p.pos[j+1].toFixed(5)+'" z="'+p.pos[j+2].toFixed(5)+'"/>');
     }
@@ -84,7 +94,7 @@ function explain(k,parts,u1,unit) {
   const instructions=[
     'WindCraft   /   '+k.code,
     'Nominal skin '+s.thickness+' mm, fin angle '+s.pitch+'° from the bed.','',
-    'WHAT TO BUY',...shoppingList(k),'','WORKSHOP NOTES',...workshopNotes(k,u1),'',
+    'WHAT YOU WILL NEED',...shoppingList(k),'','WORKSHOP NOTES',...workshopNotes(k,u1),'',
     'Use a separate 3MF for each suggested plate. Alternatively use the individual STL files.',
     'Dimensions are millimetres. Verify orientation, toolpaths, margins, supports and adhesion in your slicer.',
     'The plates are geometry only. They contain no printer settings or toolpaths.',
@@ -122,10 +132,17 @@ function explain(k,parts,u1,unit) {
   }
   return instructions.join('\r\n')+'\r\n';
 }
+// Older Studio versions validate every settings key. Store the RGB pair
+// alongside preview preferences so they can still read the named palette.
+export function designRecord(k,preview,u1){
+  const {rotor_colours:colours,...settings}=k.settings;
+  if(colours)preview={...preview,rotorColours:colours};
+  return {version:1,code:k.code,settings,preview,u1};
+}
 export function bundleKit(k,fit,preview,u1){
   const data={},parts=printParts(k);
   data['Start here.txt']=enc(explain(k,parts,u1,preview?.windUnit===imperial?imperial:metric));
-  data['WindCraft.json']=enc(JSON.stringify({version:1,code:k.code,settings:k.settings,preview,u1},null,2));
+  data['WindCraft.json']=enc(JSON.stringify(designRecord(k,preview,u1),null,2));
   data['Wind estimates.json']=enc(JSON.stringify(k.report,null,2));
   for(let i=1;i<=k.plan.plates;i++){
     const plate=parts.filter(p=>p.plate===i);

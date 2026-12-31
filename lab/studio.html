@@ -35,8 +35,27 @@
         <p id="description" class="sub"></p>
         <div class="row"><h2>Colours</h2><span id="palette-name" class="sub"></span></div>
         <div id="colours"></div>
+        <details id="customColours">
+          <summary>Custom colours <i id="pairPreview" aria-hidden="true"></i></summary>
+          <div class="colourForm">
+            <label for="frontColour">Front</label>
+            <div class="colourWell">
+              <input id="frontColour" type="color" title="Pick a front rotor colour">
+              <input id="frontHex" type="text" aria-label="Front rotor hex colour" autocomplete="off" spellcheck="false">
+            </div>
+            <button type="button" class="twin bare" id="swapColours" title="Swap front and rear colours" aria-label="Swap front and rear colours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20V4m-4 4 4-4 4 4M17 4v16m-4-4 4 4 4-4"/></svg></button>
+            <label class="twin" for="rearColour">Rear</label>
+            <div class="twin colourWell">
+              <input id="rearColour" type="color" title="Pick a rear rotor colour">
+              <input id="rearHex" type="text" aria-label="Rear rotor hex colour" autocomplete="off" spellcheck="false">
+            </div>
+          </div>
+          <p role="alert" id="colourError" hidden></p>
+          <p class="sub" id="colourHelp">Pick a colour or enter a hex code. Choose a palette above to go back.</p>
+        </details>
         <hr>
         <div class="row"><h2>Geometry</h2><label class="switch">Twin<input type="checkbox" data-key="double"><span></span></label></div>
+        <p id="resetTip" class="sub"><span>Double-click</span><span>Double-tap</span> a slider handle to reset it.</p>
         <div data-slot="diameter"></div>
         <div class="twin" data-slot="ratio"></div>
         <div class="twin"><label class="field">Rear pattern<select data-key="rear_style" id="rearStyle"></select></label></div>
@@ -202,7 +221,7 @@
       <p class="hint">Wind controls the preview. Rear speed sets the ratio when both rotors turn. Real speeds will vary with friction and airflow.</p>
     </details>
     <hr>
-    <div class="row"><h2>What to buy</h2><button id="copyList" class="light" title="Copy purchases and workshop notes"><i data-icon="copy"></i>Copy</button></div>
+    <div class="row"><h2>What you will need</h2><button id="copyList" class="light" title="Copy the list and workshop notes"><i data-icon="copy"></i>Copy</button></div>
     <ul class="supply" id="shopping"></ul>
     <details id="workshopNotes"><summary>Workshop notes</summary><ul class="supply" id="workshop"></ul></details>
     <hr>
@@ -212,6 +231,7 @@
     <hr>
     <div class="row"><h2>SolidCraft</h2><button id="copy" class="light"><i data-icon="copy"></i>Copy code</button></div>
     <p class="sub" id="recipeHint">In SolidCraft, open Model → WindCraft. Set Start with to Load recipe, then paste this code into Recipe.</p>
+    <p class="sub" id="colourRecipe" hidden></p>
     <input id="recipe" readonly aria-label="WindCraft recipe for SolidCraft">
   </aside>
 </div>

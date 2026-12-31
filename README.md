@@ -19,6 +19,10 @@ The **double sunflower** has a 12-petal front rotor and a 14-petal rear rotor. W
 
 Choose from nine blade patterns and eight palettes. Set 5–20 blades per rotor, a 120–240 mm diameter and a 12–32 mm round pole. You can also use a stake, post clamp or no mount.
 
+**Pick your own colours in [Studio](https://postmanpat-303.github.io/windcraft-plugin/studio/)**. Expand **Rotors → Custom colours**. Select the front and rear swatches or enter hex codes such as **#39DAD3** and **#7322B6**. The arrows swap the two colours. Select a palette above to go back. **Save design** keeps the exact colours, as do the U1 project and rotor plate 3MF files. Select matching filaments in your slicer. A SolidCraft recipe code uses the named palette, and STL files contain geometry only.
+
+**Reset one slider** by double-clicking its handle, double-tapping it on a phone or pressing Enter with the slider focused. Hover over the slider to see the default. Choose **Undo** to get your previous setting back. The separate reset button in the header returns the whole design to the double sunflower.
+
 ## Try the wind where you live
 
 [**Open WindCraft Studio**](https://postmanpat-303.github.io/windcraft-plugin/studio/) · [**Download the offline Studio ZIP**](https://postmanpat-303.github.io/windcraft-plugin/studio/WindCraft-Studio.zip) · [Wind data and method](tools/wind-atlas/)

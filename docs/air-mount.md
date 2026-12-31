@@ -2,7 +2,7 @@
 
 Keep the supplied orientation and 100% scale for every part. See the [assembly guide](../ASSEMBLY.md) for the fitting order. Measure the outside diameter of your pole before you print the socket.
 
-## What to buy
+## What you will need
 
 Choose **one axle** and **one mount**. Quantities are per complete spinner. Bolt lengths are measured under the head. All dimensions below are in millimetres. Use corrosion-resistant hardware.
 

@@ -1,10 +1,12 @@
 import {makeEngine,convertRecipe} from './engine.js';
 import {viewer,tile} from './render.js';
 import {airPatterns,palettes,recipes,variants,optic,rotorTitle,findPattern,interference,looks} from './catalog.js';
-import {bundleKit,shoppingList,workshopNotes,fitFile,saveBlob,printAdvice} from './print.js';
+import {bundleKit,shoppingList,workshopNotes,fitFile,saveBlob,printAdvice,designRecord} from './print.js';
+import {setupColours,paletteName} from './colours.js';
 import {patternCard} from './shadow.js';
 import {metric,imperial,maxWind,shownWind,readWind,windMotion} from './wind.js';
 import {regionalWind} from './regions.js';
+import {bindSliderReset} from './slider-reset.js';
 import extraPairs from '../air-presets.json' with {type:'json'};
 
 const $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)];
@@ -64,6 +66,7 @@ $('#modal').addEventListener('click',ev=>{
 const build=makeEngine(WINDCRAFT_BINARY);
 const air={construction:'air',pitch:52,thickness:1,bearing:false,gap:12};
 const base=build(air).settings;
+let starter=null;
 let s={...base},kit,view='rotors',plate=1,playing=false,angle=0,chosen=0,need=false;
 let windUnit=metric,backAngle=0,held=false,rates={front:0,rear:0};
 const compact=matchMedia('(max-width:760px)');
@@ -82,12 +85,16 @@ byId('windJump').onclick=()=>{
 const airRecipes=[...recipes,...extraPairs.map(({title,params,id})=>[title,params,id])];
 const filePrefix=()=>'WindCraft-';
 let edits=[],cursor=-1,restoring=false,merge=null;
+const syncColours=setupColours(()=>s,(pair,side)=>{
+  edit({rotor_colours:pair});
+  if(side!==null)merge='colour-'+side;
+});
 function remember(){
   const key=JSON.stringify(s),prior=edits[cursor],at=performance.now();
   if(!restoring&&key!==prior?.key){
     if(merge&&prior?.merge===merge&&at-prior.at<600&&cursor===edits.length-1)cursor--;
     edits.splice(cursor+1);
-    edits.push({key,at,merge,chosen,rate:$('#rearSpeed').value});
+    edits.push({key,at,merge,chosen,starter,rate:$('#rearSpeed').value});
     if(edits.length>80)edits.shift();
     cursor=edits.length-1;
   }
@@ -97,7 +104,7 @@ function remember(){
 function restore(step){
   if(need){need=false;update(s);}
   const item=edits[cursor+step];if(!item)return;
-  cursor+=step;chosen=item.chosen;$('#rearSpeed').value=item.rate;
+  cursor+=step;chosen=item.chosen;starter=item.starter;$('#rearSpeed').value=item.rate;
   if(chosen>=0)showPairs(chosen>=8);
   pause();motion(0);show('#toast',false);
   restoring=true;
@@ -123,6 +130,38 @@ function setPanel(panel){
 $$('.tabs button').forEach(t=>t.onclick=()=>setPanel(t.dataset.panel));
 const assembled=()=>view==='rotors'||view==='assembly';
 const windText=(ms,places=1)=>ms==null?'—':shownWind(ms,windUnit,places)+' '+windUnit;
+function defaultFor(k){
+  if(k==='gap'){
+    const gap=starter?.gap??base.gap;
+    return !s.bearing&&s.diameter>210?Math.max(16,gap):gap;
+  }
+  if(starter&&['ratio','count','sweep','phase'].includes(k))return starter[k];
+  if(starter&&k==='rear_count'&&starter.rear_style===s.rear_style)return starter.rear_count;
+  if(k==='count')return findPattern(s.style)[2];
+  if(k==='rear_count')return s.rear_style==='match'?findPattern(s.style)[2]+2:findPattern(s.rear_style)[2];
+  if(k==='sweep')return findPattern(s.style)[3];
+  return base[k];
+}
+function defaultLabel(k){
+  const v=defaultFor(k),unit=sliders[k][4];
+  return k==='wind'?windText(v):String(v)+(unit==='mm'?' mm':unit);
+}
+function resetHint(el){
+  const msg='Double-click the handle or press Enter to reset to '+defaultLabel(el.dataset.key)+'.';
+  el.title=msg;el.setAttribute('aria-description',msg);
+}
+function resetSlider(k){
+  if(!current())return;
+  const value=defaultFor(k);
+  if(s[k]===value)return;
+  // Give the reset its own history entry even immediately after a drag.
+  merge=null;
+  if(!['wind','bed','margin'].includes(k))chosen=-1;
+  if(update({...s,[k]:value})){
+    if(k==='wind'&&assembled()&&!playing&&!held&&!noMotion.matches)playback(true);
+    notify(sliders[k][0]+' reset to '+defaultLabel(k)+' · Undo to go back');
+  }
+}
 function syncWind(){
   const mph=windUnit===imperial,d=shownWind(s.wind,windUnit);
   $('#windUnits').setAttribute('aria-checked',String(mph));
@@ -132,7 +171,7 @@ function syncWind(){
     el.max=shownWind(maxWind,windUnit);
     el.setAttribute('aria-label','Wind speed in '+(mph?'miles':'kilometres')+' per hour');
     if(el.type==='range'||el!==document.activeElement)el.value=d;
-    if(el.type==='range'){el.setAttribute('aria-valuetext',windText(s.wind));paintRange(el);}
+    if(el.type==='range'){el.setAttribute('aria-valuetext',windText(s.wind));paintRange(el);resetHint(el);}
   }
   $('#previewWind').textContent=windText(s.wind);
 }
@@ -223,6 +262,8 @@ $('#windAction').onclick=()=>{
 };
 $('#speed').onchange=previewStatus;
 $('#time').oninput=e=>{playback(false,true);motion(+e.target.value);};
+$('#time').title='Double-click the handle or press Enter to return to the start.';
+bindSliderReset($('#time'),()=>{playback(false,true);motion(0);});
 $('#home').onclick=()=>canvas.frame();
 $('#in').onclick=()=>canvas.zoom(1.2);$('#out').onclick=()=>canvas.zoom(1/1.2);
 function setView(next,reset=true){
@@ -342,15 +383,15 @@ function sync(){
     const v=el.dataset.key==='leaf_veins'?veinsOn():s[el.dataset.key];
     if(el.type==='checkbox')el.checked=v;
     else if(document.activeElement!==el||!['number','text'].includes(el.type))el.value=v;
-    if(el.type==='range')paintRange(el);
+    if(el.type==='range'){paintRange(el);resetHint(el);}
   });
   show('.twin',s.double);show('.mount',s.base!=='none');
   syncVane();
   $('#description').textContent=s.style==='fan'?'Wide swept fins. Try different front and rear counts to vary the waves.':findPattern(s.style)[4];
-  $('#palette-name').textContent=palettes.find(q=>q[0]===s.palette)[1];
+  syncColours();
   $$('[data-axle]').forEach(b=>toggle(b,(b.dataset.axle==='608')===s.bearing));
   $$('[data-style]').forEach(b=>toggle(b,b.dataset.style===s.style));
-  $$('[data-palette]').forEach(b=>toggle(b,b.dataset.palette===s.palette));
+  $$('[data-palette]').forEach(b=>toggle(b,!s.rotor_colours&&b.dataset.palette===s.palette));
   $$('#presets button').forEach((b,i)=>toggle(b,i===chosen));
 }
 function update(next,reset=false){
@@ -360,6 +401,7 @@ function update(next,reset=false){
     const built=build({...next,construction:'air',layout:'assembly',plate:0,hardware:true});
     if(!built.code.startsWith('WC2/'))throw Error('Open a WindCraft recipe or convert an older recipe first.');
     kit=built;s=kit.settings;
+    if(!restoring&&reset)starter=next.mode==='preset'||next.mode==='shuffle'?s:null;
     const wasOpen=$('#results details')?.open;
     if(onlyWind)syncWind();else sync();
     inspectors();if(wasOpen)$('#results details').open=true;
@@ -371,6 +413,7 @@ function update(next,reset=false){
   }catch(e){fail(e);return false;}
 }
 function edit(patch){
+  if('style' in patch)starter=null;
   merge=Object.keys(patch).length===1&&typeof Object.values(patch)[0]==='number'?Object.keys(patch)[0]:null;
   if(!('wind'in patch||'bed'in patch||'margin'in patch))chosen=-1;
   s={...s,...patch};need=true;
@@ -394,6 +437,7 @@ function changeWind(el){
 }
 for(const el of $$('[data-key]')){
   const k=el.dataset.key;
+  if(el.type==='range')bindSliderReset(el,()=>resetSlider(k));
   if(k==='wind'){
     el.addEventListener(el.type==='number'?'change':'input',()=>changeWind(el));
   }else if(el.type==='number'){
@@ -465,7 +509,7 @@ function populate(){
   for(const [id,name,c,d] of palettes){
     const b=document.createElement('button');b.title=name;b.setAttribute('aria-label',name);
     b.style.background='linear-gradient(125deg,'+c+' 50%,'+d+' 50%)';b.dataset.palette=id;
-    b.onclick=()=>edit({palette:id});$('#colours').append(b);
+    b.onclick=()=>{show('#colourError',false);edit({palette:id,rotor_colours:undefined});};$('#colours').append(b);
   }
   for(const [name,params,rate] of looks){
     const b=document.createElement('button');b.textContent=name;
@@ -473,7 +517,7 @@ function populate(){
       chosen=-1;pause();motion(0);view='rotors';need=false;
       $('#rearSpeed').value=rate;
       const gap=Math.max(s.gap,params.gap||8,s.bearing?8:s.diameter>210?16:12);
-      update({...s,double:true,counter:true,rear_style:'match',...params,gap,thickness:s.thickness},true);
+      update({...s,double:true,counter:true,rear_style:'match',rotor_colours:undefined,...params,gap,thickness:s.thickness},true);
       if(window.innerWidth<=760)$('#view').scrollIntoView({block:'start'});
       notify('Press play to see '+name.toLowerCase());
     };
@@ -482,7 +526,7 @@ function populate(){
 }
 $('#shuffle').onclick=()=>{
   const seed=1+Math.floor(Math.random()*999999);
-  chosen=-1;need=false;update({...s,mode:'shuffle',seed});notify('Design #'+seed+' · keep editing or save this recipe');
+  chosen=-1;need=false;update({...s,mode:'shuffle',rotor_colours:undefined,seed});notify('Design #'+seed+' · keep editing or save this recipe');
 };
 $('#reset').onclick=()=>{regions.reset(false);loadU1();chosen=0;showPairs(false);pause();motion(0);view='rotors';plate=1;need=false;$('#rearSpeed').value='1';$('#speed').value='1';show('#toast',false);update(base,true);setPanel('rotor');};
 function current(){
@@ -490,11 +534,11 @@ function current(){
   return kit?.settings===s;
 }
 function workshopText(){
-  return ['WindCraft · '+kit.code,'','WHAT TO BUY',...shoppingList(kit),'','WORKSHOP NOTES',...workshopNotes(kit,u1Options())].join('\n');
+  return ['WindCraft · '+kit.code,'','WHAT YOU WILL NEED',...shoppingList(kit),'','WORKSHOP NOTES',...workshopNotes(kit,u1Options())].join('\n');
 }
 $('#workshopList').onclick=()=>{
   if(!current())return;
-  modal('Hardware & assembly','<button id="saveList" class="full primary">'+icon('download')+'Download notes · TXT</button><h2>What to buy</h2><ul class="supply"></ul><h2>Workshop notes</h2><ul class="supply"></ul>');
+  modal('Hardware & assembly','<button id="saveList" class="full primary">'+icon('download')+'Download notes · TXT</button><h2>What you will need</h2><ul class="supply"></ul><h2>Workshop notes</h2><ul class="supply"></ul>');
   const lists=$$('#dialogBody ul');
   for(const [i,id] of ['shopping','workshop'].entries()){
     lists[i].append(...[...byId(id).children].map(el=>el.cloneNode(true)));
@@ -506,7 +550,7 @@ $('#copyList').onclick=async()=>{
   const text=workshopText();
   try{await navigator.clipboard.writeText(text);notify('Workshop list copied');}
   catch{
-    modal('Workshop list','<textarea id="manualList" rows="12" readonly aria-label="Purchases and workshop notes"></textarea><p>Press Ctrl+C or ⌘C to copy.</p>');
+    modal('Workshop list','<textarea id="manualList" rows="12" readonly aria-label="Hardware list and workshop notes"></textarea><p>Press Ctrl+C or ⌘C to copy.</p>');
     $('#manualList').value=text;$('#manualList').select();
   }
 };
@@ -529,7 +573,7 @@ $('#u1').onclick=()=>{
 };
 async function copyCode(){
   if(!current())return;
-  try{await navigator.clipboard.writeText(kit.code);notify(kit.code.split('/')[0]+' code copied');}
+  try{await navigator.clipboard.writeText(kit.code);notify(s.rotor_colours?'Code copied with the '+paletteName(s)+' palette. Save design keeps custom colours.':kit.code.split('/')[0]+' code copied');}
   catch{byId('recipe').select();notify('Press Ctrl+C or ⌘C to copy');}
 }
 $('#copy').onclick=copyCode;
@@ -563,7 +607,7 @@ $('#recipe').onclick=ev=>ev.target.select();
 const previewSettings=()=>({rearSpeed:$('#rearSpeed').value,speed:$('#speed').value,windUnit});
 $('#save').onclick=()=>{
   if(!current())return;
-  saveBlob(filePrefix()+s.style+'.json',JSON.stringify({version:1,code:kit.code,settings:s,preview:previewSettings(),u1:u1Options()},null,2),'application/json');
+  saveBlob(filePrefix()+s.style+'.json',JSON.stringify(designRecord(kit,previewSettings(),u1Options()),null,2),'application/json');
   notify('Design downloaded');
 };
 $('#open').onclick=()=>{
@@ -595,7 +639,13 @@ $('#open').onclick=()=>{
       const input=saved&&!previous?
         {...local,construction:'air',mode:'design',code:''}:
         {...air,mode:'code',code,bed:local.bed,margin:local.margin,wind:local.wind};
-      const check=build({...input,layout:'assembly',plate:0,hardware:true});
+      const colours=saved?.preview?.rotorColours;
+      if(colours!==undefined&&(!Array.isArray(colours)||colours.length!==2||
+        colours.some(v=>typeof v!=='string'||!/^#[0-9a-f]{6}$/i.test(v)))){
+        throw Error('Choose a design with two rotor colours in #RRGGBB format.');
+      }
+      const check=build({...input,layout:'assembly',plate:0,hardware:true,
+        rotor_colours:colours?.map(v=>v.toUpperCase())});
       if(file&&!previous&&code!==check.code)throw Error('The saved code does not match these settings.');
       chosen=-1;need=false;pause();motion(0);view='rotors';
       for(const field of ['rearSpeed','speed']){
@@ -649,7 +699,7 @@ const regions=regionalWind({
   },
   selectBlades(patch,name){
     if(!current())return;
-    chosen=-1;merge=null;
+    chosen=-1;merge=null;starter=null;
     if(update({...s,...patch})){
       if(!assembled())setView('rotors');
       notify(name+' blades selected · Undo to go back');

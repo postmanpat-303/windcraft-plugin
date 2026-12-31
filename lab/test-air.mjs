@@ -93,6 +93,7 @@ function inspectArchive(bytes,k){
   assert.deepEqual(JSON.parse(text('Wind estimates.json')),k.report);
   const notes=text('Start here.txt');
   assert.match(notes,/^WindCraft +\/ +WC2\//);
+  assert.match(notes,/^WHAT YOU WILL NEED$/m);
   assert.doesNotMatch(notes,retiredBrand);
   assert(notes.includes(k.code));
   assert.match(notes,/supports off/);
@@ -301,11 +302,14 @@ try{
   assert(poleCode.endsWith('/25.4'));
   const pole=fromCode(poleCode);
   assert.deepEqual(await $('#shopping li').allTextContents(),pole.shopping);
+  assert.equal(await $('#copyList').evaluate(button=>button.previousElementSibling.textContent),'What you will need');
   assert.deepEqual((await $('#workshop li').allTextContents()).slice(0,-1),pole.workshop);
   assert(!await $('#rotorBrim').isChecked());
   assert(await $('#stabilize').isChecked());
   await click('#workshopList');
+  assert.equal(await $('#dialogBody h2').first().textContent(),'What you will need');
   const notes=(await download('#saveList')).toString('utf8');
+  assert.match(notes,/^WHAT YOU WILL NEED$/m);
   assert.match(notes,/Rotor brims off.*Tall fittings use 4–6 mm/);
   assert.match(notes,/^WindCraft · WC2\//);
   assert.doesNotMatch(notes,retiredBrand);
