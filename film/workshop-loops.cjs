@@ -5,6 +5,7 @@ const path=require('node:path');
 const assert=require('node:assert/strict');
 const gallery=path.resolve(__dirname,'../gallery');
 const sets={
+ 'sun-and-loops':['sun-garden','loop-dance'],
  'tide-and-lace':['midnight-tide','frost-lace'],
  'rings-and-web':['tidal-rings','ember-web'],
  'fan-rose-hive':['fan-duet','double-rose','golden-hive']

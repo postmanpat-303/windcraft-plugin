@@ -2,11 +2,22 @@
 
 Design a printable windmill with one rotor or two layers that turn in opposite directions. Preview the motion in WindCraft Studio, build the assembly in SolidCraft or go straight to the slicer.
 
+**[▶ Watch the printed windmill in the garden · 0:38](https://postmanpat-303.github.io/windcraft-plugin/garden/)** · [See the clip on GitHub](GARDEN.md)
+
 **[Open in SolidCraft Workshop](https://workshop.solidcraft.io/plugin/mrgreen/windcraft)** · **[Download the plugin · v2.7.0](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.7.0/windcraft-2.7.0.zip)** · [Standalone Studio](https://postmanpat-303.github.io/windcraft-plugin/studio/) · [Complete kit with animated guide](https://github.com/postmanpat-303/windcraft-plugin/releases/download/kit-2.7.0/WindCraft-Complete-Kit-2.7.0.zip) · [All 15 designs](gallery/README.md) · [Interactive assembly player](https://postmanpat-303.github.io/windcraft-plugin/) · [Assembly guide](ASSEMBLY.md)
 
 [![WindCraft with a golden double sunflower, a turquoise loop spinner and a berry rose](gallery/windcraft.png)](gallery/README.md)
 
-*AI-generated cover illustration. The animations below use WindCraft’s 3D geometry.*
+*AI-generated cover illustration. The garden clip shows a real print. The design previews use WindCraft’s 3D geometry.*
+
+## WindCraft after dark
+
+Watch the spaces between the blades as the wind picks up. Select the picture to pause, slow down or watch full screen.
+
+<p align="center">
+  <a href="https://postmanpat-303.github.io/windcraft-plugin/garden/"><img src="gallery/windcraft-after-dark.webp" alt="Play the garden test. Two wavy printed rotors turn on a pole at night." width="252"></a><br>
+  <a href="https://postmanpat-303.github.io/windcraft-plugin/garden/"><strong>▶ Play the garden test · 0:38</strong></a> · <a href="https://postmanpat-303.github.io/windcraft-plugin/garden/windcraft-after-dark.mp4">Open MP4</a>
+</p>
 
 ## Start without a bolt
 

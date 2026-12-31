@@ -2,6 +2,10 @@
 
 [WindCraft](https://github.com/postmanpat-303/windcraft-plugin) · [Download Studio](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.7.0/WindCraft-Studio.html) · [Full offline gallery](https://github.com/postmanpat-303/windcraft-plugin/releases/download/kit-2.7.0/WindCraft-Complete-Kit-2.7.0.zip)
 
+## WindCraft after dark
+
+[**▶ Watch the printed windmill in the garden · 0:38**](https://postmanpat-303.github.io/windcraft-plugin/garden/) · [View the animated clip on GitHub](../GARDEN.md)
+
 ## Assembly tutorials
 
 **[Open the interactive assembly player](https://postmanpat-303.github.io/windcraft-plugin/)** · Choose your hardware below. Press **Play** or **Pause**, slow the motion to ¼ speed or turn on **Pause after each step**. **Replay step** shows one operation again. Drag the model to look behind a part.

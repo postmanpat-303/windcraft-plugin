@@ -2,11 +2,17 @@
 
 Design a windmill with one rotor or two that spin in opposite directions. Choose from nine blade patterns. Pick a palette or bring your own colours from Studio. Choose a pole, stake, post clamp or no mount.
 
-[**Interactive assembly guides**](https://github.com/postmanpat-303/windcraft-plugin/blob/main/ASSEMBLY.md) · Choose your shaft below to see a preview, play each step or download the video.
+[**Watch the garden test · 0:38**](https://github.com/postmanpat-303/windcraft-plugin/blob/main/GARDEN.md) · [**Interactive assembly guides**](https://github.com/postmanpat-303/windcraft-plugin/blob/main/ASSEMBLY.md)
 
-The cover is an AI illustration. The gallery animations show the generated geometry. They illustrate the motion, and actual speed depends on wind and friction.
+## WindCraft after dark
 
-![Double sunflower with the front and rear rotors turning in opposite directions](gallery/sun-garden.webp)
+Both rotors printed beautifully! Watch the gaps between the blades as the wind picks up. Next time I’ll try the darker rotor at the front to see if the ripple stands out more.
+
+[![WindCraft after dark. Watch the real printed windmill turn in the garden.](gallery/windcraft-after-dark.webp) **▶ Watch with playback controls · 0:38**](https://github.com/postmanpat-303/windcraft-plugin/blob/main/GARDEN.md)
+
+Select **Play the video** on GitHub to pause, watch at half speed or jump to the green tail turning at 0:21.
+
+The garden clip shows a real print. The cover is an AI illustration. The other animations show WindCraft’s 3D designs.
 
 ## Bring your colours from Studio
 
@@ -95,7 +101,7 @@ Keep **windcraft-vane** in Tags so makers can find your design. The built-in lis
 
 ## Explore the designs
 
-![Two open-loop rotors](gallery/loop-dance.webp)
+![The double sunflower and the open-loop windmill in turn](gallery/sun-and-loops.webp)
 
 Browse [15 moving designs](https://github.com/postmanpat-303/windcraft-plugin/tree/main/gallery) or extract the [offline kit](https://github.com/postmanpat-303/windcraft-plugin/releases/download/kit-2.7.0/WindCraft-Complete-Kit-2.7.0.zip) and open **Start here.html** for examples, tutorials and hardware lists.
 
