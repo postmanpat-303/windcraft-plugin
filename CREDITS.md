@@ -17,7 +17,9 @@ WindCraft started with a question. Could someone choose two different flowers, p
 
 ## The makers behind the ideas
 
-[![BamBam Design’s Sunflower Windmill and HenryTheMaker’s miniature motor fan](gallery/credits-makers.png)](https://postmanpat-303.github.io/windcraft-plugin/credits/)
+| [![BamBam Design · Sunflower Windmill](gallery/credit-bambam.png)](https://makerworld.com/en/models/425419-sunflower-windmill-customizable-system) | [![HenryTheMaker · Nine-blade fan](gallery/credit-henry.png)](https://makerworld.com/en/models/627135-9-blade-fan-blades) |
+| :---: | :---: |
+| [![LCC · Toroidal Garden Spinner](gallery/credit-lcc.png)](https://makerworld.com/en/models/531413-toroidal-garden-spinner-with-bearings-mountable) | [![Brent Peterson · Toroidal Propeller Lab](gallery/credit-peterson.png)](https://makerworld.com/en/models/1033053-toroidal-propeller-lab-customizable-rings) |
 
 [**BamBam Design**](https://makerworld.com/en/@BamBamDesign) brought the original inspiration together in the [Windmill collection](https://makerworld.com/en/collections/1329083-windmill). Four designs in particular shaped the questions we explored.
 
@@ -28,22 +30,30 @@ WindCraft started with a question. Could someone choose two different flowers, p
 
 [**HenryTheMaker**](https://makerworld.com/en/@henry140) designed [9-blade fan blades](https://makerworld.com/en/models/627135-9-blade-fan-blades) for a miniature electric motor. The original shows the curved rotor beside the motor. That blade count inspired the front rotor of **Fan duet**.
 
-[![LCC’s hanging garden spinner and Brent Peterson’s adjustable ring propellers](gallery/credits-loops.png)](https://postmanpat-303.github.io/windcraft-plugin/credits/)
-
 [**LCC**](https://makerworld.com/en/@LumleyCustom) designed a [Toroidal Garden Spinner](https://makerworld.com/en/models/531413-toroidal-garden-spinner-with-bearings-mountable) with four 608RS bearings. It stands on a post or hangs beneath a beam. The swivel lets it face the wind.
 
 [**Brent Peterson**](https://makerworld.com/en/@BrentPeterson) made [Toroidal Propeller Lab](https://makerworld.com/en/models/1033053-toroidal-propeller-lab-customizable-rings), an OpenSCAD tool for adjusting blade count, pitch and diameter. His stack of colourful loop propellers shows the range of sizes.
 
 ## What NASA taught us about wind
 
-[![NASA Glenn’s shape comparison and the F7–A7 wind tunnel study at NASA Lewis](gallery/credits-wind.png)](https://postmanpat-303.github.io/windcraft-plugin/credits/#science)
+### NASA Glenn
+
+[**Open NASA’s original shape and drag comparison ↗**](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/shape-effects-on-drag/)
+
+<a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/shape-effects-on-drag/"><img src="gallery/credit-nasa-glenn.png" width="360" alt="Open Shape Effects on Drag by Tom Benson and the NASA Glenn team"></a>
 
 Thank you to **Tom Benson** and the [NASA Glenn Research Center team behind the *Beginner’s Guide to Aeronautics*](https://www.grc.nasa.gov/WWW/K-12/airplane/credit.html). Two lessons helped us make early estimates of the forces on WindCraft’s blades and tail.
 
 - [The drag equation](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-equation/) explains why a gust matters. For the same air density, area and drag coefficient, doubling the relative air speed gives four times the drag.
 - [Shape effects on drag](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/shape-effects-on-drag/) compares objects facing the airflow. We used NASA’s flat plate as a reference. A curved, moving petal encounters a different airflow, so the load on a real print still needs to be measured.
 
-**James H. Dittmar** at NASA Lewis Research Center studied [how spacing affects the interaction noise of counter-rotating propellers](https://ntrs.nasa.gov/citations/19870018963). His F7–A7 wind tunnel model had eight blades on each rotor. See [the original apparatus in Figures 3 and 4](https://ntrs.nasa.gov/api/citations/19870018963/downloads/19870018963.pdf#page=13). The study involved aircraft propellers at cruise speeds. WindCraft’s garden rotors need their own tests.
+### NASA Lewis
+
+[**Read the original F7–A7 wind tunnel study ↗**](https://ntrs.nasa.gov/citations/19870018963)
+
+<a href="https://ntrs.nasa.gov/citations/19870018963"><img src="gallery/credit-nasa-lewis.png" width="360" alt="Read James H. Dittmar’s study of two counter-rotating propellers"></a>
+
+**James H. Dittmar** at NASA Lewis Research Center studied how spacing affects the interaction noise of counter-rotating propellers. His F7–A7 wind tunnel model had eight blades on each rotor. See [the original apparatus in Figures 3 and 4](https://ntrs.nasa.gov/api/citations/19870018963/downloads/19870018963.pdf#page=13). The study involved aircraft propellers at cruise speeds. WindCraft’s garden rotors need their own tests.
 
 ## What reaches the second rotor?
 
@@ -53,11 +63,21 @@ Thank you to **Tom Benson** and the [NASA Glenn Research Center team behind the 
 
 ## Loops and optical illusions
 
-[![MIT Lincoln Laboratory’s loop propellers and Boston University’s Project LITE](gallery/credits-optics.png)](https://postmanpat-303.github.io/windcraft-plugin/credits/#science)
+### MIT Lincoln Laboratory
+
+[**See the original toroidal propeller design ↗**](https://www.ll.mit.edu/partner-us/available-technologies/toroidal-propeller-0)
+
+<a href="https://www.ll.mit.edu/partner-us/available-technologies/toroidal-propeller-0"><img src="gallery/credit-mit.png" width="360" alt="Explore the toroidal propeller by Tom Sebastian and the MIT Lincoln Laboratory team"></a>
 
 **Tom Sebastian and the MIT Lincoln Laboratory team** explain how a [toroidal propeller](https://www.ll.mit.edu/partner-us/available-technologies/toroidal-propeller-0) joins blades into closed loops. Their work on powered drones helped us understand the geometry. We make no claims about noise or efficiency for a wind-driven print.
 
-**Kenneth Brecher and Yann-Bor Lin** developed [Boston University’s Project LITE website](https://www.bu.edu/lite/lite1/LITE_info.html). Their [radial moiré demonstrations](https://www.bu.edu/lite/lite1/moire/index.html) explain a favourite WindCraft effect. In [Sun garden](gallery/sun-garden.webp), follow a single petal for a moment, then let your eyes settle on the gaps between the two flowers. The overlapping rows of 12 and 14 petals create a moving pattern that belongs to neither rotor alone.
+### Boston University
+
+[**Try Project LITE’s radial moiré demonstrations ↗**](https://www.bu.edu/lite/lite1/moire/index.html)
+
+<a href="https://www.bu.edu/lite/lite1/moire/index.html"><img src="gallery/credit-lite.png" width="360" alt="Try the radial moiré demonstrations by Kenneth Brecher and Yann-Bor Lin"></a>
+
+**Kenneth Brecher and Yann-Bor Lin** developed [Boston University’s Project LITE website](https://www.bu.edu/lite/lite1/LITE_info.html). Their radial moiré demonstrations explain a favourite WindCraft effect. In [Sun garden](gallery/sun-garden.webp), follow a single petal for a moment, then let your eyes settle on the gaps between the two flowers. The overlapping rows of 12 and 14 petals create a moving pattern that belongs to neither rotor alone.
 
 ---
 

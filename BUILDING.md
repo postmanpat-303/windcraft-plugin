@@ -6,7 +6,7 @@
 
 Use the repository root as the working directory. The main release has one plugin ZIP, named `windcraft-2.7.0.zip`, so SolidCraft can resolve both Install from URL and updates. The build writes `WindCraft-2.7.0.zip`. Use the same bytes with the lowercase name on GitHub. Keep the optional exporter and the complete kit on the separate `kit-2.7.0` release. Only the main release is marked latest.
 
-The Workshop manifest names the main ZIP and nineteen images. Keep the default branch and release tag in sync. The first image is the AI artwork. The animations show the model geometry.
+The Workshop manifest names the main ZIP and nineteen images. The first image is the AI artwork. Eight separate credit pictures let readers select each project independently. Three loops group seven of the rotor previews without changing their frames. Keep the release ZIP and permissions fixed when refreshing the listing for an existing version.
 
 ## Rebuild
 
@@ -100,6 +100,7 @@ The offline player uses actual parts from the 24.3 mm example. From the project 
     node film/hero.cjs
     node film/tutorial-cards.cjs
     node film/credit-cards.cjs
+    node film/workshop-loops.cjs
     node film/vane-cards.cjs
 
 To rebuild the cutaways from scratch after building mill and installing the optional Python requirements, run the following first on Windows.

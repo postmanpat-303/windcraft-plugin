@@ -1,5 +1,5 @@
 // From the repository root, set NODE_PATH to lab/node_modules, then run node film/credit-cards.cjs.
-// Builds the linked reference page and four illustrated pairs for Workshop.
+// Builds the linked reference page, illustrated pairs and individual Workshop cards.
 // Set CREDIT_PREVIEW to place the HTML and size checks in a separate review folder.
 const fs=require('node:fs'),path=require('node:path');
 const assert=require('node:assert/strict');
@@ -42,8 +42,12 @@ const html='<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta nam
  '<header class="lab"><h1>The science behind the spin</h1><p>Wind, motion and optical illusions</p></header>'+
  '<div class="grid" id="science">'+articles.map(x=>card(x,true)).join('')+'</div>'+
  '<footer>Illustrations by WindCraft. Each shows the credited project or experiment.<span class="online"> See the <a href="https://github.com/postmanpat-303/windcraft-plugin/blob/main/CREDITS.md">full credits and research notes</a>.</span></footer></main></body></html>';
-// Workshop caps the height of an image at 512 px. Each 2:1 spread has two
-// full-width pictures with the credit and project name directly beneath them.
+// Keep paired illustrations for existing guides. Workshop needs one file
+// per target so either picture in a row can be selected independently.
+const creditNames={
+ sunflower:'bambam',fan:'henry',suspended:'lcc',rings:'peterson',
+ shapes:'nasa-glenn',rig:'nasa-lewis',drone:'mit',radial:'lite'
+};
 const pairs=[
  ['makers',makers.slice(0,2)],['loops',makers.slice(2)],
  ['wind',articles.slice(0,2)],['optics',articles.slice(2)]
@@ -100,6 +104,22 @@ async function renderPairs(browser,errors){
   assert.equal(info.art.length,2);assert(info.art.every(h=>h>=285));
   const filename=path.join(gallery,'credits-'+id+'.png');
   files.push(await page.screenshot({path:filename}));
+  // The arrow is part of the small individual cards only. Render the
+  // original vector artwork and text at double resolution for sharp type.
+  await page.addStyleTag({content:`
+    figure{position:relative}
+    figure::after{content:"↗";position:absolute;top:12px;right:12px;
+      width:42px;height:42px;font:700 29px/41px "Segoe UI Symbol",sans-serif;
+      text-align:center;letter-spacing:0;border-radius:50%;background:#fffefa;
+      border:1px solid #153f3920;color:#145c50;box-shadow:0 2px 6px #143f391a}
+    figure:has(header)::after{top:72px}
+  `});
+  for(const [i,entry] of entries.entries()){
+   const key=creditNames[entry[4]];
+   assert(key);
+   const file=path.join(gallery,'credit-'+key+'.png');
+   await page.locator('figure').nth(i).screenshot({path:file});
+  }
   console.log(filename,info.art,'CSS px of artwork at 980 px wide.');
  }
  await page.close();
