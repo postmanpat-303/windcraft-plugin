@@ -18,6 +18,10 @@ try {
    await page.click('[data-mode='+mode+']');
    assert.equal(await page.locator('[aria-pressed=true]').getAttribute('data-mode'),mode);
    assert.equal(await page.locator('#step option').count(),count);
+   const caption=await get('hardware').textContent();
+   assert.match(caption,({plain:/8 mm axle.*No bolts or bearings/,keyed:/7.90 mm shaft, two 608 bearings/,steel:/M8 × 100 mm steel bolt, two 608 bearings/,mount:/all three|24.3 mm round pole/})[mode]);
+   assert.match(await page.title(),({plain:/All printed/,keyed:/Printed shaft/,steel:/M8 × 100 mm/,mount:/All three/})[mode]);
+   assert.ok((await get('download').getAttribute('href')).endsWith(({plain:'printed-axle',keyed:'printed-608-shaft',steel:'steel-bolt',mount:'tail-and-pole'})[mode]+'.mp4'));
    const recipe=await get('recipe').textContent();recipes.push(recipe);
    console.log(name,mode,recipe,await val('step'));
    assert.ok(recipe.startsWith('WC2'));
@@ -46,10 +50,55 @@ try {
    await get('step').selectOption(String(count-1));assert.equal(await val('step'),String(count-1));
   }
   assert.equal(new Set(recipes).size,3);
+  await page.goto(url+'#keyed/6/study');
+  await page.waitForFunction(()=>document.querySelector('#step').value==='5'&&document.querySelector('#study').checked);
+  assert.match(await get('readout').textContent(),/middle support/i);
+  await get('rate').selectOption('1.5');
+  const startStep=+await val('seek');
+  await get('next').click();
+  const nextStep=+await val('seek');
+  await get('prev').click();
+  await get('seek').evaluate((e,t)=>{e.value=t;e.dispatchEvent(new Event('input',{bubbles:true}))},nextStep-.25);
+  await get('play').click();
+  await page.waitForFunction(()=>document.getElementById('studyStatus').textContent.includes('6 complete'));
+  const hold=+await val('seek');
+  assert.equal(await val('step'),'5');
+  assert.equal(await get('play').textContent(),'Play');
+  await page.waitForTimeout(300);
+  assert.equal(+await val('seek'),hold);
+  await page.screenshot({path:p.join(__dirname,'study-'+name+'.png'),fullPage:true});
+  await get('play').click();
+  await page.waitForFunction(()=>document.getElementById('step').value==='6');
+  await get('play').click();
+  await get('prev').click();
+  await get('study').uncheck();
+  await get('repeat').click();
+  assert.ok(+await val('seek')>=startStep-.02);
+  await page.waitForFunction(()=>document.getElementById('studyStatus').textContent.includes('6 complete'),null,{timeout:35000});
+  assert.equal(await val('step'),'5');
+  await get('play').click();
+  await page.waitForFunction(()=>document.getElementById('step').value==='6');
+  await get('play').click();
+  await get('seek').evaluate(e=>{e.value=e.max;e.dispatchEvent(new Event('input',{bubbles:true}))});
+  assert.equal(await get('play').textContent(),'Replay');
+  await get('play').click();await get('play').click();
+  assert.equal(await val('step'),'0');
   await page.locator('summary').click();assert.ok(await get('recipe').isVisible());
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
   assert.deepEqual(network,[]);assert.deepEqual(errors,[]);
   console.log(name,'passed');await page.close();
  }
+ const fallback=await browser.newPage({viewport:{width:375,height:720}});
+ const issues=[];
+ fallback.on('pageerror',e=>issues.push(e.message));
+ await fallback.addInitScript(()=>{
+  const context=HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext=function(type,...params){return type==='webgl2'?null:context.call(this,type,...params)};
+ });
+ await fallback.goto(url+'#keyed');
+ await fallback.locator('#error').waitFor({state:'visible'});
+ assert.equal(await fallback.locator('#downloads a:visible').count(),4);
+ assert.deepEqual(issues,[]);
+ await fallback.close();
 }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

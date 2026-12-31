@@ -2,6 +2,28 @@
 
 [WindCraft](https://github.com/postmanpat-303/windcraft-plugin) · [Download Studio](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/WindCraft-Studio.html) · [Full offline gallery](https://github.com/postmanpat-303/windcraft-plugin/releases/download/kit-2.4.2/WindCraft-Complete-Kit-2.4.2.zip)
 
+## Assembly tutorials
+
+**[Open the interactive assembly player](https://postmanpat-303.github.io/windcraft-plugin/)** · Choose your hardware below. Press **Play** or **Pause**, slow the motion to ¼ speed or turn on **Pause after each step**. **Replay step** shows one operation again. Drag the model to look behind a part.
+
+[![All printed · No bearings](guide-plain.webp)](https://postmanpat-303.github.io/windcraft-plugin/#plain)
+
+[**A · All printed · No bearings**](https://postmanpat-303.github.io/windcraft-plugin/#plain) · [Play one step at a time](https://postmanpat-303.github.io/windcraft-plugin/#plain/1/study)
+
+[![Printed shaft + two 608 bearings](guide-keyed.webp)](https://postmanpat-303.github.io/windcraft-plugin/#keyed)
+
+[**B · Printed shaft + two 608 bearings**](https://postmanpat-303.github.io/windcraft-plugin/#keyed) · [Play one step at a time](https://postmanpat-303.github.io/windcraft-plugin/#keyed/1/study)
+
+[![M8 × 100 mm steel bolt + two 608 bearings](guide-steel.webp)](https://postmanpat-303.github.io/windcraft-plugin/#steel)
+
+[**C · M8 × 100 mm steel bolt + two 608 bearings**](https://postmanpat-303.github.io/windcraft-plugin/#steel) · [Play one step at a time](https://postmanpat-303.github.io/windcraft-plugin/#steel/1/study)
+
+[![Tail, swivel and pole · All three builds](guide-mount.webp)](https://postmanpat-303.github.io/windcraft-plugin/#mount)
+
+[**D · Tail, swivel and pole · All three builds**](https://postmanpat-303.github.io/windcraft-plugin/#mount) · [Play one step at a time](https://postmanpat-303.github.io/windcraft-plugin/#mount/1/study)
+
+## Rotor designs
+
 Select a picture to see its animation. In SolidCraft, open **Model → WindCraft**, choose **Start with → Load recipe**, paste the code and select **Build or update**. Reopen **My design** for custom colours, dimensions and hardware.
 
 These examples use a 20 mm pole, a printed axle and two rotors. The front turns anticlockwise and the rear turns clockwise as seen from the nose. All animations use the CAD model. Physical speed varies with the wind.

@@ -2,6 +2,8 @@
 
 Design a single windmill or two rotors that spin in opposite directions. Mix nine blade patterns and eight colour palettes. Set each rotor’s blade count, diameter and gap, then choose a pole, stake, post clamp or no mount.
 
+[**Choose your assembly tutorial**](https://postmanpat-303.github.io/windcraft-plugin/) · [All printed](https://postmanpat-303.github.io/windcraft-plugin/#plain) · [Printed shaft with bearings](https://postmanpat-303.github.io/windcraft-plugin/#keyed) · [Steel bolt with bearings](https://postmanpat-303.github.io/windcraft-plugin/#steel) · [Tail and pole](https://postmanpat-303.github.io/windcraft-plugin/#mount)
+
 The cover is an AI illustration. The gallery animations show the generated geometry. They illustrate the motion, and actual speed depends on wind and friction.
 
 ![Double sunflower with the front and rear rotors turning in opposite directions](gallery/sun-garden.webp)
@@ -17,13 +19,41 @@ The cover is an AI illustration. The gallery animations show the generated geome
 
 ## Watch the assembly
 
-[Full walkthrough · 2:01](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/full-assembly.mp4) · [Step-by-step guide and hardware list](https://github.com/postmanpat-303/windcraft-plugin/blob/main/ASSEMBLY.md)
+**[Open the interactive assembly player](https://postmanpat-303.github.io/windcraft-plugin/)** · Choose your hardware below. Press **Play** or **Pause**, slow the motion to ¼ speed or turn on **Pause after each step**. **Replay step** shows one operation again. Drag the model to look behind a part.
 
-![Printed axle, nose, plain hubs, sleeves and retaining key](gallery/printed-axle.webp)
+### A · All printed · No bearings
 
-## Already have 608 bearings?
+![All printed · No bearings · animated cutaway preview](gallery/guide-plain.webp)
 
-Use two sealed 8 × 22 × 7 mm bearings with a partly threaded M8 × 100 mm bolt, flat washer and nylon locknut. For a bolt-free trial, enable **Print 608 axle** and test the 7.90 mm shaft and key first. Keep this trial to gentle, supervised airflow. Plain and bearing hubs use different parts.
+**[Open tutorial A with Play and Pause](https://postmanpat-303.github.io/windcraft-plugin/#plain)** · [Download MP4](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/printed-axle.mp4)
+
+The 8 mm axle, plain hubs, sleeves and key are printed. Supply your own pole. Leave **Use 608 bearings** off.
+
+### B · Printed shaft + two 608 bearings
+
+![Printed shaft + two 608 bearings · animated cutaway preview](gallery/guide-keyed.webp)
+
+**[Open tutorial B with Play and Pause](https://postmanpat-303.github.io/windcraft-plugin/#keyed)** · [Download MP4](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/printed-608-shaft.mp4)
+
+Use two sealed 608 bearings with the printed 7.90 mm shaft and short key. Turn on **Use 608 bearings** and **Print 608 axle**. Check the fit first. This option is for gentle, supervised airflow.
+
+### C · M8 × 100 mm steel bolt + two 608 bearings
+
+![M8 × 100 mm steel bolt + two 608 bearings · animated cutaway preview](gallery/guide-steel.webp)
+
+**[Open tutorial C with Play and Pause](https://postmanpat-303.github.io/windcraft-plugin/#steel)** · [Download MP4](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/steel-bolt.mp4)
+
+Use a partly threaded bolt, an M8 washer and a nylon locknut. Turn on **Use 608 bearings** and leave **Print 608 axle** off.
+
+### D · Tail, swivel and pole · All three builds
+
+![Tail, swivel and pole · All three builds · animated cutaway preview](gallery/guide-mount.webp)
+
+**[Open tutorial D with Play and Pause](https://postmanpat-303.github.io/windcraft-plugin/#mount)** · [Download MP4](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/tail-and-pole.mp4)
+
+Finish any of the three versions with the same yoke, tail keys and swivel. Measure your own pole. The tutorial uses 24.3 mm.
+
+[Watch the complete printed build · 2:01](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/full-assembly.mp4) · [Print times and hardware checklist](https://github.com/postmanpat-303/windcraft-plugin/blob/main/ASSEMBLY.md)
 
 ## Explore the designs
 

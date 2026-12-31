@@ -20,7 +20,8 @@ const palette={front:0xffb521,rear:0xe75a27,nose:0xf9aa1f,axle:0x17665f,yoke:0x1
 const bg='#f6f7f1',ink='#102f2d',sub='#425d58',pine='#126357',ochre='#d38118',light='#e7eee7';
 let render;
 try{render=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:false,powerPreference:'high-performance'})}
-catch(e){$('#error').hidden=false;throw e}
+catch(e){if(rec)throw e;document.body.classList.add('fallback');$('#error').hidden=false}
+if(render){
 render.setSize(W,vh,false);
 render.shadowMap.enabled=true;
 render.shadowMap.type=T.PCFSoftShadowMap;
@@ -146,8 +147,15 @@ function getScene(kind){
 }
 const fwd=[1,.14,-.38];
 let mode='plain',timeline=[],total=0,tempo=1,now=0,playing=false,previous=0;
+let held=-1,oneStep=-1;
 let yaw=0,pitch=0,zoom=1,view='auto',drag=null,stale=true,last=-1,poster=false;
 const flatFrame=()=>{yaw=0;pitch=0;zoom=1;stale=true};
+const hardware={
+    plain:['All printed · No bearings','Printed 8 mm axle, plain hubs, thrust sleeves and a short key.','No bolts or bearings. Supply your own pole.'],
+    keyed:['Printed shaft + 2 × 608 bearings','Printed 7.90 mm shaft, two 608 bearings and a short key.','No bolt. Trial fit for gentle airflow.'],
+    steel:['M8 × 100 mm steel bolt + 2 × 608','Partly threaded M8 × 100 mm steel bolt, two 608 bearings, M8 flat washer and nylon locknut.',''],
+    mount:['Tail & pole · All three builds','Tail vane, two tail keys, swivel yoke, mast and pole socket.','This example fits a 24.3 mm round pole.']
+};
 const byMode={
     mount:{letter:'D',name:'Tail, swivel and pole',tag:'MOUNT',size:'Ø24.3 mm',desc:'All three examples use the same tail and pole fittings. Use two 26.6 mm tail keys, a 17.2 mm swivel key and the 39.3 mm socket key. The 110 mm pole stub represents your own round pole. Change the measured pole diameter in WindCraft to generate a matching socket and key.'},
     plain:{letter:'A',name:'Printed axle',tag:'PLAIN HUBS',size:'Ø8 mm',desc:'Use matching plain hubs, thrust sleeves and cap. The printed axle and 13.6 mm key replace the purchased drive hardware. A double sunflower at this 12 mm gap uses a 93.6 mm axle.'},
@@ -546,7 +554,7 @@ function draw(time){
     rect(0,0,W,top,0,'#0c3534');logo(80,56);text('WindCraft',137,53,43,700,'#fffef3');
     line(399,30,399,82,'#a4c6be50',2);text('Double sunflower',438,56,31,500,'#d7e8e1');
     const info=byMode[mode];
-    text(info.name,W-139,55,33,600,'#fff8e6','right');
+    text(hardware[mode][0],W-139,55,33,600,'#fff8e6','right','"Segoe UI",Arial,sans-serif',965);
     rect(W-106,26,57,58,14,'#ffc554');text(info.letter,W-78,55,30,800,'#103635','center',mono);
     rect(0,bot,W,H-bot,0,'#fffefa');
     const pad=52,track=(W-pad*2+9)/timeline.length;
@@ -577,26 +585,53 @@ function draw(time){
 const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 function setMode(m){
     if(!Object.hasOwn(byMode,m))m='plain';
+    held=oneStep=-1;
     mode=m;
     [timeline,total]=steps(mode);
+    const [title,list,note]=hardware[m];
+    document.title='WindCraft · '+title;
+    const label=document.createElement('b'),extra=document.createElement('em');
+    label.textContent='Parts for '+byMode[m].letter+'  ·  ';
+    extra.textContent=note;
+    $('#hardware').replaceChildren(label,list+' ',extra);
+    const film=document.querySelectorAll('#downloads a')[byMode[m].letter.charCodeAt(0)-65];
+    $('#download').href=film.href;
+    $('#download').textContent='Download MP4 · '+title;
     $('#fit').textContent=byMode[m].desc;
     $('#recipe').textContent=M.options[mode].code;
     $('#seek').max=total;$('#end').textContent=fmt(total);
     $('#step').replaceChildren(...timeline.map((s,i)=>new Option(String(i+1).padStart(2,'0')+'  '+s.heading,i)));
     document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.mode===mode)));
     last=-1;flatFrame();view='auto';$('#view').value='auto';now=0;draw(now);
+    if(!rec)pause();
+}
+function playbackStatus(){
+    const b=$('#play');
+    b.textContent=playing?'Pause':now>=total?'Replay':'Play';
+    b.dataset.playing=String(playing);
+    b.title=playing?'Pause (Space)':held>=0?'Play the next step (Space)':'Play (Space)';
+    $('#studyStatus').textContent=now>=total?'Guide complete · Replay to start again':
+        held>=0?'Step '+(held+1)+' complete · Play to continue':
+        oneStep>=0?'This step will pause at the end':
+        $('#study').checked?'Study mode · Play one step at a time':
+        'Space to play or pause · Arrows to change step';
 }
 function pause(){
-    playing=false;$('#play').textContent=now>=total?'Replay':'Play'
+    playing=false;playbackStatus();
 }
 function play(){
     if(playing){pause();return}
-    if(now>=total-.001){now=0;flatFrame()}
-    $('#play').textContent='Pause';playing=true;previous=performance.now();
+    if(now>=total-.001){held=oneStep=-1;flatFrame();draw(0)}
+    else if(held>=0){
+        const next=held+1;
+        held=oneStep=-1;
+        if(next<timeline.length)draw(timeline[next].start+.001);
+    }
+    playing=true;previous=performance.now();playbackStatus();
 }
 function seekStep(k){
-    pause();flatFrame();k=clamp(k,0,timeline.length-1);
-    draw(timeline[k].start+.001);
+    held=oneStep=-1;flatFrame();k=clamp(k,0,timeline.length-1);
+    draw(timeline[k].start+.001);pause();
 }
 function switchTo(m){
     pause();setMode(m);if(!rec&&location.hash!=='#'+m)history.replaceState(null,'','#'+m);
@@ -604,20 +639,33 @@ function switchTo(m){
 function tick(clock){
     if(playing){
         now+=Math.min(.15,Math.max(0,(clock-previous)/1000))*tempo;
-        if(now>=total){now=total;pause()}
+        const boundary=timeline[last+1]?.start;
+        if(boundary!==undefined&&now>=boundary&&($('#study').checked||oneStep===last)){
+            // Hold the final pose with the current caption still visible.
+            now=boundary-.001;held=last;oneStep=-1;pause();
+        }else if(now>=total){now=total;held=oneStep=-1;pause()}
         stale=true;
     }
     previous=clock;
     if(stale)draw(now);requestAnimationFrame(tick);
 }
+function openChapter(){
+    const [id,chapter,style]=location.hash.slice(1).split('/');
+    setMode(id||'plain');
+    if(style==='study')$('#study').checked=true;
+    if(/^[1-9]\d?$/.test(chapter)&&Number(chapter)<=timeline.length)seekStep(Number(chapter)-1);
+    playbackStatus();
+}
 if(!rec){
     $('#play').onclick=play;
+    $('#study').onchange=playbackStatus;
+    $('#repeat').onclick=()=>{seekStep(last);oneStep=last;play()};
     $('#prev').onclick=()=>seekStep(last-1);$('#next').onclick=()=>seekStep(last+1);
     $('#step').onchange=e=>seekStep(+e.target.value);
     $('#rate').onchange=e=>tempo=Number(e.target.value);
     $('#home').onclick=()=>{flatFrame();view='auto';$('#view').value='auto'};
     $('#view').onchange=e=>{view=e.target.value;stale=true};
-    $('#seek').oninput=e=>{pause();draw(+e.target.value)};
+    $('#seek').oninput=e=>{held=oneStep=-1;draw(+e.target.value);pause()};
     document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>switchTo(b.dataset.mode));
     canvas.onpointerdown=e=>{pause();canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch]};
     canvas.onpointermove=e=>{if(!drag)return;yaw=drag[2]-(e.clientX-drag[0])*5/canvas.clientWidth;pitch=drag[3]-(e.clientY-drag[1])*4/canvas.clientWidth;stale=true};
@@ -630,9 +678,11 @@ if(!rec){
         if(e.key==='ArrowRight'){e.preventDefault();seekStep(last+1)}
         if(e.key==='ArrowLeft'){e.preventDefault();seekStep(last-1)}
     });
-    addEventListener('hashchange',()=>switchTo(location.hash.slice(1)));
+    addEventListener('hashchange',openChapter);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)pause()});
 }
-setMode(location.hash.slice(1)||'plain');
+if(rec)setMode(location.hash.slice(1)||'plain');else openChapter();
 if(!rec)requestAnimationFrame(tick);
 if(rec)window.wc={setMode,draw,canvas,renderer:render,info:()=>({timeline,total,mode})};
 window.wcReady=true;
+}

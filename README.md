@@ -2,7 +2,7 @@
 
 Design a printable windmill with one rotor or two layers that turn in opposite directions. Preview the motion in WindCraft Studio, build the assembly in SolidCraft or go straight to the slicer.
 
-**[Open in SolidCraft Workshop](https://workshop.solidcraft.io/plugin/mrgreen/windcraft)** · **[Download the plugin · v2.4.2](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/windcraft-2.4.2.zip)** · [Standalone Studio](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/WindCraft-Studio.html) · [Complete kit with animated guide](https://github.com/postmanpat-303/windcraft-plugin/releases/download/kit-2.4.2/WindCraft-Complete-Kit-2.4.2.zip) · [All 15 designs](gallery/README.md) · [Assembly videos](ASSEMBLY.md)
+**[Open in SolidCraft Workshop](https://workshop.solidcraft.io/plugin/mrgreen/windcraft)** · **[Download the plugin · v2.4.2](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/windcraft-2.4.2.zip)** · [Standalone Studio](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/WindCraft-Studio.html) · [Complete kit with animated guide](https://github.com/postmanpat-303/windcraft-plugin/releases/download/kit-2.4.2/WindCraft-Complete-Kit-2.4.2.zip) · [All 15 designs](gallery/README.md) · [Interactive assembly player](https://postmanpat-303.github.io/windcraft-plugin/) · [Assembly guide](ASSEMBLY.md)
 
 [![WindCraft with a golden double sunflower, a turquoise loop spinner and a berry rose](gallery/windcraft.png)](gallery/README.md)
 
@@ -59,17 +59,19 @@ If SolidCraft reports **permission denied**, open **Preferences → Plugins → 
 
 Extract the [complete kit](https://github.com/postmanpat-303/windcraft-plugin/releases/download/kit-2.4.2/WindCraft-Complete-Kit-2.4.2.zip) and open **Start here.html**. Play the 15-design slideshow, copy a recipe or watch the close-ups. The printed axle is the default. No 608 bearings or steel bolt are needed for that version.
 
-## Pick an axle
+## Choose an assembly tutorial
 
-| Build | Extra hardware for the double sunflower | Watch | Snapmaker U1 |
+**[Open the interactive assembly player](https://postmanpat-303.github.io/windcraft-plugin/)** · Choose your hardware below. Press **Play** or **Pause**, slow the motion to ¼ speed or turn on **Pause after each step**. **Replay step** shows one operation again. Drag the model to look behind a part.
+
+| Build | Extra hardware for the double sunflower | MP4 | Snapmaker U1 |
 | --- | --- | --- | --- |
-| **A · Printed axle** | Round pole only. Plain hubs, shaft, sleeves and key are printed. | [1:03](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/printed-axle.mp4) | [Six plates](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/printed-axle-u1.3mf) |
-| **B · Printed 608 shaft** | Round pole and two sealed 608 bearings. Trial for gentle, supervised airflow. | [1:09](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/printed-608-shaft.mp4) | [Six plates](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/printed-608-shaft-u1.3mf) |
-| **C · Steel axle** | Round pole, two sealed 608 bearings, M8 × 100 mm partly threaded bolt, washer and locknut. | [1:07](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/steel-bolt.mp4) | [Six plates](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/steel-bolt-u1.3mf) |
+| **[A · All printed · No bearings](https://postmanpat-303.github.io/windcraft-plugin/#plain)** | Round pole only. Plain hubs, shaft, sleeves and key are printed. | [1:03](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/printed-axle.mp4) | [Six plates](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/printed-axle-u1.3mf) |
+| **[B · Printed shaft + two 608 bearings](https://postmanpat-303.github.io/windcraft-plugin/#keyed)** | Round pole and two sealed 608 bearings. Trial for gentle, supervised airflow. | [1:09](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/printed-608-shaft.mp4) | [Six plates](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/printed-608-shaft-u1.3mf) |
+| **[C · M8 × 100 mm steel bolt + two 608 bearings](https://postmanpat-303.github.io/windcraft-plugin/#steel)** | Round pole, two sealed 608 bearings, M8 × 100 mm partly threaded bolt, washer and locknut. | [1:07](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/steel-bolt.mp4) | [Six plates](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/steel-bolt-u1.3mf) |
 
 All three examples use a **24.3 mm round pole**. A new plugin design starts with a **20 mm** pole. Measure the outside diameter and set your own size before building the mount.
 
-[Watch the full assembly · 2:01](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/full-assembly.mp4) · [Interactive cutaway guide](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/WindCraft-Assembly.html) · [Hardware checklist](examples/hardware.pdf) · [Editable examples and print times](ASSEMBLY.md)
+[Watch the full assembly · 2:01](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/full-assembly.mp4) · [D · Tail and pole for every build](https://postmanpat-303.github.io/windcraft-plugin/#mount) · [Hardware checklist](examples/hardware.pdf) · [Editable examples and print times](ASSEMBLY.md)
 
 ## Print settings
 
