@@ -40,7 +40,11 @@ For a freehand outline, edit a copy of the standalone **.sc** file. Keep the two
 
 ### A common format for Workshop
 
-[**Prepare a draft from your pack**](https://postmanpat-303.github.io/windcraft-plugin/share/) · [Guide and optional autofill helper](../../docs/SHARING.md)
+### Autofill the Workshop form
+
+The optional [**WindCraft Workshop drafts browser extension**](../../docs/SHARING.md#optional-browser-helper) fills the name, summary, formatted description and tags. Open **Upload a model → Share a WindCraft vane**. Drop in your pack ZIP or **Workshop.txt**, preview the result and select **Fill Workshop draft**. For edited artwork, use **Hand-drawn** and check the fitting.
+
+Review the credit and tags, attach your files and publish when ready. You can also [copy the four fields from the draft page](https://postmanpat-303.github.io/windcraft-plugin/share/).
 
 Use this pattern so makers can [find tail vanes](https://workshop.solidcraft.io/search?q=windcraft-vane&kind=model&sort=new) from the main WindCraft page. Give your model a distinctive name. Check the original maker’s licence and keep any required credit.
 

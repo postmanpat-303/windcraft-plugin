@@ -2,7 +2,9 @@
 
 [**Open the draft page**](https://postmanpat-303.github.io/windcraft-plugin/share/) · [**Browse community vanes**](https://workshop.solidcraft.io/search?q=windcraft-vane&kind=model&sort=new) · [WindCraft on Workshop](https://workshop.solidcraft.io/plugin/mrgreen/windcraft)
 
-Turn a WindCraft vane pack into a title, a short summary, a formatted description and six tags. You can also share a hand-drawn vane without a preset code.
+**Autofill the Workshop form** The optional [WindCraft Workshop drafts browser extension](#optional-browser-helper) fills the **name, summary, formatted description and tags**. You can preview and edit all four fields. Prefer to copy them yourself? Use the [draft page](https://postmanpat-303.github.io/windcraft-plugin/share/).
+
+For a clear listing, give your vane a short, distinctive name and show the whole silhouette in the first picture. Preview the print instructions and maker credit. Keep **windcraft-vane** in Tags so the community search can find your design. You attach the files, choose a licence and press **Publish model** yourself.
 
 ## Make your pack
 

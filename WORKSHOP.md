@@ -69,7 +69,15 @@ Already have a windmill? Choose **Export plates → Parts → Tail vane only** a
 
 [**Browse community vanes on Workshop**](https://workshop.solidcraft.io/search?q=windcraft-vane&kind=model&sort=new) · Newest models first
 
-[**Prepare a Workshop post and get the optional autofill helper**](https://github.com/postmanpat-303/windcraft-plugin/blob/main/docs/SHARING.md)
+### Autofill the Workshop form
+
+The optional [**WindCraft Workshop drafts browser extension**](https://github.com/postmanpat-303/windcraft-plugin/blob/main/docs/SHARING.md#optional-browser-helper) prepares a consistent **name**, **summary**, **formatted description** and **tags** for your community vane.
+
+1. Open **Upload a model** on Workshop and select **Share a WindCraft vane** above the Name field.
+2. For a preset, drop in your vane pack ZIP or **Workshop.txt**. For your own sketch, choose **Hand-drawn**, name the vane and check the two-key fitting.
+3. Preview the headings, print notes and maker credit. Select **Fill Workshop draft** to fill all four fields.
+
+You can still edit every field. Add the editable **.sc**, print **.3mf** and a clear picture yourself. Only you confirm the rights and publish. Prefer to skip the extension? Follow the [copy-and-paste guide](https://github.com/postmanpat-303/windcraft-plugin/blob/main/docs/SHARING.md).
 
 **Sharing a tail?** Use **WindCraft · Your design · Tail vane** and keep the **windcraft-vane** tag. The search above shows matching public models once indexed. Built-in examples are selected separately.
 
