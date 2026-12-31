@@ -6,7 +6,7 @@
   "version": "2.7.0",
   "licence": "MIT",
   "min_app_version": "0.78.0",
-  "summary": "Design printable windmills with one or two rotors. Bring custom colours from Studio, share tail vanes and export plates.",
+  "summary": "Design and 3D print a garden windmill that spins in the breeze. Start with a double sunflower and watch the petals turn in opposite directions.",
   "description": "WORKSHOP.md",
   "category": "generators",
   "tags": [

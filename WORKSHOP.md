@@ -1,123 +1,138 @@
-# WindCraft
+# How many windmills does one garden need?
 
-Design a windmill with one rotor or two that spin in opposite directions. Choose from nine blade patterns. Pick a palette or bring your own colours from Studio. Choose a pole, stake, post clamp or no mount.
+**WindCraft** is a free plugin for SolidCraft that lets you design and 3D print your own garden windmills. The breeze does all the work.
 
-[**Watch the garden test · 0:38**](https://github.com/postmanpat-303/windcraft-plugin/blob/main/GARDEN.md) · [**Interactive assembly guides**](https://github.com/postmanpat-303/windcraft-plugin/blob/main/ASSEMBLY.md)
+One sunflower outside the kitchen window should do nicely. You can watch it while the kettle boils.
 
-## WindCraft after dark
+Then you put another windmill down by the shed. One morning it gives a lazy half-turn. A moment later the sunflower joins in.
 
-Both rotors printed beautifully! Watch the gaps between the blades as the wind picks up. Next time I’ll try the darker rotor at the front to see if the ripple stands out more.
+**One windmill tells you there’s a breeze. Two let you watch it cross the garden.**
+
+Suddenly that empty spot by the gate looks very tempting.
+
+## It started with a sunflower
+
+[BamBam Design’s windmill collection](https://makerworld.com/en/collections/1329083-windmill) got me wondering what a sunflower would look like if its two rows of petals could turn in opposite directions.
+
+In **Sun garden**, twelve yellow petals turn one way and fourteen orange ones turn the other. Follow a single yellow petal for a moment. Now look at the gaps. See that third pattern racing round the flower?
+
+![WindCraft design preview. The yellow and orange double sunflower gives way to two blue and turquoise rings of open blades.](gallery/sun-and-loops.webp)
+
+*Design preview · Sun garden, followed by Loop dance. The ripple you see comes from the changing gaps between the two rotors.*
+
+## From the drawing board to the flowerbed
+
+The first petals were too thick. I liked the idea of printing a sunflower. Picking support material out from under every petal was less appealing. So I redesigned the rotors to sit flat on the print bed, with the blades rising from a thin base.
+
+Next came a question you might ask yourself halfway through a build. **Have I actually got a 100 mm bolt?** Now you can print the axle too. For the simplest sunflower, the only thing you need to add is a pole.
+
+### WindCraft after dark
+
+This is a real print in my garden. For this test I swapped the petals for wavy blades, with a pale rotor in front and a dark one behind. At **0:21**, watch the little green tail swing the windmill round to catch the breeze.
 
 [![WindCraft after dark. Watch the real printed windmill turn in the garden.](gallery/windcraft-after-dark.webp) **▶ Watch with playback controls · 0:38**](https://github.com/postmanpat-303/windcraft-plugin/blob/main/GARDEN.md)
 
-Select **Play the video** on GitHub to pause, watch at half speed or jump to the green tail turning at 0:21.
+Select **Play the video** on GitHub to pause, slow down or watch full screen.
 
-The garden clip shows a real print. The cover is an AI illustration. The other animations show WindCraft’s 3D designs.
+Both rotors printed beautifully! Next time I’ll put the darker one in front to see if the ripple stands out more.
 
-## Bring your colours from Studio
+**Fancy making one?** [Follow the sunflower guide and see what you’ll need](https://github.com/postmanpat-303/windcraft-plugin/blob/main/ASSEMBLY.md) or [browse 15 moving designs](https://github.com/postmanpat-303/windcraft-plugin/tree/main/gallery).
 
-1. In [WindCraft Studio](https://github.com/postmanpat-303/windcraft-plugin#bring-your-colours-into-solidcraft), open **Rotors → Custom colours** and pick the front and rear colours. Choose **Copy code**.
-2. In **Model → WindCraft**, set **Start with** to **Load recipe**. Paste the entire code into **Recipe** and select **Build or update**.
-3. Leave **Use Studio colours** on when editing. Switch it off to pick a preset.
+## How a leaf became a shamrock
 
-Use WindCraft **2.7.0 or later** for custom colours. If you use Save As, update the companion too. Older named codes still work.
+The leaf at the back is the **tail vane**. Its job is to turn the windmill into the breeze. But who says it has to be a leaf?
 
-## Build your first sunflower
+- **WindCraft 2.5** brought community vanes. First a smiley and a shamrock. Then, inevitably, the Fart Tail.
+- **2.6** lets you draw a vane in SolidCraft, add leaf veins and share your design on Workshop.
+- **2.7** brings your colours along too. Pick a colour for each rotor in your browser with **WindCraft Studio**. Copy one code to bring them both into SolidCraft.
 
-1. Open **Model → WindCraft** and start with **Sun garden**. The front has 12 petals. The rear has 14.
-2. Leave **Use 608 bearings** off for a printed 8 mm axle and plain hubs. The pole is the only separate part for this build.
-3. In **My design**, enter your pole’s actual outside diameter, from 12 to 32 mm. New designs start with 20 mm. The downloadable examples use 24.3 mm.
-4. Choose **Build or update**, then **Model → Export plates**. Pick your slicer and select **Save plates**. Keep **Save workshop list** on for the hardware and assembly steps. Print the fit samples first.
+![Acid Smiley, Shamrock and Fart Tail by mrgreen, alongside a custom WIND shield. Each tail uses the same two key slots.](gallery/community-vanes.png)
 
-**Where are my files?** Give **plates** write access to one folder. **Approved folder** saves there. Choose **Subfolder** for a name like **Garden/Blue**. Correct a blank name and retry in the same form. **Browse** stays inside the approved folder.
+[**Browse community vanes**](https://workshop.solidcraft.io/search?q=windcraft-vane&kind=model&sort=new) · [Get six editable examples](https://github.com/postmanpat-303/windcraft-plugin/tree/main/examples/vanes)
 
-**Another drive?** If access is denied, reopen **Export plates**. For a one-off destination use **File → Export → Additional Formats → WindCraft plates** with Save As.
+## Now, about that spot by the gate…
 
-## Watch the assembly
+Put your house number on a little shield. Make a sunflower in a friend’s favourite colours for their birthday. Or plant a snowflake among the daffodils, just to see who notices.
 
-Open the **3D guide** for your hardware and select **Open player**. Pause, replay a step or rotate the view. The MP4s work offline.
+Choose one rotor or two. Mix **nine blade patterns**, from petals and open loops to spirals and webs. Change the blade count or shrink the front wheel to let more of the back one show.
 
-### A · All printed · No bearings
+![Tidal rings and Ember web show how changing the blade pattern and colours changes the moving design.](gallery/rings-and-web.webp)
 
-![All printed · No bearings · animated cutaway preview](gallery/guide-plain.webp)
+Make it **120 to 240 mm across**. Fit it to a round pole, use a stake or post clamp, or leave off the mount for a bracket of your own.
 
-[**3D guide A · 13 steps**](https://github.com/postmanpat-303/windcraft-plugin/blob/main/docs/assembly/plain.md) · [Download MP4](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.7.0/printed-axle.mp4)
+Try it in [WindCraft Studio](https://github.com/postmanpat-303/windcraft-plugin#try-the-wind-where-you-live). Move the wind slider or choose a region to compare blade patterns. The estimates are a starting point. Even the two sides of a shed can feel quite different.
 
-The 8 mm axle, plain hubs, sleeves and key are printed. Supply your own pole. Leave **Use 608 bearings** off.
+## Make your first windmill
 
-### B · Printed shaft + two 608 bearings
+**Studio** lets you try designs in a browser and save a Snapmaker U1 project. You can also [download Studio for offline use](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.7.0/WindCraft-Studio.html).
 
-![Printed shaft + two 608 bearings · animated cutaway preview](gallery/guide-keyed.webp)
+**The SolidCraft plugin** keeps your settings and parts in an editable project. You can check the fit against your own bracket, change the design later and export plates for several slicers.
 
-[**3D guide B · 14 steps**](https://github.com/postmanpat-303/windcraft-plugin/blob/main/docs/assembly/keyed.md) · [Download MP4](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.7.0/printed-608-shaft.mp4)
+1. Choose **Open in SolidCraft** above. During [installation](https://github.com/postmanpat-303/windcraft-plugin#install-the-solidcraft-plugin), give **plates** permission to write to a folder you’ll remember.
+2. Open **Model → WindCraft**. Under **Start with**, choose **Starter pair**, then **Sun garden**. Leave **Use 608 bearings** off for the printed axle.
+3. Under **Mounting and fit**, choose **Round pole socket**. Enter your **Pole outside diameter** (12 to 32 mm) and choose **Build or update**. The default is 20 mm. The example files use 24.3 mm.
+4. Open **Model → Export plates**. Choose your slicer, **Approved folder** and **Parts → Fit samples only**. Select **Save plates** and print the samples.
+5. Once they fit, repeat with **Complete kit**. Keep **Save workshop list** on for the hardware and assembly steps. Follow guides **A** and **D** below.
 
-Use two sealed 608 bearings with the printed 7.90 mm shaft and short key. Turn on **Use 608 bearings** and **Print 608 axle**. Check the fit first. This option is for gentle, supervised airflow.
+**Starting in Studio?** Pick [your own colours](https://github.com/postmanpat-303/windcraft-plugin#bring-your-colours-into-solidcraft) under **Rotors → Custom colours**. Choose **Copy code**. In WindCraft 2.7 or later, select **Start with → Load recipe**, paste the code into **Recipe** and choose **Build or update**. When you reopen **My design**, leave **Use Studio colours** on.
 
-### C · M8 × 100 mm steel bolt + two 608 bearings
+## Pick your assembly guide
 
-![M8 × 100 mm steel bolt + two 608 bearings · animated cutaway preview](gallery/guide-steel.webp)
+Choose **A**, **B** or **C** for your axle, then finish with **D**. Select a picture and choose **Open player** to pause at any step, rotate the model or see inside.
 
-[**3D guide C · 13 steps**](https://github.com/postmanpat-303/windcraft-plugin/blob/main/docs/assembly/steel.md) · [Download MP4](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.7.0/steel-bolt.mp4)
+### A · Printed axle, no bearings
+
+[![All printed · No bearings · animated cutaway preview](gallery/guide-plain.webp) **3D guide A · 13 steps**](https://github.com/postmanpat-303/windcraft-plugin/blob/main/docs/assembly/plain.md) · [Download MP4](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.7.0/printed-axle.mp4)
+
+Print the 8 mm axle, hubs, sleeves and key. Supply a round pole. This is the simplest way to start.
+
+### B · Printed shaft and two 608 bearings
+
+[![Printed shaft + two 608 bearings · animated cutaway preview](gallery/guide-keyed.webp) **3D guide B · 14 steps**](https://github.com/postmanpat-303/windcraft-plugin/blob/main/docs/assembly/keyed.md) · [Download MP4](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.7.0/printed-608-shaft.mp4)
+
+Turn on **Use 608 bearings** and **Print 608 axle**. Check the fit of the 7.90 mm printed shaft with two sealed bearings first. This trial is for gentle, supervised airflow.
+
+### C · M8 × 100 mm steel bolt and two 608 bearings
+
+[![M8 × 100 mm steel bolt + two 608 bearings · animated cutaway preview](gallery/guide-steel.webp) **3D guide C · 13 steps**](https://github.com/postmanpat-303/windcraft-plugin/blob/main/docs/assembly/steel.md) · [Download MP4](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.7.0/steel-bolt.mp4)
 
 Use a partly threaded bolt, an M8 washer and a nylon locknut. Turn on **Use 608 bearings** and leave **Print 608 axle** off.
 
-### D · Tail, swivel and pole · All three builds
+### D · Tail, swivel and pole for all three builds
 
-![Tail, swivel and pole · All three builds · animated cutaway preview](gallery/guide-mount.webp)
+[![Tail, swivel and pole · All three builds · animated cutaway preview](gallery/guide-mount.webp) **3D guide D · 11 steps**](https://github.com/postmanpat-303/windcraft-plugin/blob/main/docs/assembly/mount.md) · [Download MP4](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.7.0/tail-and-pole.mp4)
 
-[**3D guide D · 11 steps**](https://github.com/postmanpat-303/windcraft-plugin/blob/main/docs/assembly/mount.md) · [Download MP4](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.7.0/tail-and-pole.mp4)
+Finish with the yoke, tail keys and swivel. Check that the windmill turns freely on the pole.
 
-Finish any of the three versions with the same yoke, tail keys and swivel. Measure your own pole. The tutorial uses 24.3 mm.
+[Full printed assembly · 2:01](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.7.0/full-assembly.mp4) · [Print times and hardware checklist](https://github.com/postmanpat-303/windcraft-plugin/blob/main/ASSEMBLY.md) · [Offline kit with guides and examples](https://github.com/postmanpat-303/windcraft-plugin/releases/download/kit-2.7.0/WindCraft-Complete-Kit-2.7.0.zip)
 
-[Watch the complete printed build · 2:01](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.7.0/full-assembly.mp4) · [Print times and hardware checklist](https://github.com/postmanpat-303/windcraft-plugin/blob/main/ASSEMBLY.md)
+## Printing and saving
 
-## Swap the tail vane
+**Snapmaker U1** saves one multicolour project for Snapmaker Orca. Open at 100% scale and check the four PETG slots. The examples use a 0.4 mm nozzle and 0.20 mm layers.
 
-![Acid Smiley, Shamrock and Fart Tail by mrgreen with a custom WIND shield](gallery/community-vanes.png)
+**Bambu Lab, Creality, Anycubic, OrcaSlicer and Other** save one 3MF per plate. Keep each plate together and check your printer, material, colours and usable bed area.
 
-Choose a mount, then open **My design → Mounting and fit → Tail**. Pick **Community vanes** for **Acid Smiley**, **Shamrock** or **Fart Tail** by mrgreen. Choose **Paste a vane code** to try **WV1-SHIELD-CORAL-WIND** on your own rotors. **Create your own** lets you add up to four letters or digits to a round badge, shield or pennant.
+**Supports and rotor brims start off.** Keep the webs flat and bearing pockets facing up. Try a 2 mm outer brim only if the tips lift. Tall fittings use separate 4–6 mm brims on the U1.
 
-Try **WV1-FART** or [open the editable Fart Tail sketch and 3MF](https://github.com/postmanpat-303/windcraft-plugin/tree/main/examples/vanes/WV1-FART).
+The U1 examples and fit tests used no support material in the slicer. Inspect the layer preview and check the fit. Long-term outdoor performance still needs testing. Stop if anything binds, rocks or rubs.
 
-**Leaf veins** adds a raised pattern to community and custom tails. Leave it off for a smooth finish. Print the flat side down. For a replacement, choose **Export plates → Parts → Tail vane only**.
+**Where are my files?** Give **plates** write access to one folder. Choose **Approved folder** or **Subfolder** when exporting. The [Save As companion](https://github.com/postmanpat-303/windcraft-plugin/releases/download/kit-2.7.0/WindCraft-Save-As-2.7.0.zip) adds **File → Export → Additional Formats → WindCraft plates** for other locations. [Folder help](https://github.com/postmanpat-303/windcraft-plugin#where-do-my-plates-go)
 
-**Drawn a new tail?** Keep both key slots, hide the original and show your replacement. Choose **Model → Share to community → Prepare files** for an editable outline, 3MF, picture and Workshop.txt. Keep your original model for its construction history.
+## Make a tail and pass it on
 
-[**Browse community vanes on Workshop**](https://workshop.solidcraft.io/search?q=windcraft-vane&kind=model&sort=new) · Newest models first
+Under **My design → Mounting and fit → Tail**, choose **Community vanes** or **Create your own**. Add up to four letters or digits to a badge, shield or pennant. Try **Paste a vane code** with **WV1-SHIELD-CORAL-WIND** or [try the editable Fart Tail](https://github.com/postmanpat-303/windcraft-plugin/tree/main/examples/vanes/WV1-FART) with **WV1-FART**.
 
-### Autofill the Workshop form
+Turn **Leaf veins** on for a raised pattern. To print just the replacement, choose **Export plates → Parts → Tail vane only**. Lay the flat side down.
 
-The optional [**WindCraft Workshop drafts browser extension**](https://github.com/postmanpat-303/windcraft-plugin/blob/main/docs/SHARING.md#optional-browser-helper) prepares a consistent **name**, **summary**, **formatted description** and **tags** for your community vane.
+**Drawn your own?** Keep both key slots, hide the original and show your replacement. Choose **Model → Share to community → Prepare files**. Keep your editable design.
 
-1. Open **Upload a model** on Workshop and select **Share a WindCraft vane** above the Name field.
-2. Drop the ZIP or **Workshop.txt** into the helper. For hand-drawn parts, check the two-key fitting and vein setting.
-3. Preview the headings, print notes and maker credit. Select **Fill Workshop draft** to fill all four fields.
+The [optional browser extension](https://github.com/postmanpat-303/windcraft-plugin/blob/main/docs/SHARING.md#optional-browser-helper) can fill in the title, summary, description and tags. Drop the ZIP or **Workshop.txt** into **Share a WindCraft vane** on Workshop’s **Upload a model** form. Review the draft, choose **Fill Workshop draft** and add your files.
 
-You can still edit every field. Add the editable **.sc**, print **.3mf** and a clear picture yourself. Only you confirm the rights and publish. Prefer to skip the extension? Follow the [copy-and-paste guide](https://github.com/postmanpat-303/windcraft-plugin/blob/main/docs/SHARING.md).
+You can also [share by hand](https://github.com/postmanpat-303/windcraft-plugin/blob/main/docs/SHARING.md). Keep **windcraft-vane** in the tags so other makers can find it.
 
-Keep **windcraft-vane** in Tags so makers can find your design. The built-in list is curated separately.
+**Where did yours end up?** Share a photo in **Builds**. I’d love to see what you put by the gate.
 
-[**Get the six examples and sharing instructions**](https://github.com/postmanpat-303/windcraft-plugin/tree/main/examples/vanes)
-
-## Explore the designs
-
-![The double sunflower and the open-loop windmill in turn](gallery/sun-and-loops.webp)
-
-Browse [15 moving designs](https://github.com/postmanpat-303/windcraft-plugin/tree/main/gallery) or extract the [offline kit](https://github.com/postmanpat-303/windcraft-plugin/releases/download/kit-2.7.0/WindCraft-Complete-Kit-2.7.0.zip) and open **Start here.html** for examples, tutorials and hardware lists.
-
-[Standalone Studio](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.7.0/WindCraft-Studio.html) runs offline in a browser. It can save a Snapmaker U1 project directly. Use **Copy code** to bring the design into the SolidCraft plugin with **Load recipe**.
-
-The [optional Save As companion](https://github.com/postmanpat-303/windcraft-plugin/releases/download/kit-2.7.0/WindCraft-Save-As-2.7.0.zip) adds a **File → Export** destination picker. The Windows folder tools match SolidCraft 0.78.0.
-
-## Print settings
-
-**Snapmaker U1** creates one multicolour project for Snapmaker Orca. Open it as a project at 100% scale and check the four PETG slots. The examples use a 0.4 mm nozzle and 0.20 mm layers. Keep the webs flat. Face the bearing pockets up on 608 hubs.
-
-**Bambu Lab, Creality, Anycubic, OrcaSlicer and Other** export one 3MF per plate. Open each plate separately, keep the parts together and choose your own machine, material and colours. Check bed exclusions and purge areas in your slicer.
-
-Supports and rotor brims start **off**. If the petal tips lift, try a 2 mm outer brim. Tall fittings use separate 4–6 mm brims in the U1 project. Inspect the layer preview before printing.
-
-The supplied U1 examples and fit tests were checked in the slicer. Their toolpaths used no support material. Physical fit, outdoor durability and wind loads still need testing. Stop if anything binds, rocks or rubs.
+*The cover is an AI illustration. WindCraft after dark is real garden footage. The other animations show the designs and assembly steps.*
 
 ## Inspiration and credits
 
