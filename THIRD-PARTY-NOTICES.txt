@@ -1,4 +1,4 @@
-WindCraft 2.5.1   /   Third-party acknowledgements
+WindCraft 2.6.0   /   Third-party acknowledgements
 
 WindCraft is an independent plugin for SolidCraft. The SolidCraft application,
 its brand artwork and slicer are installed separately. The U1 projects include

@@ -38,6 +38,20 @@ const airRecipes=[...presets,...extraPairs];
 assert.equal(airRecipes.length,15);
 assert.equal(airPatterns.length,9);
 const fromCode=code=>build({mode:'code',code});
+for(const tail of ['leaf','arrow','community','custom']){
+  const defaultOn=tail==='leaf'||tail==='arrow';
+  const original=build({...air,tail});
+  const changed=build({...air,tail,leaf_veins:!defaultOn});
+  const restored=fromCode(changed.code);
+  assert.equal(build({...air,tail,leaf_veins:null}).code,original.code);
+  assert.notEqual(changed.code,original.code);
+  assert.equal(restored.code,changed.code);
+  assert.equal(restored.settings.leaf_veins,!defaultOn);
+  assert.equal(changed.vaneCode,original.vaneCode);
+  const volume=kit=>kit.parts.find(p=>p.name.endsWith(' tail')).volume;
+  assert(defaultOn?volume(original)>volume(changed):volume(original)<volume(changed),tail);
+  assert.equal(volume(restored),volume(changed));
+}
 const steelCode=convertRecipe(classic.code);
 assert.equal(build({...air,bearing:true,gap:10}).code,steelCode);
 const trial=build({...air,bearing:true,keyed:true,pole_mm:25.4});

@@ -1,0 +1,25 @@
+WindCraft · {title} · Tail vane
+
+SUMMARY
+{title} fits the two-key WindCraft mount. Reuse the tail keys and print just the vane.
+
+DESCRIPTION FOR WORKSHOP
+A custom tail vane for the [WindCraft garden windmill](https://workshop.solidcraft.io/plugin/mrgreen/windcraft). Use the attached .sc for this hand-drawn shape.
+
+## Printing and assembly
+Print the 3MF flat at 100% in millimetres. Start with PETG at 0.20 mm and supports off. Check the first layer. {assembly}
+
+Slide the narrow end into the yoke. Line up the slots, refit both keys and check that the head turns freely.
+
+## Credits
+Designed for the WindCraft two-key mount by mrgreen.
+
+[More WindCraft vanes](https://workshop.solidcraft.io/search?q=windcraft-vane&kind=model&sort=new)
+
+TAGS
+windcraft-vane, windcraft, tail-vane, windmill, garden, wind-spinner
+
+BEFORE YOU SHARE
+This draft is local. Check fit, colours and slicer preview. Open https://workshop.solidcraft.io/publish and choose Upload a model. Review the title, summary, description, tags, credit, licence and rights yourself. Add the editable .sc, flat 3MF files and the PNG. The .sc uses editable outline sketches. Keep the original file for its curves and history. No design code represents these edits.
+
+{guide}

@@ -6,6 +6,28 @@ import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 import {unzipSync,strFromU8} from 'fflate';
 
+function compareFinish(plain,raised){
+  const asset=(files,ext)=>files[Object.keys(files).find(f=>f.endsWith(ext))];
+  const features=files=>JSON.parse(strFromU8(unzipSync(asset(files,'.sc'))['document.json'])).features;
+  const height=files=>{
+    const xml=strFromU8(unzipSync(asset(files,'.3mf'))['3D/3dmodel.model']);
+    const zs=[...xml.matchAll(/<vertex [^>]+ z="([^"]+)"/g)].map(m=>Number(m[1]));
+    assert.equal(Math.min(...zs),0);
+    return Math.max(...zs);
+  };
+  assert.equal(height(plain),2.8);
+  assert.equal(height(raised),3.4);
+  const relief=files=>features(files).find(f=>f.type==='extrude'&&/leaf veins/i.test(f.name));
+  assert.equal(relief(plain),undefined);
+  const joined=relief(raised);
+  assert.equal(joined.operation,'join');
+  assert.equal(+joined.extent.distance,0.6);
+  assert.equal(joined.suppressed,false);
+  assert.notEqual(Buffer.compare(asset(raised,'.png'),asset(plain,'.png')),0);
+  assert.match(strFromU8(asset(plain,'Workshop.txt')),/^Leaf veins +Off$/m);
+  assert.match(strFromU8(asset(raised,'Workshop.txt')),/^Leaf veins +On$/m);
+}
+
 const cpu=process.argv.includes('--cpu');
 const browser=await chromium.launch({channel:process.env.WINDCRAFT_BROWSER||'msedge',headless:true,
   args:['--disable-background-networking','--disable-sync',cpu?'--disable-webgl':'--enable-unsafe-swiftshader']});
@@ -28,11 +50,15 @@ try{
       assert.equal((await code()).replace(expected,'leaf'),before);
       assert.ok(!await $('#message').isVisible());
     };
-    const checkPack=async (expected,title,compare)=>{
+    const getPack=async expected=>{
       const [download]=await Promise.all([page.waitForEvent('download'),$('#vanePack').click()]);
       assert.equal(download.suggestedFilename(),'WindCraft-'+expected+'.zip');
       const files=unzipSync(fs.readFileSync(await download.path()));
       assert.equal(Object.keys(files).length,4);
+      return files;
+    };
+    const checkPack=async (expected,title,compare)=>{
+      const files=await getPack(expected);
       for(const ext of ['.sc','.3mf','.png','.txt']) {
         const file=Object.keys(files).find(f=>f.endsWith(ext));
         assert.ok(file&&files[file].length);
@@ -47,8 +73,29 @@ try{
     };
     await $('[data-panel=hardware]').click();
     assert.equal(await val('tail').inputValue(),'leaf');
+    const veins=page.getByRole('checkbox',{name:'Leaf veins',exact:true});
+    const toggleVeins=async()=>{
+      const prior=await code();
+      await $('label[for=leafVeins]').click();
+      await page.waitForFunction(c=>document.getElementById('recipe').value!==c,prior);
+      assert(!await $('#message').isVisible());
+      return code();
+    };
+    const load=async recipe=>{
+      await $('#open').click();
+      if(typeof recipe==='string')await $('#code').fill(recipe);
+      else await $('#readFile').setInputFiles({name:'saved.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(recipe))});
+      await $('#apply').click();
+      await $('#modal').waitFor({state:'hidden'});
+      assert.equal(await code(),recipe.code??recipe);
+    };
+    assert(await veins.isChecked());
+    await val('tail').selectOption('arrow');
+    await page.waitForFunction(()=>document.getElementById('recipe').value.split('/')[15]==='arrow');
+    assert(await veins.isChecked());
     await val('tail').selectOption('community');
     await waitToken('WV1-SMILEY');
+    assert(!await veins.isChecked());
     assert(await $('#vaneGallery').isVisible());
     assert(!await $('#vaneDesign').isVisible());
     await val('community_vane').selectOption({label:'Fart Tail'});
@@ -85,6 +132,7 @@ try{
     await waitToken('WV1-PENNANT-INK-GO8');
     await val('base').selectOption('none');
     await $('#vaneTools').waitFor({state:'hidden'});
+    assert(!await veins.isVisible());
     await val('base').selectOption('pole');
     await $('#vaneTools').waitFor({state:'visible'});
     await waitToken('WV1-PENNANT-INK-GO8');
@@ -94,9 +142,44 @@ try{
     await $('#undo').click();
     await $('#vaneTools').waitFor({state:'visible'});
     await waitToken('WV1-PENNANT-INK-GO8');
+    assert(!await veins.isChecked());
+    const outline='WV1-PENNANT-INK-GO8',plain=await code();
+    const plainPack=await getPack(outline);
+    const raised=await toggleVeins();
+    assert(await veins.isChecked());
+    assert(await $('#outlineHint').isVisible());
+    assert.equal(await $('#vaneCode').inputValue(),outline);
+    compareFinish(plainPack,await getPack(outline));
+    const [download]=await Promise.all([page.waitForEvent('download'),$('#save').click()]);
+    const saved=JSON.parse(fs.readFileSync(await download.path(),'utf8'));
+    assert.equal(saved.settings.leaf_veins,true);
+    assert.equal(saved.code,raised);
+    await $('#undo').click();
+    assert.equal(await code(),plain);
+    assert(!await veins.isChecked());
+    assert(!await $('#outlineHint').isVisible());
+    await $('#redo').click();
+    assert.equal(await code(),raised);
+    assert(await veins.isChecked());
+    await load(before);
+    assert(await veins.isChecked());
+    const flat=await toggleVeins();
+    assert(!await veins.isChecked());
+    assert.equal(await $('[data-view=assembly]').getAttribute('aria-pressed'),'true');
+    await load(raised);
+    assert(await veins.isChecked());
+    assert(await $('#outlineHint').isVisible());
+    await load(flat);
+    assert(!await veins.isChecked());
+    await load(plain);
+    assert(!await veins.isChecked());
+    assert(!await $('#outlineHint').isVisible());
+    await load(saved);
+    assert(await veins.isChecked());
+    assert(await $('#outlineHint').isVisible());
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     assert.deepEqual(errors,[]);
     await page.close();
-    console.log(name,'passed gallery, Fart Tail and Shield WIND packs, template, code, bad input recovery, both mount states and undo');
+    console.log(name,'passed gallery, vane packs, template, code, bad input recovery, mount states, leaf veins, recipe loading and undo');
   }
 }finally{await browser.close()}

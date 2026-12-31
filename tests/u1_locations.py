@@ -18,7 +18,7 @@ def setup(archive,companion,for_gui=False):
     plan=h.cmd([("plugin.install",{"path":str(a.SAVE_AS),"dry_run":True})])[0]
     assert plan['id']=='windcraft-save-as' and plan['version']==a.VERSION
     assert plan['archive']==companion
-    assert plan['commands']==['document.inspect'] and plan['entries']==['windcraft-save-as.plates']
+    assert plan['commands']==sorted(['document.inspect','timeline.inspect','model.mesh']) and plan['entries']==['windcraft-save-as.plates']
     assert plan['capabilities']==['formats@0.2','dialog@0.1']
     assert plan['permissions']==dict(clock=False,command_groups=[],files=[],input_folder=False,net=False)
     assert not plan.get('warnings')

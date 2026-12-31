@@ -19,7 +19,7 @@ for(const ext of [true,false]){
     const files=['manifest.json','open.js','windcraft.js','LICENSE'];
     for(const file of files.filter(n=>n!=='windcraft.js'))fs.copyFileSync(file==='LICENSE'?path.join(base,file):path.join(root,file),path.join(dir,file));
     const data=Object.fromEntries(files.map(n=>[n,fs.readFileSync(path.join(dir,n))]));
-    fs.writeFileSync(path.join(out,'WindCraft-Workshop-drafts-1.0.0.zip'),zipSync(data,{level:9,mtime:new Date(2026,0,1)}));
+    fs.writeFileSync(path.join(out,'WindCraft-Workshop-drafts-1.1.0.zip'),zipSync(data,{level:9,mtime:new Date(2026,0,1)}));
   } else {
     if(/<\/script/i.test(js))throw Error('Inline script must not close early');
     const page='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><title>WindCraft · Share a tail vane</title></head><body><div id="helper"></div><noscript>Enable JavaScript to prepare a local WindCraft Workshop draft.</noscript><script>'+js+'</script></body></html>';

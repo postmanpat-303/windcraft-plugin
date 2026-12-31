@@ -17,14 +17,14 @@ def install(h,reviewed,grant=True,sync=True):
     assert p['version']==air_release.VERSION and p['id']=='windcraft'
     assert sha(host.ZIP)==reviewed==p['archive']
     assert p['capabilities']==['commands@0.2','dialog@0.1','storage@0.1','user-storage@0.1']
-    assert p['entries']==['windcraft.air','windcraft.plates','windcraft.report','windcraft.folder']
-    assert p['commands']==sorted(['storage.get','storage.set','document.inspect','document.metadata.set','timeline.add','timeline.delete','view.fit'])
+    assert p['entries']==['windcraft.air','windcraft.plates','windcraft.share','windcraft.report','windcraft.folder']
+    assert p['commands']==sorted(['storage.get','storage.set','document.inspect','document.metadata.set','timeline.add','timeline.delete','timeline.inspect','view.fit','appearance.list','model.body_features','model.mesh'])
     assert p['permissions']==dict(clock=False,command_groups=[],files=[dict(name='plates',read=False,write=True)],input_folder=False,net=False)
     assert not p.get('warnings')
     with zipfile.ZipFile(host.ZIP) as z:
         assert z.testzip() is None
         for n in z.namelist():
-            assert n in ['windcraft.wasm','plugin.json','windcraft.svg'] or (n.startswith('tiles/') and n.endswith('.png'))
+            assert n in ['windcraft.wasm','plugin.json','windcraft.svg','share.svg'] or (n.startswith('tiles/') and n.endswith('.png'))
             assert z.read(n)==(air_release.TARGET/n).read_bytes()
         manifest=json.loads(z.read('plugin.json'))
     assert manifest==air_release.manifest()

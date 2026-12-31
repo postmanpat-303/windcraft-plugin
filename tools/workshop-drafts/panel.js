@@ -36,11 +36,12 @@ function showPanel(root,host=null) {
   const get=id=>root.querySelector('#'+id);
   const controls=local?null:writer(document);
   let mode='pack',current=null,example=false,reading=0,issue='',touched=false;
+  let customFile=null;
   const fileHelp=get('fileNote').textContent;
   get('browse').href=browse;
   get('mainlink').href=windcraft;
   get('open').href=publish;
-  get('instructions').href='https://github.com/postmanpat-303/windcraft-plugin/blob/main/docs/SHARING.md';
+  get('instructions').href='https://github.com/postmanpat-303/windcraft-plugin/blob/main/docs/SHARING.md#optional-browser-helper';
   [...get('lineup').children].forEach((el,i)=>el.src=pictures[['SMILEY','SHAMROCK','FART'][i]]);
   for(const id of ['fill','close'])get(id).hidden=local;
   for(const id of ['open','localTip','download'])get(id).hidden=!local;
@@ -120,12 +121,12 @@ function showPanel(root,host=null) {
       if(data){
         get('identity').hidden=false;
         get('model').textContent=data.name;
-        get('meta').textContent='WindCraft '+data.version+' or later';
+        get('meta').textContent='WindCraft '+(get('veins').checked?'2.6.0':data.version)+' or later';
         get('tile').src=pictures[data.art];
         get('tile').alt=data.original?data.name:data.art.toLowerCase()+' template';
         get('design').placeholder=data.name;
       }
-      current=makeDraft({mode,code,name:get('design').value,about:get('about').value,credit:get('credit').value,notes:get('notes').value,mount:get('mount').checked});
+      current=makeDraft({mode,code,name:get('design').value,about:get('about').value,credit:get('credit').value,notes:get('notes').value,mount:get('mount').checked,pieces:customFile?.pieces,veins:get('veins').checked});
     }catch(e){if(force||manual||code.length>3)status(e.message,true);return;}
     get('draft').hidden=false;get('empty').hidden=true;
     get('state').textContent=example?'Example':manual?'Custom sketch':'Vane code';
@@ -136,8 +137,14 @@ function showPanel(root,host=null) {
   }
   function choose(next){
     reading++;
+    if(customFile){
+      if(get('design').value===customFile.name)get('design').value='';
+      customFile=null;
+      get('customFile').hidden=true;
+    }
     issue='';touched=false;
     mode=next;
+    get('veins').checked=false;
     for(const id of ['pack','hand'])get(id).setAttribute('aria-pressed',String(id===mode));
     get('drawn').hidden=mode!=='hand';
     get('coded').hidden=mode!=='pack';
@@ -145,7 +152,7 @@ function showPanel(root,host=null) {
     refresh();
   }
   get('pack').onclick=()=>choose('pack');get('hand').onclick=()=>choose('hand');
-  for(const id of ['code','design','about','credit','notes','mount']){
+  for(const id of ['code','design','about','credit','notes','mount','veins']){
     get(id).addEventListener('input',()=>{
       if(id==='code'){reading++;issue='';example=false;get('fileNote').textContent=fileHelp;}
       touched=true;refresh();
@@ -153,17 +160,29 @@ function showPanel(root,host=null) {
   }
   get('code').addEventListener('change',()=>refresh(true));
   get('example').onclick=()=>{
-    reading++;issue='';example=true;get('fileNote').textContent=fileHelp;get('code').value='WV1-FART';refresh();
+    reading++;issue='';example=true;get('veins').checked=false;get('fileNote').textContent=fileHelp;get('code').value='WV1-FART';refresh();
     if(window.innerWidth<=860)get('state').scrollIntoView({block:'center'});
   };
   async function load(files){
     const stamp=++reading;
-    get('code').value='';issue='';example=false;refresh();
+    get('code').value='';get('veins').checked=false;issue='';example=false;refresh();
     try{
       const f=Array.from(files).filter(f=>/\.(?:txt|zip)$/i.test(f.name));
       if(f.length!==1)throw Error('Choose one vane pack ZIP or one Workshop.txt.');
       const data=await readChoice(f[0]);
       if(stamp!==reading)return;
+      if(data.hand){
+        choose('hand');
+        get('veins').checked=!!data.veins;
+        customFile=data;
+        if(!get('design').value.trim())get('design').value=data.name;
+        const info=get('customFile');
+        info.hidden=false;
+        info.textContent=data.name+' · '+data.pieces+(data.pieces===1?' piece':' pieces')+'. Check the mount below. Review the name and any notes you previously entered.';
+        refresh(true);
+        return;
+      }
+      get('veins').checked=!!data.veins;
       get('code').value=data.code;
     }catch(e){
       if(stamp!==reading)return;

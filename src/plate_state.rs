@@ -68,6 +68,7 @@ fn plan(s: &Settings, o: &u1::Options) -> String {
 
 pub fn hints(model: Result<&Value, String>, v: &Value, choose: bool) -> Value {
     let mut hints = json!({});
+    hints["add_veins"] = json!({"visible":false});
     let s = match model.and_then(settings) {
         Ok(x) => x,
         Err(message) => {
@@ -114,8 +115,8 @@ pub fn hints(model: Result<&Value, String>, v: &Value, choose: bool) -> Value {
                 "Leaf".into()
             }
         });
-        hints["current"] =
-            json!({"default":design,"hint":"Uses your existing yoke and two tail keys."});
+        hints["current"] = json!({"default":design,
+            "hint":format!("Leaf veins {} · Reuse the yoke and two tail keys.",if s.veins(){"on"}else{"off"})});
         if s.base == "none" {
             hints["summary"] = json!({"default":"No mount","hint":"Choose a mount in WindCraft and build the windmill first."});
             return hints;
@@ -217,7 +218,7 @@ pub fn hints(model: Result<&Value, String>, v: &Value, choose: bool) -> Value {
 
 pub fn verified_features(d: &Value, state: &Value) -> Result<Vec<u64>, String> {
     let problem = || {
-        "This kit has been changed or has later features. Export plates uses the saved recipe and cannot include manual edits. In a new design, load the code from WindCraft report and choose your tail before building.".to_string()
+        "Rebuilding would replace your edits or later features. Save a copy first. Use Export plates to print a custom vane or Share to community to prepare its own files.".to_string()
     };
     let ids = d["ids"].as_array().ok_or_else(problem)?;
     let names = d["parts"].as_array().ok_or_else(problem)?;

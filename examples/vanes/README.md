@@ -23,28 +23,30 @@ The **tail vane** sits behind the rotors and helps the head turn into the breeze
 4. For a replacement, select **Export plates → Parts → Tail vane only**. Print the plate flat at 100% in millimetres. Start with PETG, 0.20 mm layers and supports off. Reuse the two matching tail keys.
 5. Slide the narrow end into the back of the yoke. Line up the two rectangular slots, fit both keys and make sure their split tips open. Check that the windmill turns freely by hand before trying it in a light breeze.
 
-If you have edited a generated assembly in SolidCraft, keep that document safe. Use **WindCraft report** to copy its WC2 recipe and load it in a new design before changing the vane.
+Save your original model before changing a vane. **Model → Share to community** can export a visible replacement tail on its own. Hide or suppress the old tail and keep both slots unchanged. [See the fitting checks](../../docs/SHARING.md#hand-drawn-vanes).
 
 ## Create your own
 
 Select **Tail → Create your own**. Start with a **Round badge**, **Shield** or **Pennant**. Pick a colour and add up to four letters, digits or spaces. Leave **Cutout text** empty for a blank template. The lettering cuts all the way through. You can also use WindCraft Studio to preview a design and copy its vane code.
 
+**Leaf veins** adds a 0.6 mm pattern to a community or custom vane. Put the flat face on the bed. The sample downloads use the original flat finish. A WV1 code shares the shape. Tell other makers when to enable the pattern.
+
 For a freehand outline, edit a copy of the standalone **.sc** file. Keep the two-key end at 2.8 mm thick. Preserve both 2.9 × 4.9 mm openings and their 17 mm centre spacing. Avoid detached islands in the artwork. Check the fit and balance, especially on a larger or heavier tail.
 
 ## Share a design on Workshop
 
-1. In SolidCraft, choose **Model → Export plates → Parts → Workshop vane pack**. Save to your approved folder. With the optional Save As companion, choose **File → Export → Additional Formats → WindCraft plates** for a one-off folder or ZIP. Studio also has a **Workshop vane pack** button.
+1. Select **Model → Share to community → Prepare files**. For a one-off folder or ZIP, use **File → Export → Additional Formats → WindCraft plates → Share to community** with Save As. Studio calls its download **Workshop vane pack**.
 2. Open the **.sc** to check the editable sketch. Inspect the flat **.3mf** in your slicer and check the preview **.png**. Read **Workshop.txt** for a suggested title, description and search terms.
-3. On [Workshop’s Publish page](https://workshop.solidcraft.io/publish), choose **Upload a model**. Add the **.sc** as the model, **.3mf** as its 3D preview and **.png** as the picture. Paste the description and add your own print results, maker credit and licence. Include **WindCraft** and **tail vane** so others can find it.
+3. On [Workshop’s Publish page](https://workshop.solidcraft.io/publish), choose **Upload a model**. Add the **.sc** as the model, **.3mf** as its 3D preview and **.png** as the picture. Fill the four text fields with the optional extension or copy them from the draft page. Add your own print results, maker credit and licence. Keep the **windcraft-vane** tag.
 4. Review your files and rights before publishing. The plugin works offline and never posts for you.
-
-### A common format for Workshop
 
 ### Autofill the Workshop form
 
 The optional [**WindCraft Workshop drafts browser extension**](../../docs/SHARING.md#optional-browser-helper) fills the name, summary, formatted description and tags. Open **Upload a model → Share a WindCraft vane**. Drop in your pack ZIP or **Workshop.txt**, preview the result and select **Fill Workshop draft**. For edited artwork, use **Hand-drawn** and check the fitting.
 
 Review the credit and tags, attach your files and publish when ready. You can also [copy the four fields from the draft page](https://postmanpat-303.github.io/windcraft-plugin/share/).
+
+### A common format for Workshop
 
 Use this pattern so makers can [find tail vanes](https://workshop.solidcraft.io/search?q=windcraft-vane&kind=model&sort=new) from the main WindCraft page. Give your model a distinctive name. Check the original maker’s licence and keep any required credit.
 
@@ -58,7 +60,7 @@ Use this pattern so makers can [find tail vanes](https://workshop.solidcraft.io/
 
 Include a WV1 code only if it reproduces the exact design. Check your category and licence and confirm you have the right to post. After publication check the link above. A public search result does not add geometry to the installed plugin.
 
-**After hand edits**, export a new 3MF and picture from your revised part. Remove the original WV1 code or mark it as a starting point. Codes reproduce built-in and template settings. They cannot capture arbitrary sketch edits or import a downloaded mesh into the menu. Share the edited files for those designs.
+**After hand edits**, show the replacement vane and choose **Share to community** to export a fresh .sc outline, 3MF and picture. Keep the original .sc for its construction history. Remove the original WV1 code or mark it as a starting point. Codes reproduce built-in and template settings. They cannot capture arbitrary sketch edits or import a downloaded mesh into the menu. Share the edited files for those designs.
 
 ## What we checked
 

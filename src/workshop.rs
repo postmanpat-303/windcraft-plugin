@@ -59,7 +59,8 @@ pub fn notes(s: &Settings) -> Vec<String> {
         out.push("Remove any burrs. Align the pole hole with the socket slots. Press the matching socket key through until both tips open.".into());
     }
     if let Ok(Some(v)) = s.vane() {
-        out.push(format!("{} vane · {}. Print flat at 100%. Reuse both tail keys. WindCraft report includes the vane code for sharing.",v.title(),v.code()));
+        out.push(format!("{} vane · {}. Print flat at 100%. Reuse both tail keys. The vane code shares the outline. {}",v.title(),v.code(),
+            if s.veins(){"Turn on Leaf veins in WindCraft 2.6 or later. Print the 0.6 mm veins facing up."}else{"Keep Leaf veins off for this flat version."}));
     }
     out.push("Fit the tail in the yoke with the two tail keys. Fit the yoke on the mast spindle with the swivel key. Check that the head turns freely.".into());
     if s.bearing {
@@ -93,6 +94,52 @@ pub fn notes(s: &Settings) -> Vec<String> {
 }
 
 pub fn sheet(s: &Settings, p: &crate::u1::Project) -> String {
+    project_sheet(s, p, &crate::u1::Options::default())
+}
+
+fn custom_notes(s: &Settings, o: &crate::u1::Options, native: bool, lines: &mut Vec<String>) {
+    if let Some(custom) = &o.custom {
+        let kit = o.scope != crate::u1::Scope::Vane;
+        if !kit {
+            lines.push("Check the first layer. Print flat at 100% in millimetres, PETG, 0.20 mm, supports off. Reuse your two keys.".into());
+        }
+        lines.push(custom.guide(native, kit));
+        if !kit {
+            return;
+        }
+        let mut original = s.clone();
+        original.tail = "leaf".into();
+        for (i, n) in notes(&original).iter().enumerate() {
+            lines.push(format!("{}. {n}", i + 1));
+        }
+    } else {
+        for (i, n) in notes(s).iter().enumerate() {
+            lines.push(format!("{}. {n}", i + 1));
+        }
+        lines.extend([
+            "".into(),
+            "WINDCRAFT RECIPE".into(),
+            s.encode(),
+            String::new(),
+        ]);
+    }
+}
+
+pub(crate) fn project_sheet(
+    s: &Settings,
+    p: &crate::u1::Project,
+    o: &crate::u1::Options,
+) -> String {
+    if o.scope == crate::u1::Scope::Vane && o.custom.is_some() {
+        let mut lines = vec![
+            "WINDCRAFT    /    SNAPMAKER U1".to_string(),
+            p.name.clone(),
+            String::new(),
+        ];
+        lines.extend(p.plates.clone());
+        custom_notes(s, o, true, &mut lines);
+        return lines.join("\r\n");
+    }
     let mut lines = vec![
         "WINDCRAFT    /    SNAPMAKER U1".to_string(),
         p.name.clone(),
@@ -138,15 +185,7 @@ pub fn sheet(s: &Settings, p: &crate::u1::Project) -> String {
         );
     }
     lines.push(String::new());
-    for (i, n) in notes(s).iter().enumerate() {
-        lines.push(format!("{}. {n}", i + 1));
-    }
-    lines.extend([
-        "".into(),
-        "WINDCRAFT RECIPE".into(),
-        s.encode(),
-        String::new(),
-    ]);
+    custom_notes(s, o, true, &mut lines);
     lines.join("\r\n")
 }
 
@@ -160,6 +199,16 @@ pub fn portable_sheet(
     plates: &[crate::u1::portable::Plate],
 ) -> String {
     use crate::u1::Scope;
+    if o.scope == Scope::Vane && o.custom.is_some() {
+        let mut lines = vec![
+            format!("WINDCRAFT    /    {}", t.display()),
+            name.into(),
+            String::new(),
+        ];
+        lines.extend(plates.iter().map(|p| p.title.clone()));
+        custom_notes(s, o, false, &mut lines);
+        return lines.join("\r\n");
+    }
     let mut lines=vec![
         format!("WINDCRAFT    /    {}",t.display()),name.into(),String::new(),
         "OPEN ONE 3MF PER PLATE".into(),
@@ -214,15 +263,7 @@ pub fn portable_sheet(
     }
     lines.extend(parts.into_iter().map(|p| format!("[ ] {p}")));
     lines.extend(["".into(), "ASSEMBLY".into()]);
-    for (i, n) in notes(s).iter().enumerate() {
-        lines.push(format!("{}. {n}", i + 1));
-    }
-    lines.extend([
-        "".into(),
-        "WINDCRAFT RECIPE".into(),
-        s.encode(),
-        String::new(),
-    ]);
+    custom_notes(s, o, false, &mut lines);
     lines.join("\r\n")
 }
 

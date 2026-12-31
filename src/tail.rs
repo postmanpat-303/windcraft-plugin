@@ -139,6 +139,12 @@ impl Design {
 }
 
 impl Settings {
+    pub(crate) fn default_veins(&self) -> bool {
+        matches!(self.tail.as_str(), "leaf" | "arrow")
+    }
+    pub fn veins(&self) -> bool {
+        self.leaf_veins.unwrap_or_else(|| self.default_veins())
+    }
     pub fn vane(&self) -> Result<Option<Design>, String> {
         Design::from_settings(self)
     }
@@ -160,6 +166,9 @@ impl Settings {
         if let Some(d) = design {
             d.apply(self);
         }
+        if !self.air() || self.base == "none" || self.veins() == self.default_veins() {
+            self.leaf_veins = None;
+        }
         Ok(())
     }
 }
@@ -168,6 +177,46 @@ impl Settings {
 mod tests {
     use super::*;
     use serde_json::json;
+    #[test]
+    fn finish_flags_preserve_old_recipes_and_round_trip_without_changing_the_outline() {
+        for tail in ["leaf", "arrow", "community", "custom"] {
+            let mut input = json!({"construction":"air","tail":tail,"base":"pole","pole_mm":28.4,
+                "community_vane":"shamrock","vane_shape":"shield","vane_text":"WIND","bearing":true,"keyed":true});
+            let original = Settings::from_json(input.clone()).unwrap();
+            let default = matches!(tail, "leaf" | "arrow");
+            let old = original.encode();
+            assert_eq!(original.veins(), default);
+            assert_eq!(Settings::decode(&old).unwrap().veins(), default);
+            for enabled in [true, false] {
+                input["leaf_veins"] = json!(enabled);
+                let result = Settings::from_json(input.clone()).unwrap();
+                let code = result.encode();
+                assert_eq!(result.tail_token(), original.tail_token());
+                assert_eq!(old == code, default == enabled);
+                let decoded = Settings::decode(&code).unwrap();
+                assert_eq!(decoded.encode(), code);
+                assert_eq!(decoded.veins(), enabled);
+                assert_eq!(decoded.pole_mm, 28.4);
+                assert!(decoded.keyed);
+                assert_eq!(
+                    Settings::from_json(json!({"mode":"code","code":code}))
+                        .unwrap()
+                        .veins(),
+                    enabled
+                );
+            }
+        }
+        for (vers, flag, base) in [
+            ("WC1", 32, "pole"),
+            ("WC2", 32, "none"),
+            ("WC2", 64, "pole"),
+        ] {
+            let bad = format!(
+                "{vers}/sunflower/match/{flag}/180/88/8/10/52/55/1/12/12/0/{base}/leaf/sunset"
+            );
+            assert!(Settings::decode(&bad).is_err());
+        }
+    }
     #[test]
     fn short_codes_change_only_the_vane_and_reopen_editable() {
         let mut v = json!({"construction":"air","base":"pole","pole_mm":28.4,"diameter":218,

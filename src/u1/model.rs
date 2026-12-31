@@ -147,10 +147,27 @@ fn profile(beds: &[Bed], colors: &[&str; 4]) -> Result<Vec<u8>, String> {
     serde_json::to_vec(&cfg).map_err(|e| e.to_string())
 }
 
-pub(super) fn serialize(s: &Settings, name: &str, beds: &[Bed]) -> Result<Vec<u8>, String> {
+pub(super) fn serialize(
+    s: &Settings,
+    name: &str,
+    beds: &[Bed],
+    custom: Option<&super::Vane>,
+) -> Result<Vec<u8>, String> {
     let (front, rear) = s.colors();
     let vane = s.vane()?.map_or("#67AE91", |d| d.hex());
-    let colors = [front, rear, vane, "#154C4A"];
+    let mut colors = [front, rear, vane, "#154C4A"];
+    if let Some(v) = custom {
+        colors[2] = &v.parts[0].color;
+        if let Some(accent) = v.accent() {
+            colors[3] = accent;
+        }
+        if v.parts
+            .iter()
+            .any(|p| p.color != colors[2] && p.color != colors[3])
+        {
+            return Err("The U1 preset reserves two colours for the vane. Match the detail colours or choose General 3MF and assign materials in your slicer.".into());
+        }
+    }
     let inks = colors.map(|color| {
         let c = u32::from_str_radix(&color[1..], 16).unwrap_or(0x447766);
         [(c >> 16) as u8, (c >> 8) as u8, c as u8]
@@ -160,9 +177,12 @@ pub(super) fn serialize(s: &Settings, name: &str, beds: &[Bed]) -> Result<Vec<u8
     zip.put("_rels/.rels", include_bytes!("root.rels"));
     zip.put("Metadata/project_settings.config", &profile(beds, &colors)?);
     let mut main = format!(
-        r#"{HEAD}<metadata name="Title">WindCraft / {}</metadata><metadata name="Description">U1 PETG. Keep at 100%. Supports off. WindCraft recipe {}</metadata><resources>"#,
+        r#"{HEAD}<metadata name="Title">WindCraft / {}</metadata><metadata name="Description">U1 PETG. Keep at 100%. Supports off. {}</metadata><resources>"#,
         attr(name),
-        attr(&s.encode())
+        attr(&custom.map_or_else(
+            || format!("WindCraft recipe {}", s.encode()),
+            |v| v.assembly()
+        ))
     );
     let mut build = format!(r#"<build p:UUID="{}">"#, uid(0, 0));
     let mut rels = String::from(

@@ -1,6 +1,6 @@
 """Noninteractive Windows integration tests, isolated from the installed plugin and its settings.
 
-python tests/folder_picker.py --zip <WindCraft-2.5.1.zip> --archive <sha256> --approval <approval> --cli <solidcraft-cli.exe>
+python tests/folder_picker.py --zip <WindCraft-2.6.0.zip> --archive <sha256> --approval <approval> --cli <solidcraft-cli.exe>
 """
 import argparse
 import hashlib

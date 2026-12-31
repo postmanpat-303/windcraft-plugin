@@ -139,6 +139,37 @@ async function test(){
   await el('fill').click();await el('alert').filter({hasText:'unavailable'}).waitFor();
   assert.equal(await el('pub-name').inputValue(),'');
   assert.deepEqual(before,await untouched());
+  {
+    const {zipSync}=require('fflate');
+    const samples=[];
+    for (const raised of [false,true]){
+      const name='Cloud Nine';
+      const buffer=Buffer.from(['WindCraft · '+name+' · Tail vane','DESCRIPTION FOR WORKSHOP','TAGS',
+        'windcraft-vane, windcraft, tail-vane, windmill, garden, wind-spinner','BEFORE YOU SHARE',
+        'CUSTOM TAIL VANE','Detail 1   #FFBB33','Detail 2   #FFBB33','Leaf veins    '+(raised?'On':'Off')].join('\r\n'));
+      samples.push([{name:'Workshop.txt',mimeType:'text/plain',buffer},name,raised],
+        [{name:'vane.zip',mimeType:'application/zip',buffer:Buffer.from(zipSync({'Workshop.txt':buffer}))},name,raised]);
+    }
+    if(process.env.WINDCRAFT_HAND_NAME)for (const p of [process.env.WINDCRAFT_HAND_PACK,process.env.WINDCRAFT_HAND_TEXT,process.env.WINDCRAFT_VEINS_PACK,process.env.WINDCRAFT_VEINS_TEXT].filter(Boolean)){
+      samples.push([p,process.env.WINDCRAFT_HAND_NAME,[process.env.WINDCRAFT_VEINS_PACK,process.env.WINDCRAFT_VEINS_TEXT].includes(p)]);
+    }
+    for (const [p,name,raised] of samples){
+      await goto(at);await launch.waitFor();await launch.click();
+      await el('file').setInputFiles(p);
+      await el('customFile').filter({hasText:'3 pieces'}).waitFor();
+      assert.equal(await el('design').inputValue(),name);
+      assert.equal(await el('veins').isChecked(),raised);
+      assert(!await el('mount').isChecked()&&!await el('draft').isVisible());
+      await el('mount').check();await el('fill').click();
+      await pg.locator('dialog').waitFor({state:'hidden'});
+      const current=await pg.evaluate(()=>window.values);
+      assert(current.name.includes(name)&&current.tags.startsWith('windcraft-vane,'));
+      assert(!current.description.includes('WV1-')&&current.description.includes('3 pieces'));
+      assert.equal(current.description.includes('leaf veins facing up'),raised);
+      assert.deepEqual(before,await untouched());
+    }
+    console.log('Custom draft from ZIP and Workshop.txt passed');
+  }
   console.log(width,useExt?'unpacked MV3':'bundled script','PASS isolated form fill, undo, changed text, wrong host, missing fields, no uploads, no confirmation or submit');
   await pg.close();
  }

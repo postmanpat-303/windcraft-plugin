@@ -2,10 +2,18 @@
 mod destination;
 #[cfg(feature = "plugin")]
 mod host;
+mod live;
+mod live_native;
+#[cfg(any(feature = "plugin", feature = "save-as", test))]
+mod live_pick;
+#[cfg(any(feature = "plugin", feature = "save-as", test))]
+mod live_relief;
+#[cfg(any(feature = "plugin", feature = "save-as", test))]
+mod live_shape;
 pub mod mount;
 mod parts;
 pub mod physics;
-#[cfg(any(feature = "plugin", feature = "save-as"))]
+#[cfg(any(feature = "plugin", feature = "save-as", test))]
 mod plate_state;
 pub mod rotor;
 #[cfg(all(feature = "save-as", not(feature = "plugin")))]
@@ -20,6 +28,7 @@ pub mod tail;
 pub mod u1;
 mod vane_native;
 pub mod vanes;
+mod vein_paths;
 pub mod workshop;
 pub use parts::{Mesh, Part, Point, PrintPlan};
 use serde::Serialize;
@@ -125,7 +134,7 @@ pub fn build(s: Settings, preview: bool) -> Result<Kit, String> {
                 tail: s.tail_token(),
             };
             parts.extend(if s.air() {
-                mount::build_air_pole(&m, s.pole_mm)?
+                mount::assemble(&m, true, s.pole_mm, s.veins())?
             } else {
                 mount::build(&m)?
             });

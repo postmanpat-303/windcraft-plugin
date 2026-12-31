@@ -1,49 +1,69 @@
-// Render the two rows of original WindCraft examples and hand-drawn research diagrams.
 // From the repository root, set NODE_PATH to lab/node_modules, then run node film/credit-cards.cjs.
+// Builds an accessible reference page plus a single static board for Workshop.
 const fs=require('node:fs'),path=require('node:path');
+const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
+const art=require('./reference-art.cjs');
 const gallery=path.resolve(__dirname,'../gallery');
+const output=path.resolve(__dirname,'../dist');
+const mw='https://makerworld.com/en/models/';
 const makers=[
- ['BD','BamBam Design','Sunflower windmills','Interchangeable rotors','sun-garden','#FFC85E','#382516'],
- ['HM','HenryTheMaker','Nine-blade fan','Blade count in Fan duet','fan-duet','#FFAD8C','#452436'],
- ['L','LCC','Garden spinner','Bearings and pole fit','sea-glass','#9DDFC3','#0E4740'],
- ['BP','Brent Peterson','Toroidal Propeller Lab','Ring shape and blade pitch','loop-dance','#A5D8F3','#1C3851']
+ ['BD','BamBam Design','Sunflower Windmill','Two rows of open petals','sunflower','#FFC85E','#382516',mw+'425419-sunflower-windmill-customizable-system'],
+ ['HM','HenryTheMaker','9-blade fan blades','A fan for a miniature motor','fan','#FFAD8C','#452436',mw+'627135-9-blade-fan-blades'],
+ ['L','LCC','Toroidal Garden Spinner','A spinner that can hang from a beam','suspended','#9DDFC3','#0E4740',mw+'531413-toroidal-garden-spinner-with-bearings-mountable'],
+ ['BP','Brent Peterson','Toroidal Propeller Lab','Customisable rings in OpenSCAD','rings','#A5D8F3','#1C3851',mw+'1033053-toroidal-propeller-lab-customizable-rings']
 ];
 const articles=[
- ['NASA Glenn','Tom Benson','Wind speed and drag','2× the speed, 4× the drag*','drag','#83E2CD','#103F40'],
- ['NASA Lewis','James H. Dittmar','Rotor spacing','How two propellers interact','gap','#A3C8FF','#173757'],
- ['MIT Lincoln Lab','Tom Sebastian & team','Toroidal propellers','How blades form closed loops','loop','#FFD88A','#503724'],
- ['Boston University','K. Brecher & Y.-B. Lin','Project LITE','Moving patterns in the gaps','moire','#FFB8BA','#522F4B']
+ ['NASA Glenn','Tom Benson & team','Shape Effects on Drag','Equal frontal areas','shapes','#83E2CD','#103F40','https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/shape-effects-on-drag/'],
+ ['NASA Lewis','James H. Dittmar','F7–A7 wind tunnel study','Two eight-blade propellers','rig','#A3C8FF','#173757','https://ntrs.nasa.gov/citations/19870018963'],
+ ['MIT Lincoln Lab','Tom Sebastian & team','Toroidal Propeller','Loop rotors on a drone','drone','#FFD88A','#503724','https://www.ll.mit.edu/partner-us/available-technologies/toroidal-propeller-0'],
+ ['Boston University','K. Brecher & Y.-B. Lin','Project LITE','Overlapping radial grids','radial','#FFB8BA','#522F4B','https://www.bu.edu/lite/lite1/moire/index.html']
 ];
-function diagram(key,fg,bg){
- const arrow=(x,y,n)=>'<path d="M'+x+' '+y+'h'+n+'m-12 -10l12 10l-12 10" stroke="'+fg+'" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
- const pair=(x,r)=>'<g transform="translate('+x+' 107) rotate('+r+')"><ellipse rx="15" ry="80" fill="'+fg+'" opacity=".22"/><ellipse rx="15" ry="80" stroke="'+fg+'" stroke-width="4" fill="none"/><circle r="10" fill="#FFF6DD"/></g>';
- const rays=(n,angle,color)=>Array.from({length:n},(_,i)=>'<path d="M0 -16L-8 -82Q0 -88 8 -82Z" fill="'+color+'" transform="rotate('+(i*360/n+angle)+')"/>').join('');
- let fig='';
- if(key==='drag')fig=arrow(30,52,48)+arrow(30,119,96)+'<g fill="#FFDA81"><rect x="30" y="71" width="36" height="13" rx="6"/><rect x="30" y="138" width="144" height="13" rx="6"/></g><text x="145" y="63">1×</text><text x="148" y="126">2×</text>';
- if(key==='gap')fig='<path d="M34 107H178" stroke="#90ABCF" stroke-width="9"/>'+pair(60,12)+pair(148,12)+'<path d="M84 56H132M84 46V66M132 46V66" stroke="#FFDA81" stroke-width="6"/>'+arrow(78,168,39);
- if(key==='loop')fig='<g transform="translate(107,107)">'+Array.from({length:3},(_,i)=>'<path transform="rotate('+(i*120)+')" d="M-9 -6C-85 -50 12 -111 47 -64C65 -30 20 -14 9 0" fill="none" stroke="'+fg+'" stroke-width="13" stroke-linecap="round"/>').join('')+'<circle r="20" fill="#FFF6D6"/><circle r="8" fill="'+bg+'"/></g>';
- if(key==='moire')fig='<g transform="translate(107,107)">'+rays(14,15,fg)+'<g opacity=".84">'+rays(12,4,'#FFFFDD')+'</g><circle r="13" fill="#FFCC6C"/></g>';
- return '<svg viewBox="0 0 214 214" xmlns="http://www.w3.org/2000/svg" style="background:'+bg+'"><g fill="white" font-size="26" font-weight="600" font-family="Segoe UI">'+fig+'</g></svg>';
+const escape=s=>s.replaceAll('&','&amp;');
+function card([tag,who,what,detail,img,accent,dark,href],lab){
+ const heading='<h2>'+escape(who)+'</h2>';
+ return '<a class="card" target="_blank" rel="noopener noreferrer" href="'+href+'"><div class="topline">'+
+ (lab?'<small':'<b aria-hidden="true"')+' style="background:'+accent+';color:'+dark+'">'+tag+(lab?'</small>':'</b>'+heading)+
+ '<span aria-hidden="true" class="arrow">↗</span></div><div class="visual">'+art[img]()+'<div>'+(lab?heading:'')+'<h3>'+what+'</h3><p>'+detail+'</p></div></div></a>';
 }
-function maker([tag,who,what,detail,img,accent,dark]){
- const url="data:image/jpeg;base64,"+fs.readFileSync(path.join(gallery,img+'-card.jpg')).toString('base64');
- return '<section><div class="topline"><b style="background:'+accent+';color:'+dark+'">'+tag+'</b><h2>'+who+'</h2></div><div class="visual"><img src="'+url+'"><div><h3>'+what+'</h3><p>'+detail+'</p></div></div></section>';
-}
-function article([org,who,what,detail,key,accent,dark]){
- return '<section><div class="topline"><small style="color:'+dark+';background:'+accent+'">'+org+'</small></div><div class="visual">'+diagram(key,accent,dark)+'<div><h2>'+who+'</h2><h3>'+what+'</h3><p>'+detail+'</p></div></div></section>';
-}
-const html='<!doctype html><meta charset="UTF-8"><style>'+
-'*{margin:0;box-sizing:border-box}body{background:#edf1eb;color:#113e39;font-family:"Segoe UI",sans-serif}main{width:1560px;padding:48px 46px 32px}header{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}header.lab{margin-top:50px}header h1{font-size:51px;line-height:1.13;font-weight:750;letter-spacing:-1.6px}header p{font-size:29px;font-weight:600;letter-spacing:0;color:#40615d} .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}section{border-radius:29px;background:#fffefa;border:2px solid #d6e0d9;padding:27px 30px 32px;min-width:0} .topline,.visual{display:flex;align-items:center;gap:24px}.visual{margin-top:22px;gap:27px}img,svg{border-radius:19px;width:232px;height:176px;object-fit:cover;flex-shrink:0}b{font:800 30px "Segoe UI";height:62px;width:62px;display:grid;place-items:center;border-radius:50%}h2{font-size:42px;font-weight:720;letter-spacing:-1px;line-height:1.12}h3{font-size:35px;font-weight:700;letter-spacing:-.7px;line-height:1.16}p{font-size:32px;color:#425a57;line-height:1.24}h3+p{margin-top:10px}small{padding:7px 20px;font-size:28px;line-height:1.22;border-radius:12px;font-weight:750}#science .visual{margin-top:18px}#science svg{width:182px;height:182px}#science h2{font-size:37px}#science h3{margin-top:8px;font-size:31px;color:#185751}#science p{margin-top:6px;font-size:30px}footer{margin-top:26px;color:#3a5953;font-size:28px;font-weight:500}</style>'+
-'<main><header><h1>Thank you to the makers</h1><p>Thumbnails show our WindCraft builds</p></header><div class="grid">'+makers.map(maker).join('')+'</div>'+
-'<header class="lab"><h1>The science behind the spin</h1><p>Wind, motion and optical illusions</p></header><div class="grid" id="science">'+articles.map(article).join('')+'</div><footer>* With the same air density, reference area and drag coefficient. Illustrations by WindCraft.</footer></main>';
+const css=[
+ '*{margin:0;box-sizing:border-box}body{background:#edf1eb;color:#113e39;font-family:"Segoe UI",sans-serif}main{max-width:1180px;padding:34px 32px 28px;margin:auto}header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:12px}header.lab{margin-top:36px}header h1{font-size:clamp(28px,3vw,38px);line-height:1.13;font-weight:750;letter-spacing:-.9px}header p{font-size:19px;font-weight:600;letter-spacing:0;color:#40615d}',
+ '.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{border-radius:22px;background:#fffefa;border:1px solid #d6e0d9;padding:20px;min-width:0;color:inherit;text-decoration:none}.card:hover,.card:focus-visible{outline:3px solid #39796f;outline-offset:1px}.card:hover h3{text-decoration:underline;text-underline-offset:4px}.arrow{margin-left:auto;font-size:23px;color:#367263}.topline,.visual{display:flex;align-items:center;gap:15px}.visual{margin-top:15px;gap:18px}.art{display:block;width:40%;height:auto;border-radius:14px;flex-shrink:0}b{font:800 19px "Segoe UI",sans-serif;height:42px;width:42px;display:grid;place-items:center;border-radius:50%;flex:none}',
+ 'h2{font-size:26px;font-weight:720;letter-spacing:-.65px;line-height:1.12}h3{font-size:22px;font-weight:700;letter-spacing:-.4px;line-height:1.16}p{font-size:19px;color:#425a57;line-height:1.26}h3+p{margin-top:7px}small{padding:5px 13px;font-size:18px;line-height:1.22;border-radius:9px;font-weight:750}#science .art{width:32%}#science h2{font-size:24px}#science h3{margin-top:6px;font-size:20px;color:#185751}#science p{margin-top:5px;font-size:18px}footer{margin-top:20px;font-size:16px;color:#425a57;line-height:1.4}footer a{color:#145c50;font-weight:600}.only-board{display:none}',
+ '@media(max-width:900px){main{padding:24px 20px;max-width:675px}.grid{grid-template-columns:1fr}header{display:block}header p{margin-top:9px}.art{max-width:220px}#science .art{max-width:145px}}',
+ '@media(max-width:500px){main{padding:20px 12px}.card{padding:15px;border-radius:17px}.grid{gap:12px}.topline,.visual{gap:10px}.art{border-radius:9px}h2{font-size:20px}h3{font-size:17px;overflow-wrap:anywhere}p,header p{font-size:15px}#science h2{font-size:17px}#science h3{font-size:16px}#science p{font-size:15px}b{font-size:16px;width:36px;height:36px}small{font-size:15px}.arrow{font-size:19px}footer{font-size:14px}}',
+ '.board main{width:1560px;max-width:none;padding:48px 46px 32px}.board header{margin-bottom:26px}.board header.lab{margin-top:50px}.board header h1{font-size:51px;letter-spacing:-1.6px}.board header p{font-size:29px;font-weight:600}.board .grid{gap:22px}.board .card{border-radius:29px;border:2px solid #d6e0d9;padding:27px 30px 32px}.board .topline{gap:24px}.board .visual{margin-top:22px;gap:25px}.board .art{border-radius:19px;width:240px}.board b{font-size:30px;width:62px;height:62px}.board h2{font-size:42px;letter-spacing:-1px}.board h3{font-size:34px;letter-spacing:-.8px}.board .card p{font-size:30px}.board h3+p{margin-top:10px}.board small{padding:7px 20px;font-size:28px;border-radius:12px}.board #science .visual{margin-top:18px}.board #science .art{width:182px}.board #science h2{font-size:36px}.board #science h3{margin-top:8px;font-size:31px;color:#185751}.board #science p{margin-top:6px;font-size:29px}.board footer{margin-top:26px;font-size:27px}.board .arrow,.board .online{display:none}.board .only-board{display:block}'
+].join('\n');
+const html='<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'"><title>WindCraft · Inspiration and credits</title><style>'+css+'</style></head>'+
+ '<body><main><header><h1>Thank you to the makers</h1><p class="only-board">Original projects on MakerWorld</p><p class="online">Select a card to see the original work.</p></header>'+
+ '<div class="grid" id="makers">'+makers.map(x=>card(x,false)).join('')+'</div>'+
+ '<header class="lab"><h1>The science behind the spin</h1><p>Wind, motion and optical illusions</p></header>'+
+ '<div class="grid" id="science">'+articles.map(x=>card(x,true)).join('')+'</div>'+
+ '<footer>Illustrations by WindCraft. Each shows the credited project or experiment.<span class="online"> See the <a href="https://github.com/postmanpat-303/windcraft-plugin/blob/main/CREDITS.md">full credits and research notes</a>.</span></footer></main></body></html>';
 (async()=>{
  const browser=await chromium.launch({channel:'msedge',headless:true,args:['--disable-background-networking','--disable-sync']});
  try{
- const pg=await browser.newPage({viewport:{width:1560,height:800}});
- await pg.route(/^https?:/,r=>r.abort());await pg.setContent(html);
- const info=await pg.evaluate(async()=>{await Promise.all([...document.images].map(img=>img.decode()));await document.fonts.ready;return {width:document.body.scrollWidth,height:document.body.scrollHeight,overflow:[...document.querySelectorAll('h2,h3,p,.topline,.visual')].filter(el=>el.clientWidth+1<el.scrollWidth).map(el=>el.innerText),cards:document.querySelectorAll('section').length}});
- console.log(info);if(info.width!==1560||info.cards!==8||info.overflow.length)throw Error('Credit layout overflow');
- await pg.locator('main').screenshot({path:path.join(gallery,'inspiration.png')});
- }finally{await browser.close()}
-})().catch(err=>{console.error(err);process.exitCode=1});
+  const pg=await browser.newPage({viewport:{width:1560,height:940},offline:true});
+  const errors=[];pg.on('pageerror',e=>errors.push(String(e)));
+  await pg.route(/^https?:/,r=>r.abort());await pg.setContent(html);
+  const links=await pg.locator('.card').evaluateAll(cards=>cards.map(c=>c.href));
+  const sources=fs.readFileSync(path.resolve(__dirname,'../CREDITS.md'),'utf8');
+  assert.equal(links.length,8);assert.equal(new Set(links).size,8);
+  assert(links.every(link=>sources.includes(link)));
+  for(const w of [1560,1200,901,740,390,320]){
+   await pg.setViewportSize({width:w,height:985});
+   await pg.evaluate(isBoard=>{document.body.classList.toggle('board',isBoard)},w===1560);
+   const info=await pg.evaluate(async()=>{
+    await document.fonts.ready;
+    return {width:document.body.scrollWidth,height:document.body.scrollHeight,overflow:[...document.querySelectorAll('h2,h3,p,.topline,.visual')].filter(el=>el.clientWidth+1<el.scrollWidth).map(el=>el.innerText),figures:document.querySelectorAll('a.card svg[aria-label]').length};
+   });
+   assert.equal(info.width,w);assert.equal(info.figures,8);assert.deepEqual(info.overflow,[]);
+   if(w===1560)await pg.locator('main').screenshot({path:path.join(gallery,'inspiration.png')});
+   if(process.env.CREDIT_PREVIEW&&[1200,390].includes(w))await pg.screenshot({path:path.resolve(process.env.CREDIT_PREVIEW,'credits-'+w+'.png'),fullPage:true});
+   console.log(w,info.height,'All eight original project links and captions fit.');
+  }
+  assert.deepEqual(errors,[]);
+  fs.mkdirSync(output,{recursive:true});
+  fs.writeFileSync(path.join(output,'WindCraft Credits.html'),html);
+ }finally{await browser.close();}
+})().catch(err=>{console.error(err);process.exitCode=1;});

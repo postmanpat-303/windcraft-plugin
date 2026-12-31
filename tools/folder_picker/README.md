@@ -1,4 +1,4 @@
-# Windows folder tools for WindCraft 2.5.1
+# Windows folder tools for WindCraft 2.6.0
 
 The Windows tools are optional. A fresh install with a write grant can save directly to **Approved folder** or a named **Subfolder**. The shortcuts can locate either destination after the first successful save. The folder manager resolves the relative name inside the approved folder supplied by SolidCraft. The plugin never needs to read that directory.
 
@@ -6,7 +6,7 @@ The Windows tools are optional. A fresh install with a write grant can save dire
 
 **Open latest in Snapmaker Orca.exe** opens the most recent unmodified, numbered WindCraft U1 project in the active quick-save folder. It checks the filename checksum and the WC2 project metadata. For a portable export open the numbered project folder and import one 3MF per plate with the selected slicer. Use File → Open for edited projects or one-off exports in other locations.
 
-Keep both executables beside the reviewed WindCraft-2.5.1.zip. The installed SolidCraft 0.78 CLI must match the build. After a SolidCraft update, select the reviewed CLI or use the tools supplied for the new version. To change the folder in SolidCraft directly, review the same package in Preferences → Plugins → Install plugin… and change the plates folder. Reopen Change WindCraft folder and confirm the approved folder to refresh the saved location.
+Keep both executables beside the reviewed WindCraft-2.6.0.zip. The installed SolidCraft 0.78 CLI must match the build. After a SolidCraft update, select the reviewed CLI or use the tools supplied for the new version. To change the folder in SolidCraft directly, review the same package in Preferences → Plugins → Install plugin… and change the plates folder. Reopen Change WindCraft folder and confirm the approved folder to refresh the saved location.
 
 ## Building and testing
 

@@ -7,9 +7,18 @@ use super::{
 };
 use crate::{tail::Design, vane_native, Settings};
 
-pub(crate) const CHOOSE:&str="In WindCraft choose Tail → Community vanes or Create your own, then build. For Leaf or Arrow choose Tail vane only.";
+const AUTOFILL:&str = concat!(
+    "AUTOFILL THE WORKSHOP FORM\r\n",
+    "Optional browser extension · WindCraft Workshop drafts\r\n",
+    "https://github.com/postmanpat-303/windcraft-plugin/blob/main/docs/SHARING.md#optional-browser-helper\r\n",
+    "On Workshop, open Upload a model → Share a WindCraft vane. Drop this Workshop.txt or the original ZIP into the extension. Preview the formatted description, check the name and summary, then choose Fill Workshop draft. Keep windcraft-vane in the tags.\r\n",
+    "Add your .sc, 3MF and picture separately. You choose the licence, confirm your rights and publish.\r\n",
+    "Prefer to copy the text? Open https://postmanpat-303.github.io/windcraft-plugin/share/\r\n"
+);
 
-fn draft(d: &Design) -> Vec<u8> {
+pub(crate) const CHOOSE:&str="Choose Tail → Create your own or Community vanes and build first. For a handmade vane, show it in place of the original tail. For the stock Leaf or Arrow use Export plates → Tail vane only.";
+
+fn draft(d: &Design, veins: bool) -> Vec<u8> {
     let source = if d.is_gallery() {
         "Original vane by mrgreen for WindCraft. Please credit the original maker when you share a remix."
     } else {
@@ -25,14 +34,26 @@ fn draft(d: &Design) -> Vec<u8> {
         title.push_str(" tail");
     }
     let code = d.code();
-    let minimum = if code == "WV1-FART" { "2.5.1" } else { "2.5" };
+    let minimum = if veins {
+        "2.6.0"
+    } else if code == "WV1-FART" {
+        "2.5.1"
+    } else {
+        "2.5"
+    };
+    let finish = if veins {
+        "Turn on Leaf veins before building. The 0.6 mm pattern faces up."
+    } else {
+        "Leave Leaf veins off for the flat version."
+    };
     let lines=[
         format!("WindCraft · {title} vane"),
         String::new(),
         "DESCRIPTION FOR WORKSHOP".into(),
         format!("A swappable {title} vane for WindCraft garden windmills. Fits the standard two-key swivel yoke."),
         format!("Vane code    {code}"),
-        format!("In WindCraft {minimum} or later, choose Tail → Community vanes → Paste a vane code. Paste this code and build to change just the vane."),
+        format!("Leaf veins    {}",if veins {"On"}else{"Off"}),
+        format!("In WindCraft {minimum} or later, choose Tail → Community vanes → Paste a vane code. Paste the outline code. {finish} Build to change just the vane."),
         "Print the 3MF flat at 100% in millimetres. Start with PETG, 0.20 mm layers and supports off. Reuse the two tail keys. Check that the keys seat and the head turns freely.".into(),
         source.into(),
         "https://workshop.solidcraft.io/plugin/mrgreen/windcraft".into(),
@@ -43,15 +64,18 @@ fn draft(d: &Design) -> Vec<u8> {
         "BEFORE YOU SHARE".into(),
         "1. Open the .sc and check the shape. Preview the 3MF in your slicer and test the fit.".into(),
         format!("2. {edit} The mounting end is 2.8 mm thick. The two 2.9 × 4.9 mm openings are 17 mm apart, centre to centre."),
-        "3. If you edit the model outside WindCraft, export a fresh flat 3MF and picture. Remove the vane code from the description or label it as the starting design.".into(),
+        "3. After editing the sketch, choose Model → Share to community to prepare a fresh set. Keep the original .sc with its history. Remove the outline code if the shape changed.".into(),
         "4. Visit https://workshop.solidcraft.io/publish and choose Upload a model. Add the .sc, the 3MF preview and the PNG picture. Paste the title and description above. Add your own credit, test notes and licence.".into(),
         "5. Review the files and credits. Publish only artwork you have permission to share. Nothing was uploaded by WindCraft.".into(),
         "".into(),
     ];
-    lines.join("\r\n").into_bytes()
+    (lines.join("\r\n") + "\r\n" + AUTOFILL).into_bytes()
 }
 
 pub(super) fn pack(s: &Settings, o: &Options, index: Option<u64>) -> Result<Delivery, String> {
+    if let Some(v) = &o.custom {
+        return hand(s, o, v, index);
+    }
     if o.scope != Scope::Share || s.base == "none" {
         return Err("Choose a mount and build your WindCraft vane before sharing.".into());
     }
@@ -69,7 +93,15 @@ pub(super) fn pack(s: &Settings, o: &Options, index: Option<u64>) -> Result<Deli
     let plate = plates.remove(0);
     let loops = d.loops()?;
     let sc = vane_native::document(&d.id, &d.body(), d.hex(), &loops)?;
-    let picture = vane_art::render(&loops, d.hex(), 1024)?;
+    let (sc, picture) = if s.veins() {
+        let paths = crate::vein_paths::paths(&loops, &[])?;
+        (
+            crate::live_native::with_veins(&sc, &paths)?,
+            vane_art::veined(&loops, &paths, d.hex(), 1024)?,
+        )
+    } else {
+        (sc, vane_art::render(&loops, d.hex(), 1024)?)
+    };
     let prefix = base(index, &folder, crc32fast::hash(&plate.bytes));
     let name = format!("WindCraft - {}", d.title());
     let asset = |file: String, data: Vec<u8>| Asset {
@@ -82,9 +114,75 @@ pub(super) fn pack(s: &Settings, o: &Options, index: Option<u64>) -> Result<Deli
             asset(format!("{name}.3mf"), plate.bytes),
             asset(format!("{name}.png"), picture),
         ],
-        workshop: Some(asset("Workshop.txt".into(), draft(&d))),
+        workshop: Some(asset("Workshop.txt".into(), draft(&d, s.veins()))),
         plates: vec![plate.title],
         objects: 1,
+    })
+}
+
+fn hand(
+    s: &Settings,
+    o: &Options,
+    v: &super::Vane,
+    index: Option<u64>,
+) -> Result<Delivery, String> {
+    let folder = job_name(s, o)?;
+    let title = folder
+        .strip_suffix(" - Workshop vane")
+        .ok_or("Check the vane name.")?;
+    if title.chars().count() > 52 || !title.chars().any(char::is_alphanumeric) {
+        return Err(
+            "Use a vane name of 52 characters or fewer with at least one letter or number.".into(),
+        );
+    }
+    let plates = portable::export(s, o, [270., 270.], "Workshop")?;
+    let n = plates.iter().map(|p| p.objects).sum();
+    if n != v.parts.len() || plates.is_empty() {
+        return Err("Check all the vane pieces before sharing.".into());
+    }
+    let sc = crate::live_native::document(title, &v.parts, &v.loops)?;
+    let sc = if v.veins.is_empty() {
+        sc
+    } else {
+        crate::live_native::with_veins(&sc, &v.veins)?
+    };
+    let picture = vane_art::custom(v, 768)?;
+    let mut hash = crc32fast::Hasher::new();
+    hash.update(&sc);
+    for p in &plates {
+        hash.update(&p.bytes);
+    }
+    let prefix = base(index, &folder, hash.finalize());
+    let file = |name: String, data: Vec<u8>| Asset {
+        path: format!("{prefix}/{name}"),
+        data,
+    };
+    let stem = format!("WindCraft - {title}");
+    let mut models = vec![file(format!("{stem}.sc"), sc)];
+    let mut labels = Vec::new();
+    let multiple = plates.len() > 1;
+    for (i, p) in plates.into_iter().enumerate() {
+        let suffix = if multiple {
+            format!(" - {}", i + 1)
+        } else {
+            String::new()
+        };
+        models.push(file(format!("{stem}{suffix}.3mf"), p.bytes));
+        labels.push(p.title);
+    }
+    models.push(file(format!("{stem}.png"), picture));
+    let text = format!(
+        include_str!("hand-vane.txt"),
+        title = title,
+        assembly = v.assembly(),
+        guide = v.guide(false, false),
+    );
+    let draft = text.lines().collect::<Vec<_>>().join("\r\n") + "\r\n\r\n" + AUTOFILL;
+    Ok(Delivery {
+        models,
+        workshop: Some(file("Workshop.txt".into(), draft.into_bytes())),
+        plates: labels,
+        objects: n,
     })
 }
 
@@ -125,6 +223,8 @@ mod tests {
             assert!(p.models[2].data.starts_with(b"\x89PNG"));
             let guide = String::from_utf8_lossy(&p.workshop.as_ref().unwrap().data);
             assert!(guide.contains(code));
+            assert!(guide.contains("AUTOFILL THE WORKSHOP FORM"));
+            assert!(guide.contains("docs/SHARING.md#optional-browser-helper"));
             if code == "WV1-FART" {
                 assert!(guide.contains("In WindCraft 2.5.1 or later"));
                 assert!(p.models[0].path.ends_with("WindCraft - Fart Tail.sc"));

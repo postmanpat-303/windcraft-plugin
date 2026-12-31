@@ -166,7 +166,7 @@ fn arc(rows: &mut Vec<P>, a: P, b: P, c: P) {
     }
 }
 
-pub(super) fn fin(diameter: f64, leaf: bool) -> Result<Mesh, String> {
+pub(super) fn fin(diameter: f64, leaf: bool, veins: bool) -> Result<Mesh, String> {
     let scale = (diameter - 120.0) / 120.0;
     let length = 186.0 + 26.0 * scale;
     let high = 40.0 + 20.0 * scale;
@@ -218,7 +218,11 @@ pub(super) fn fin(diameter: f64, leaf: bool) -> Result<Mesh, String> {
     let mut prev = Ring::new();
     for [d, b, t] in rows {
         let mid = (b + t) * 0.5;
-        let ridge = ((d - 56.0) * 0.14).min(1.0).min((t - b) * 0.12);
+        let ridge = if veins {
+            ((d - 56.0) * 0.14).min(1.0).min((t - b) * 0.12)
+        } else {
+            0.
+        };
         let row = vec![
             p(-FIN, d, b),
             p(FIN, d, b),

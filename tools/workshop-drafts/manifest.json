@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "WindCraft Workshop drafts",
   "description": "Prepare the name, summary, description and tags of a WindCraft tail vane. Review and publish it yourself on Workshop.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "action": { "default_title": "Open the Workshop upload form" },
   "background": { "service_worker": "open.js" },
   "content_scripts": [

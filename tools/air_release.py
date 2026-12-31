@@ -7,7 +7,8 @@ from manifest import ROOT, PACKAGE, make, eq, no, all_of, STYLES
 WORK=ROOT/'work'
 TARGET=WORK/'u1-release'/'windcraft'
 ART=WORK/'air-art'
-VERSION='2.5.1'
+VERSION='2.6.0'
+VANE_READS=['model.mesh','timeline.inspect']
 SLICERS=json.loads((ROOT/'src/u1/slicers.json').read_text(encoding='utf-8'))
 OUT=ROOT/'dist'/f'WindCraft-{VERSION}.zip'
 SAVE_AS=ROOT/'dist'/f'WindCraft-Save-As-{VERSION}.zip'
@@ -63,7 +64,9 @@ def save_entry(choose=False):
           dict(const=key,title=label) for key,label in [
             ('all','Complete kit'),('rotors','Rotors only'),('front','Front rotor'),
             ('rear','Rear rotor'),('mount','Mount and fittings'),('vane','Tail vane only'),
-            ('share','Workshop vane pack'),('axle','Printed axle and key'),('fit','Fit samples only')]]),
+            ('share','Share to community'),('axle','Printed axle and key'),('fit','Fit samples only')]]),
+      'add_veins':{'type':'boolean','title':'Leaf veins','default':False,
+                'description':'Raise a 0.6 mm pattern on the front of a hand-drawn vane. Leaves the open design unchanged.'},
       'fits':{'type':'boolean','title':'Include fit samples','default':True,VISIBLE:eq('scope','all')},
       'spares':{'type':'boolean','title':'Include spare keys','default':True,VISIBLE:{'field':'scope','in':['all','mount','axle']}},
       'brim':{'type':'boolean','title':'2 mm rotor brims','default':False,
@@ -95,6 +98,13 @@ def save_entry(choose=False):
         fields.pop('subfolder')
         fields.pop('destination')
         fields.pop('other_folders')
+        summary=fields.pop('summary')
+        fields['vane_inks']=dict(type='string',title='Vane colours',default='gold',
+            oneOf=[dict(const=k,title=t) for k,t in [('gold','Gold and red'),('mint','Mint and blue'),('white','Cream and ink'),('custom','Custom colours')]],
+            description='Save As cannot read paint. Pick the base and detail colours here, or use Model → Export plates to copy body colours.')
+        for key,title,hue in [('vane_hex','Vane colour','#FFCF00'),('detail_hex','Details','#EA4335')]:
+            fields[key]={'type':'string','title':title,'default':hue,'maxLength':7,'description':'Six hexadecimal digits, e.g. #FFCF00.',VISIBLE:eq('vane_inks','custom')}
+        fields['summary']=summary
         fields['name']['description']='Optional. Choose a different name to keep both copies in the same folder.'
         schema.pop('x-solidcraft-submit-label')
         schema.pop('x-solidcraft-preview')
@@ -105,11 +115,30 @@ def save_entry(choose=False):
     return dict(name='plates',effect='edit',dialog_hook=True,input_schema=schema,
                 slots=[dict(kind='ribbon',name='Model',label='Export plates')])
 
+def share_entry():
+    # Use the same write grant, numbering and file checks as Export plates.
+    entry=save_entry()
+    entry['name']='share'
+    entry['slots'][0]['label']='Share to community'
+    schema=entry['input_schema']
+    schema['title']='WindCraft · Share to community'
+    schema['x-solidcraft-icon']='share.svg'
+    schema['x-solidcraft-submit-label']='Prepare files'
+    f=schema['properties']
+    f['current']['title']='Tail vane'
+    f['summary']['title']='Workshop'
+    f['name'].update(title='Vane name',description='Optional. Include only details you intend to share.')
+    f['other_folders']['description']='For another folder use File → Export → Additional Formats → WindCraft plates → Share to community.'
+    f['review']={**information('Autofill'),'default':'Optional extension',
+                 'description':'Open Workshop.txt for the browser extension. It fills the name, summary, formatted description and tags. Review the draft, add files and publish yourself. Nothing is uploaded here.'}
+    schema['properties']={k:f[k] for k in ('current','name','add_veins','save_to','subfolder','destination','other_folders','summary','review')}
+    return entry
+
 def save_as_manifest():
     return dict(id='windcraft-save-as',name='WindCraft file export',version=VERSION,min_host_version='0.78.0',
         description='File → Export. Save WindCraft plates or a Workshop vane pack to a folder or ZIP.',
         capabilities=['formats@0.2','dialog@0.1'],
-        runtime=dict(module='windcraft.wasm',commands=['document.inspect'],
+        runtime=dict(module='windcraft.wasm',commands=['document.inspect',*VANE_READS],
                      limits=dict(fuel=10_000_000_000,memory_mib=64,host_calls=24,deadline_ms=5000),
                      entries=[save_entry(True)]))
 
@@ -126,8 +155,9 @@ def manifest():
              description='Design support-free windmills. Pick a community tail vane or create your own. Export printable plates or share an editable vane on Workshop.')
     m['capabilities'].append('user-storage@0.1')
     air,report=m['runtime']['entries']
-    m['runtime']['entries']=[air,save_entry(),report,folder_entry()]
+    m['runtime']['entries']=[air,save_entry(),share_entry(),report,folder_entry()]
     m['runtime']['commands'].append('document.metadata.set')
+    m['runtime']['commands'].extend([*VANE_READS,'model.body_features','appearance.list'])
     m['runtime']['permissions']={'files':[dict(name='plates',write=True)]}
     m['runtime']['limits'].update(fuel=10_000_000_000,memory_mib=64)
     for entry,label in [(air,'WindCraft'),(report,'WindCraft report')]:
@@ -159,6 +189,8 @@ def manifest():
         if k=='tail':
             v.update(title='Tail',description='Swap the vane without changing the mount or the two tail keys.')
             v['oneOf'].extend([dict(const='community',title='Community vanes'),dict(const='custom',title='Create your own')])
+            ordered['leaf_veins']={'type':'boolean','title':'Leaf veins','default':True,VISIBLE:v[VISIBLE],
+                'description':'A low centre ridge on Leaf or Arrow, or 0.6 mm raised veins on a custom or community vane. The back stays flat.'}
             gallery=all_of(v[VISIBLE],eq('tail','community'))
             custom=all_of(v[VISIBLE],eq('tail','custom'))
             def shapes(label,items,visible):
@@ -255,6 +287,8 @@ def cases(folder, m):
         expect=dict(error='invalid_input',message='Build a WindCraft design'))),encoding='utf-8')
     (folder/'plates-blank.json').write_text(json.dumps(dict(entry='plates',params={},
         expect=dict(error='invalid_input',message='WindCraft'))),encoding='utf-8')
+    (folder/'share-blank.json').write_text(json.dumps(dict(entry='share',params={},
+        expect=dict(error='invalid_input',message='Show the vane'))),encoding='utf-8')
     for s in [*STYLES,'fan']:
         case('dense-'+s,dict(layout='rotors',count=20,rear_count=20,style=s,diameter=240,ratio=100,
             pitch=50,sweep=100,thickness=.8,gap=18,fit=-.15),2,{'report':{'front_mm':240,'beats':0}})
@@ -271,7 +305,7 @@ def run(test=True,choose=False):
     shutil.copy2(PACKAGE/'windcraft.svg',target/'windcraft.svg')
     names=['plugin.json','windcraft.wasm','windcraft.svg']
     if not choose:(target/'tiles').mkdir(exist_ok=True)
-    refs=set()
+    refs=set() if choose else {'share.svg'}
     for entry in m['runtime']['entries']:
         for field in entry['input_schema']['properties'].values():
             # SolidCraft's desktop form rejects unrecognised keywords even
@@ -289,6 +323,8 @@ def run(test=True,choose=False):
     if choose:
         folder=target/'tests'
         folder.mkdir(exist_ok=True)
+        (folder/'share-blank.json').write_text(json.dumps(dict(entry='plates',params={'scope':'share'},
+            expect=dict(error='invalid_input',message='Show the vane'))),encoding='utf-8')
         for name,params in [('blank',{}),('no-sheet',{'notes':False}),('rotors',{'scope':'rotors'})]:
             (folder/f'{name}.json').write_text(json.dumps(dict(entry='plates',params=params,
                 expect={'error':'invalid_input','message':'Build or update'})),encoding='utf-8')

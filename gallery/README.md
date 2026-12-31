@@ -1,6 +1,6 @@
 # WindCraft gallery
 
-[WindCraft](https://github.com/postmanpat-303/windcraft-plugin) · [Download Studio](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.5.1/WindCraft-Studio.html) · [Full offline gallery](https://github.com/postmanpat-303/windcraft-plugin/releases/download/kit-2.5.1/WindCraft-Complete-Kit-2.5.1.zip)
+[WindCraft](https://github.com/postmanpat-303/windcraft-plugin) · [Download Studio](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.6.0/WindCraft-Studio.html) · [Full offline gallery](https://github.com/postmanpat-303/windcraft-plugin/releases/download/kit-2.6.0/WindCraft-Complete-Kit-2.6.0.zip)
 
 ## Assembly tutorials
 

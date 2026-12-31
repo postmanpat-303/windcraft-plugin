@@ -18,7 +18,11 @@ def inspect_manifest():
     extra = other['runtime']['entries'][0]
     assert main['slots'] == [dict(kind='ribbon',name='Model',label='Export plates')]
     assert extra['host_ui'] is False and not extra['slots'] and extra['output']=='files'
-    assert 'permissions' not in other['runtime'] and other['runtime']['commands']==['document.inspect']
+    assert 'permissions' not in other['runtime'] and sorted(other['runtime']['commands'])==sorted(['document.inspect','timeline.inspect','model.mesh'])
+    share=m['runtime']['entries'][2]
+    assert share['name']=='share' and share['slots']==[dict(kind='ribbon',name='Model',label='Share to community')]
+    assert share['input_schema']['x-solidcraft-preview'] is False
+    assert 'scope' not in share['input_schema']['properties']
     assert all(t not in json.dumps([m,other]) for t in ('Save plates as','Snapmaker plates'))
     keys = [r['id'] for r in catalog]
     assert keys==['u1','bambu','creality','anycubic','orca','generic']

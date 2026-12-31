@@ -127,6 +127,30 @@ fn key_identification_and_full_turn_room() {
 }
 
 #[test]
+fn leaf_and_arrow_have_a_flat_bed_and_switchable_original_ridge() {
+    for diameter in [120., 180., 240.] {
+        for token in ["leaf", "arrow"] {
+            let raised = tail_part(token, diameter, true, true).unwrap().mesh;
+            let flat = tail_part(token, diameter, true, false).unwrap().mesh;
+            assert!(raised.volume() > flat.volume());
+            assert_eq!(raised.triangles, flat.triangles);
+            let mut max = 0.0_f64;
+            for (p, q) in raised.vertices.iter().zip(&flat.vertices) {
+                assert_eq!(p[1..], q[1..]);
+                if -p[2] <= 56. || q[0] < 0. {
+                    assert_eq!(p, q)
+                }
+                max = max.max(p[0] - q[0]);
+            }
+            near(max, 1.);
+            near(length(&flat, 0), 2.8);
+            crate::live_shape::topology(&flat).unwrap();
+            crate::live_shape::topology(&raised).unwrap();
+        }
+    }
+}
+
+#[test]
 fn each_option_is_one_closed_shell_per_part() {
     for base in ["pole", "stake", "clamp"] {
         for bearing in [false, true] {

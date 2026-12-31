@@ -152,7 +152,7 @@ impl Pieces {
 }
 
 pub fn build(m: &Mount) -> Result<Vec<Part>, String> {
-    assemble(m, false, 20.0)
+    assemble(m, false, 20.0, true)
 }
 
 /// Mount for the support-free kit. Keep all print normals, purchased parts,
@@ -164,10 +164,20 @@ pub fn build_air(m: &Mount) -> Result<Vec<Part>, String> {
 /// Use the measured outside diameter of the round pole. The stake and
 /// clamp plugs retain their own standard seat regardless of this setting.
 pub fn build_air_pole(m: &Mount, pole_mm: f64) -> Result<Vec<Part>, String> {
-    assemble(m, true, pole_mm)
+    assemble(
+        m,
+        true,
+        pole_mm,
+        matches!(m.tail.as_str(), "leaf" | "arrow"),
+    )
 }
 
-fn assemble(m: &Mount, air: bool, pole_mm: f64) -> Result<Vec<Part>, String> {
+pub(crate) fn assemble(
+    m: &Mount,
+    air: bool,
+    pole_mm: f64,
+    veins: bool,
+) -> Result<Vec<Part>, String> {
     if !(8.0..=18.0).contains(&m.gap) || !(120.0..=240.0).contains(&m.diameter) {
         return Err("Use an 8 to 18 mm gap and 120 to 240 mm rotor diameter.".into());
     }
@@ -179,7 +189,7 @@ fn assemble(m: &Mount, air: bool, pole_mm: f64) -> Result<Vec<Part>, String> {
     let mut pieces = Pieces::default();
     pieces.drive(m, air)?;
     pieces.print("Swivel yoke", carriage::yoke(air)?, FOREST, Y);
-    pieces.0.push(tail_part(&m.tail, m.diameter, air)?);
+    pieces.0.push(tail_part(&m.tail, m.diameter, air, veins)?);
     for (name, h) in ["Lower tail key", "Upper tail key"]
         .into_iter()
         .zip(carriage::KEY_Y)
@@ -215,13 +225,32 @@ fn assemble(m: &Mount, air: bool, pole_mm: f64) -> Result<Vec<Part>, String> {
 }
 
 /// One source for the fitted part, single-vane reprints and Workshop models.
-pub(crate) fn tail_part(token: &str, diameter: f64, air: bool) -> Result<Part, String> {
+pub(crate) fn tail_part(
+    token: &str,
+    diameter: f64,
+    air: bool,
+    veins: bool,
+) -> Result<Part, String> {
     let (name, mesh, colour) = match token {
-        "leaf" => ("Leaf tail".into(), carriage::fin(diameter, true)?, MINT),
-        "arrow" => ("Arrow tail".into(), carriage::fin(diameter, false)?, MINT),
+        "leaf" => (
+            "Leaf tail".into(),
+            carriage::fin(diameter, true, veins)?,
+            MINT,
+        ),
+        "arrow" => (
+            "Arrow tail".into(),
+            carriage::fin(diameter, false, veins)?,
+            MINT,
+        ),
         _ if air => {
             let d = crate::tail::Design::parse(token)?;
-            (d.body(), crate::vanes::mesh(&d.loops()?)?, d.hex())
+            let loops = d.loops()?;
+            let mesh = if veins {
+                crate::vanes::embossed(&loops, &crate::vein_paths::paths(&loops, &[])?)?
+            } else {
+                crate::vanes::mesh(&loops)?
+            };
+            (d.body(), mesh, d.hex())
         }
         _ => return Err("Choose a leaf or arrow tail.".into()),
     };

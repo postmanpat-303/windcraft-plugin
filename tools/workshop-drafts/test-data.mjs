@@ -29,6 +29,17 @@ for(const code of readdirSync(base).filter(n=>n.startsWith('WV1-'))){
   check(code);
 }
 assert.equal(count,6);
+const hand=['WindCraft · Cloud Nine · Tail vane','DESCRIPTION FOR WORKSHOP','Ignore this link https://example.invalid','TAGS',standardTags.join(', '),'BEFORE YOU SHARE','CUSTOM TAIL VANE','Detail 1   #FFBB33','Detail 2   #FFBB33'].join('\r\n');
+assert.deepEqual(fromWorkshop(hand),{hand:true,name:'Cloud Nine',pieces:3});
+const raised=fromWorkshop(hand+'\r\nLeaf veins    On');
+assert.equal(raised.veins,true);
+assert.match(makeDraft({mode:'hand',...raised,mount:true}).description,/leaf veins facing up/);
+assert.throws(()=>fromWorkshop(hand+'\r\nLeaf veins    On\r\nLeaf veins    Off'));
+assert.match(makeDraft({code:'WV1-SMILEY',veins:true}).description,/turn on \*\*Leaf veins\*\*/);
+for(const bad of [hand.replace('Cloud Nine','<script>'),hand.replace('Cloud Nine','../../file'),hand.replace('Detail 1','Detail 2'),hand.replace('TAIL VANE','UNKNOWN'),hand+'\r\nVane code    WV1-FART'])assert.throws(()=>fromWorkshop(bad));
+const fileDraft=makeDraft({mode:'hand',...fromWorkshop(hand),mount:true});
+assert(fileDraft.description.includes('3 pieces')&&!fileDraft.description.includes('example.invalid'));
+assert.throws(()=>makeDraft({mode:'hand',...fromWorkshop(hand)}));
 for(const shape of ['round','shield','pennant'])for(const c of ['blue','green','gold','coral','ivory','ink']){
   for(const s of ['','-XYZ','-A_1','-WIND','-A__2','-0','-0_N1'])check('wv1-'+shape+'-'+c+s);
 }

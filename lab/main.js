@@ -236,8 +236,17 @@ function inspectors(){
   $('#mountcopy').textContent={pole:'The socket fits a '+n(s.pole_mm,2)+' mm pole. Supply the pole separately. See Workshop notes for fitting details.',stake:'Printed push-in stake for sheltered use. Check soil and retention before testing.',clamp:'Check the post size and required fasteners in the workshop notes.',none:'Supply an axle and mount to match the selected bore.'}[s.base];
 }
 let vaneUrl='';
+// Leave omitted overrides out of older recipes so the default follows the tail.
+const ribbedTail=()=>s.tail==='leaf'||s.tail==='arrow';
+const veinsOn=()=>s.leaf_veins??ribbedTail();
 function syncVane(){
   const active=!!kit.vaneCode;
+  $('#veinHint').textContent=ribbedTail()?'Adds a raised centre rib. Switch off for a flat tail.':'Adds a raised vein pattern to the vane.';
+  show('#outlineHint',active&&veinsOn());
+  for(const el of $$('#vaneThumb,#vaneCode,#copyVane')){
+    if(active&&veinsOn())el.setAttribute('aria-describedby','outlineHint');
+    else el.removeAttribute('aria-describedby');
+  }
   show('#vaneTools',active);
   show('#vaneGallery',active&&s.tail==='community');
   show('#vaneDesign',active&&s.tail==='custom');
@@ -259,7 +268,7 @@ function sync(){
   $('#axleHint').textContent=s.keyed?'Trial only. Test the Ø7.90 mm printed shaft in each 608 before assembly.':'Uses a steel M8 axle. Switch on to try a Ø7.90 mm printed shaft.';
   $$('#poleSizes button').forEach(button=>toggle(button,+button.value===s.pole_mm));
   $$('[data-key]').forEach(el=>{
-    const v=s[el.dataset.key];
+    const v=el.dataset.key==='leaf_veins'?veinsOn():s[el.dataset.key];
     if(el.type==='checkbox')el.checked=v;
     else if(document.activeElement!==el||!['number','text'].includes(el.type))el.value=v;
     if(el.type==='range')paintRange(el);
@@ -307,7 +316,7 @@ for(const el of $$('[data-key]')){
       el.value=clean.toUpperCase();
     }
     const v=el.type==='checkbox'?el.checked:el.type==='range'?+el.value:el.value;
-    if(k==='tail'&&['custom','community'].includes(v)&&view==='rotors')view='assembly';
+    if((k==='tail'||k==='leaf_veins')&&view==='rotors')view='assembly';
     if(k==='rear_style'&&v!=='match')edit({rear_count:findPattern(v)[2]});
     edit({[k]:v});
   });
@@ -445,7 +454,7 @@ $('#vanePaste').onsubmit=event=>{
 $('#vaneCode').onclick=e=>e.target.select();
 $('#copyVane').onclick=async()=>{
   if(!current()||!kit.vaneCode)return;
-  try{await navigator.clipboard.writeText(kit.vaneCode);notify('Vane code copied');}
+  try{await navigator.clipboard.writeText(kit.vaneCode);notify(veinsOn()?'Outline copied. Copy the full recipe to keep the veins.':'Vane code copied');}
   catch{$('#vaneCode').select();notify('Press Ctrl+C or ⌘C to copy');}
 };
 $('#vanePack').onclick=()=>{

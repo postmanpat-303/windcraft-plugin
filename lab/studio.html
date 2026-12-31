@@ -75,6 +75,8 @@
           <p id="poleHelp" class="sub">Measure across the outside of the pole. Enter 12 to 32 mm or pick a size above.</p>
         </div>
         <label class="field mount">Tail<select data-key="tail"><option value="leaf">Leaf</option><option value="arrow">Arrow</option><option value="community">Community vanes</option><option value="custom">Create your own</option></select></label>
+        <label class="switch line mount" for="leafVeins">Leaf veins<input id="leafVeins" type="checkbox" data-key="leaf_veins" aria-describedby="veinHint"><span></span></label>
+        <p id="veinHint" class="sub mount"></p>
         <div id="vaneTools" hidden>
           <div id="vaneGallery" hidden>
             <label class="field">Design<select data-key="community_vane">
@@ -93,9 +95,15 @@
             <label class="field">Vane colour<select data-key="vane_colour"><option value="gold">Sunflower yellow</option><option value="green">Shamrock green</option><option value="blue">Lagoon blue</option><option value="coral">Coral</option><option value="ivory">Ivory</option><option value="ink">Midnight blue</option></select></label>
           </div>
           <img id="vaneThumb" alt="Tail vane preview" width="320" height="320">
+          <p id="outlineHint" class="sub" hidden>The picture and WV1 code show the outline only. Use the full WC2 recipe to keep the veins.</p>
           <div id="vaneCopyRow"><input id="vaneCode" aria-label="Current vane code" readonly><button id="copyVane" title="Copy vane code" aria-label="Copy vane code"><i data-icon="copy"></i></button></div>
           <button class="full primary" id="vanePack"><i data-icon="download"></i>Workshop vane pack</button>
-          <p class="sub">Get the editable .sc, flat 3MF, picture and listing text. Edit the artwork in SolidCraft or review and <a href="https://workshop.solidcraft.io/publish" target="_blank" rel="noopener noreferrer">upload a model</a> yourself.</p>
+          <p class="sub">Get the editable .sc, flat 3MF, picture and listing text.</p>
+          <div class="vane-autofill">
+            <strong>Autofill the Workshop form</strong>
+            <p>Drop your ZIP into the optional <a href="https://github.com/postmanpat-303/windcraft-plugin/blob/main/docs/SHARING.md#optional-browser-helper" target="_blank" rel="noopener noreferrer">browser extension</a>. Preview the name, summary, formatted description and tags before filling the form.</p>
+            <p>You add the files and publish. You can also <a href="https://postmanpat-303.github.io/windcraft-plugin/share/" target="_blank" rel="noopener noreferrer">copy the draft</a> into <a href="https://workshop.solidcraft.io/publish" target="_blank" rel="noopener noreferrer">Upload a model</a>.</p>
+          </div>
         </div>
         <div class="sub" id="mountcopy"></div>
         <button id="workshopList" class="full"><i data-icon="layers"></i>Hardware &amp; assembly notes</button>

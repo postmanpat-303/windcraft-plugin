@@ -1,10 +1,10 @@
-# Building and testing WindCraft 2.5.1
+# Building and testing WindCraft 2.6.0
 
 [Return to WindCraft](README.md)
 
 ## Release layout
 
-Use the repository root as the working directory. The main release has one plugin ZIP, named `windcraft-2.5.1.zip`, so SolidCraft can resolve both Install from URL and updates. The build writes `WindCraft-2.5.1.zip`. Use the same bytes with the lowercase name on GitHub. Keep the optional exporter and the complete kit on the separate `kit-2.5.1` release. Only the main release is marked latest.
+Use the repository root as the working directory. The main release has one plugin ZIP, named `windcraft-2.6.0.zip`, so SolidCraft can resolve both Install from URL and updates. The build writes `WindCraft-2.6.0.zip`. Use the same bytes with the lowercase name on GitHub. Keep the optional exporter and the complete kit on the separate `kit-2.6.0` release. Only the main release is marked latest.
 
 The Workshop manifest names the main ZIP and nineteen images. Keep the default branch and release tag in sync. The first image is the AI artwork. The animations show the model geometry.
 
@@ -14,7 +14,7 @@ The verification machine used Rust 1.99.1, the wasm32-unknown-unknown target, wa
 
     python tools/build_air.py --verify
 
-The command checks both components, runs the plugin tests in a private profile and compares the ZIPs with tools/windcraft-2.5.1.sha256. It does not install a live plugin. Keep work/air-art and windcraft/tiles to reproduce the artwork. Any new build needs its own review. The internal air entry name and the construction field preserve older editable designs.
+The command checks both components, runs the plugin tests in a private profile and compares the ZIPs with tools/windcraft-2.6.0.sha256. It does not install a live plugin. Keep work/air-art and windcraft/tiles to reproduce the artwork. Any new build needs its own review. The internal air entry name and the construction field preserve older editable designs.
 
     npm ci --prefix lab
     python tools/build_air.py --studio --verify
@@ -30,7 +30,8 @@ The browser tests use the installed Edge browser and intercept external requests
 Generate the seven thumbnail tiles with the native catalogue tool if the vane shapes change. Rebuild and review both archives after changing any tiles. To test the released builds, use their exact hashes below. These tests run in a private profile.
 
     cargo build --locked --release --bins
-    python tests/vane_workshop.py --reviewed a0d1b1221846052f5840b0453326ac8f3bc24edadc1ce18996206f75dec9f3a8 --companion 4bfa711d26a6186d17003389e2b456841cc96d1d75a60a9153742dbf25ed9a1c --output work/vane-packs
+    python tests/vane_finish.py --reviewed ac548cd6eb5259241daecacf144a9b5d4a8d4cfac0fa506118a31875a47df4e3 --companion ef748286fa07355a6830c5ba21f7266d673cd63400655f0df2c5b6e70c12c685
+    python tests/vane_workshop.py --reviewed ac548cd6eb5259241daecacf144a9b5d4a8d4cfac0fa506118a31875a47df4e3 --companion ef748286fa07355a6830c5ba21f7266d673cd63400655f0df2c5b6e70c12c685 --output work/vane-packs
     cd lab
     node test-vanes.mjs --cpu
     node test-vanes.mjs
@@ -43,6 +44,12 @@ The test creates six packs, compares the ZIP and folder outputs, rebuilds the na
 The location tests below install into disposable profiles, including one without a saved display path. They check a first save, a corrected subfolder, remembered choices, missing permission and later approval, plus the full-path picker and both File export destinations. The [helper tests](tools/folder_picker/README.md) check the same locations from the two Windows tools.
 
 For a desktop check, grant a new empty folder to `plates` in a clean SolidCraft profile. Leave the Windows folder tool closed. Create a 218 mm double Web with 12 front and 14 rear blades, a printed axle and 20 mm pole. Check that **Export plates** starts at **Approved folder** with a six-plate plan. Choose **Subfolder**, try a blank name and then `..`. Both should leave the folder empty. In the same dialog enter `Garden/Blue` and save. Expect project 0001 and a matching workshop sheet there. Reopen the command and check that the subfolder is still selected. Switch back to **Approved folder** and check for project 0002 in the root. Recheck **Browse** after confirming a full path in the folder manager.
+
+## Share to community
+
+Open a copy of a pole-mounted design in SolidCraft 0.78. Suppress the old tail and draw a replacement using the 2.8 mm two-key fitting. Test **Share to community** on the assembly and standalone vane. Confirm the preview, part and plate show the new outline. Change **Leaf veins** and repeat. Reopen the exported .sc and check the last feature can be suppressed. The original drawing should stay unchanged.
+
+The optional [Workshop draft helper](tools/workshop-drafts/README.md) has its own local build and offline form tests. Run them with both hand-drawn and code-based examples.
 
 ## Assembly player and movies
 
@@ -70,7 +77,7 @@ To rebuild the cutaways from scratch after building mill and installing the opti
 
 To verify defaults and backward compatibility in a private SolidCraft profile, supply an original reviewed WindCraft 2.3 archive if you have one. This optional migration test is for maintainers with that historical archive.
 
-    python tests/axle_defaults.py --reviewed a0d1b1221846052f5840b0453326ac8f3bc24edadc1ce18996206f75dec9f3a8 --legacy-archive <path-to-WindCraft-2.3.0.zip>
+    python tests/axle_defaults.py --reviewed ac548cd6eb5259241daecacf144a9b5d4a8d4cfac0fa506118a31875a47df4e3 --legacy-archive <path-to-WindCraft-2.3.0.zip>
 
 ## Tests
 
@@ -85,10 +92,10 @@ From the repository root, install the optional Python test dependencies and run 
 
 Set WINDCRAFT_U1_MATRIX=1 for the expanded native export suite. tests/u1_desktop.py uses a private SolidCraft profile and requires a reviewed ZIP digest. The optional --designs folder accepts the original three saved design filenames.
 
-    python tests/u1_desktop.py --reviewed a0d1b1221846052f5840b0453326ac8f3bc24edadc1ce18996206f75dec9f3a8
-    python tests/u1_locations.py --reviewed a0d1b1221846052f5840b0453326ac8f3bc24edadc1ce18996206f75dec9f3a8 --companion 4bfa711d26a6186d17003389e2b456841cc96d1d75a60a9153742dbf25ed9a1c
+    python tests/u1_desktop.py --reviewed ac548cd6eb5259241daecacf144a9b5d4a8d4cfac0fa506118a31875a47df4e3
+    python tests/u1_locations.py --reviewed ac548cd6eb5259241daecacf144a9b5d4a8d4cfac0fa506118a31875a47df4e3 --companion ef748286fa07355a6830c5ba21f7266d673cd63400655f0df2c5b6e70c12c685
 
-    python tests/export_targets.py --reviewed a0d1b1221846052f5840b0453326ac8f3bc24edadc1ce18996206f75dec9f3a8 --companion 4bfa711d26a6186d17003389e2b456841cc96d1d75a60a9153742dbf25ed9a1c
+    python tests/export_targets.py --reviewed ac548cd6eb5259241daecacf144a9b5d4a8d4cfac0fa506118a31875a47df4e3 --companion ef748286fa07355a6830c5ba21f7266d673cd63400655f0df2c5b6e70c12c685
 
 To check portable files using separately installed slicers, run `python tests/slicer_imports.py <folder>`. For process tests, `tests/portable_slices.py` expects six 608 sunflower plates under each of bambu, orca and anycubic. The separate `tests/creality_slice.py <folder> --exe <CrealityPrint.exe>` checks the same example against Creality Print 7.3.3 and K1 PETG. The scripts use private profiles and save local test artifacts only.
 

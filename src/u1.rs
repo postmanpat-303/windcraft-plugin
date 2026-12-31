@@ -3,11 +3,13 @@
 //! plate selection and purchased assembly references.
 pub(crate) mod archive;
 mod art;
+mod live_bed;
 mod model;
 pub mod output;
 pub mod portable;
 pub(crate) mod share;
 pub mod vane_art;
+pub use crate::live::Vane;
 
 use crate::{build, parts::samples, Mesh, Part, Settings};
 use serde::Deserialize;
@@ -38,6 +40,9 @@ pub struct Options {
     /// Independent adhesion setting for tall or narrow mount parts.
     pub stabilize: bool,
     pub name: String,
+    /// Validated in-process CAD data. Never take meshes from dialog values.
+    #[serde(skip)]
+    pub custom: Option<Vane>,
 }
 
 impl Default for Options {
@@ -49,6 +54,7 @@ impl Default for Options {
             brim: false,
             stabilize: true,
             name: String::new(),
+            custom: None,
         }
     }
 }
@@ -163,21 +169,24 @@ pub fn job_name(s: &Settings, o: &Options) -> Result<String, String> {
     {
         return Err("Use a short name with letters, numbers, spaces, hyphens or underscores. Leave out folders and extensions.".into());
     }
-    let mut name = if name.is_empty() {
-        if matches!(o.scope, Scope::Vane | Scope::Share) {
-            s.vane()?.map(|d| d.title()).unwrap_or_else(|| {
-                if s.tail == "arrow" {
-                    "Arrow".into()
-                } else {
-                    "Leaf".into()
-                }
-            })
+    let mut name =
+        if name.is_empty() && o.custom.is_some() && matches!(o.scope, Scope::Vane | Scope::Share) {
+            "Custom vane".into()
+        } else if name.is_empty() {
+            if matches!(o.scope, Scope::Vane | Scope::Share) {
+                s.vane()?.map(|d| d.title()).unwrap_or_else(|| {
+                    if s.tail == "arrow" {
+                        "Arrow".into()
+                    } else {
+                        "Leaf".into()
+                    }
+                })
+            } else {
+                suggested_name(s)
+            }
         } else {
-            suggested_name(s)
-        }
-    } else {
-        name.to_string()
-    };
+            name.to_string()
+        };
     name.push_str(match o.scope {
         Scope::All => "",
         Scope::Rotors => " - Rotors",
@@ -201,10 +210,13 @@ fn plan(s: &Settings, o: &Options) -> Result<Vec<Bed>, String> {
         if s.base == "none" {
             return Err("Choose a mount in WindCraft and rebuild to include a tail vane.".into());
         }
+        if let Some(v) = &o.custom {
+            return live_bed::layout(v, vec![]);
+        }
         if o.scope == Scope::Share && s.vane()?.is_none() {
             return Err(share::CHOOSE.into());
         }
-        let mut p = crate::mount::tail_part(&s.tail_token(), s.diameter, true)?;
+        let mut p = crate::mount::tail_part(&s.tail_token(), s.diameter, true, s.veins())?;
         let place = crate::parts::Placement::of(&p);
         for v in &mut p.mesh.vertices {
             *v = place.transform(*v);
@@ -323,6 +335,7 @@ fn plan(s: &Settings, o: &Options) -> Result<Vec<Bed>, String> {
                 continue;
             }
             match n {
+                n if n.ends_with(" tail") && o.custom.is_some() => (),
                 n if n.ends_with(" tail") => beds[3].add(p, [110., 136.], 3, 0, 5, false)?,
                 "Rear 608 support" | "Rear thrust sleeve" => {
                     beds[3].add(p, [222., 107.], 3, 0, 5, false)?
@@ -404,6 +417,20 @@ fn plan(s: &Settings, o: &Options) -> Result<Vec<Bed>, String> {
             return Err("The print kit is missing a rotor.".into());
         }
     }
+    if let Some(v) = &o.custom {
+        if matches!(o.scope, Scope::All | Scope::Mount) {
+            // Free the fourth tool for the applied colour if needed.
+            if v.has_accent() {
+                for bed in &mut beds[4..=5] {
+                    for part in &mut bed.items {
+                        part.slot = 2;
+                    }
+                }
+            }
+            let spacers = std::mem::take(&mut beds[3].items);
+            beds.splice(3..4, live_bed::layout(v, spacers)?);
+        }
+    }
     beds.retain(|b| !b.items.is_empty());
     if beds.is_empty() {
         return Err("No printable parts selected.".into());
@@ -423,7 +450,7 @@ pub fn export(s: &Settings, o: &Options) -> Result<Project, String> {
     let fitting_brim = items()
         .find(|i| i.name == "Swivel yoke")
         .map(|i| i.brim > 0);
-    let bytes = model::serialize(s, &name, &beds)?;
+    let bytes = model::serialize(s, &name, &beds, o.custom.as_ref())?;
     Ok(Project {
         bytes,
         plates: beds.into_iter().map(|b| b.title).collect(),

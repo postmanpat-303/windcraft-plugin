@@ -168,7 +168,7 @@ pub fn prepare(
         let stem = base(index, &project.name, crc32fast::hash(&project.bytes));
         let workshop = notes.then(|| Asset {
             path: format!("{stem} - Workshop.txt"),
-            data: workshop::sheet(s, &project).into_bytes(),
+            data: workshop::project_sheet(s, &project, o).into_bytes(),
         });
         return Ok(Delivery {
             models: vec![Asset {

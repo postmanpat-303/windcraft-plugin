@@ -253,10 +253,12 @@ pub fn export(
         .iter()
         .map(|b| arrange(b, bed))
         .collect::<Result<Vec<_>, _>>()?;
-    let description = if o.scope == super::Scope::Share {
+    let description = if let Some(v) = &o.custom {
+        format!("WindCraft. Print flat at 100% in mm. {}", v.assembly())
+    } else if o.scope == super::Scope::Share {
         format!(
-            "WindCraft tail vane {}. Print flat at 100% in mm. Reuse the two tail keys.",
-            s.tail_token()
+            "WindCraft tail vane {}. Leaf veins {}. Print flat at 100% in mm. Reuse the two tail keys.",
+            s.tail_token(), if s.veins() {"on, raised side up"}else{"off"}
         )
     } else {
         format!(

@@ -1,8 +1,11 @@
 //! Save only after the user submits the dedicated, preview-disabled entry.
 use super::craft::plugin::{files, log, user_storage};
-use super::{bad, control, invalid, json, old_features, PluginError, Reply, Settings, Value};
+use super::{
+    bad, control, inspect_export, invalid, json, read_geometry, PluginError, Reply, Settings, Value,
+};
 use crate::destination::{subfolder, Location, Target, KEY};
-use crate::plate_state::{self, fields, mount, settings};
+use crate::live::read;
+use crate::plate_state::{self, fields, mount};
 use crate::{u1, workshop};
 
 const COUNTER: &str = "u1.serial";
@@ -101,6 +104,16 @@ pub(super) fn report(s: &Settings, hints: &mut Value) {
 
 pub(super) fn dialog(d: &Value, v: &Value) -> Reply<Value> {
     let mut hints = plate_state::hints(Ok(d), v, false);
+    if let Ok(o) = fields(v) {
+        let mut state = inspect_export()?;
+        let scope = if read::suggest_vane(d, &state, v, &mut hints) {
+            u1::Scope::Vane
+        } else {
+            o.scope
+        };
+        let names = read::candidates(d, &mut state, scope, read::Source::Form, read_geometry);
+        read::hints(&mut hints, scope, names, &state);
+    }
     let loc = location()?;
     // Install grants and per-user settings have different lifetimes. On a
     // clean install the host knows the folder but the plugin knows only its
@@ -147,9 +160,14 @@ pub(super) fn dialog(d: &Value, v: &Value) -> Reply<Value> {
 }
 
 pub(super) fn save(d: &Value, v: Value) -> Reply<String> {
-    let s = settings(d).map_err(bad)?;
-    old_features(d)?;
-    let o = fields(&v).map_err(bad)?;
+    let (s, o) = read::resolve(
+        d,
+        &mut inspect_export()?,
+        &v,
+        read::Source::Command,
+        read_geometry,
+    )
+    .map_err(bad)?;
     let loc = location()?;
     let choice = v["destination"].as_str();
     let target = if loc.root.is_empty() {
@@ -233,9 +251,13 @@ pub(super) fn save(d: &Value, v: Value) -> Reply<String> {
         ),
     );
     let message = if sharing {
-        format!("Saved the vane pack to {saved}. Open Workshop.txt to review and publish it. Nothing was uploaded.")
+        format!("Draft saved in {saved}. Open Workshop.txt to review the files and tags. Nothing was uploaded.")
     } else if profile.native() {
-        format!("Saved to {saved}. Open the 3MF as a project in Snapmaker Orca.")
+        if o.custom.as_ref().is_some_and(|v| v.parts.len() > 1) {
+            format!("Saved to {saved}. The tail and its raised details print flat as separate pieces. Open the 3MF as a project in Snapmaker Orca.")
+        } else {
+            format!("Saved to {saved}. Open the 3MF as a project in Snapmaker Orca.")
+        }
     } else {
         format!(
             "Saved to {saved}. Import one 3MF per plate in {} at 100% scale.",
@@ -248,7 +270,7 @@ pub(super) fn save(d: &Value, v: Value) -> Reply<String> {
               "files":p.models.iter().map(|m| &m.path).collect::<Vec<_>>(),
               "workshop":p.workshop.as_ref().map(|m| &m.path),
               "plates":p.plates,"parts":p.objects,"bytes":p.models.iter().map(|m|m.data.len()).sum::<usize>(),
-              "code":s.encode(),"slicer":profile.id,"bed":profile.bed,"message":message})
+              "code":o.custom.is_none().then(||s.encode()),"slicer":profile.id,"bed":profile.bed,"message":message})
         .to_string(),
     )
 }

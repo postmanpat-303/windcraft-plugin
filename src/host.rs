@@ -2,6 +2,7 @@
 //! entry does not edit the timeline. Its preference stores the output folder and export number.
 mod plates;
 wit_bindgen::generate!({path:"wit",world:"command-dialog-plugin"});
+use crate::live::read;
 use crate::{build, Part, Settings};
 use craft::plugin::{
     commands::run,
@@ -26,6 +27,21 @@ fn parse(s: &str) -> Reply<Value> {
 }
 fn call(id: &str, p: Value) -> Reply<Value> {
     parse(&run(id, &p.to_string())?)
+}
+fn read_geometry(id: &str, p: Value) -> Result<Value, String> {
+    call(id, p).map_err(|e| match e {
+        PluginError::CommandFailed(f) => f.reason,
+        _ => format!("SolidCraft could not read {id}. Reopen the design and try again."),
+    })
+}
+fn inspect_export() -> Reply<Value> {
+    parse(&run("document.inspect", read::INSPECT)?)
+}
+fn export_input(entry: &str, mut v: Value) -> Value {
+    if entry == "share" {
+        v["scope"] = json!("share");
+    }
+    v
 }
 fn saved() -> Reply<Value> {
     Ok(call("storage.get", json!({}))?["document"].take())
@@ -173,7 +189,7 @@ fn report_dialog(d: &Value) -> Value {
             plates::report(&s, &mut hints);
             if let Ok(Some(vane)) = s.vane() {
                 if s.base != "none" {
-                    hints["vane_code"] = json!({"default":vane.code(),"hint":format!("{} · Copy this code to share just the vane. For the editable model choose Export plates → Workshop vane pack.",vane.title())});
+                    hints["vane_code"] = json!({"default":vane.code(),"hint":format!("{} · Leaf veins {}. The code shares the outline. Choose Share to community for an editable copy.",vane.title(),if s.veins(){"on"}else{"off"})});
                 }
             }
         }
@@ -200,15 +216,33 @@ impl exports::craft::plugin::dialog_provider::Guest for Plugin {
     fn update_fields(entry: String, values: String) -> Reply<String> {
         let d = saved()?;
         if entry == "report" {
-            return Ok(report_dialog(&d).to_string());
+            let mut hints = report_dialog(&d);
+            if !d.is_null()
+                && read::candidates(
+                    &d,
+                    &mut inspect_export()?,
+                    crate::u1::Scope::Share,
+                    read::Source::Form,
+                    read_geometry,
+                )
+                .map_or(true, |n| !n.is_empty())
+            {
+                hints["vane_code"] = json!({"visible":false});
+                hints["recipe"] = json!({"default":"Custom tail","hint":"The original code cannot reproduce your edits. Save the .sc or choose Share to community to prepare a separate vane."});
+            }
+            return Ok(hints.to_string());
         }
         let current = parse(&values)?;
-        if entry == "plates" {
-            return Ok(plates::dialog(&d, &current)?.to_string());
+        if matches!(entry.as_str(), "plates" | "share") {
+            return Ok(plates::dialog(&d, &export_input(&entry, current))?.to_string());
         }
         let mut fields = json!({});
+        // A stored finish takes precedence on reopen. SolidCraft applies
+        // defaults only to controls that the user has not already touched.
+        let mut finish = None;
         if !d.is_null() {
             if let Ok(p) = Settings::from_json(d["settings"].clone()) {
+                finish = Some(p.veins());
                 if let Ok(Value::Object(map)) = serde_json::to_value(&p) {
                     for (key, val) in map {
                         if matches!(key.as_str(), "mode" | "code" | "construction") {
@@ -225,6 +259,11 @@ impl exports::craft::plugin::dialog_provider::Guest for Plugin {
                 }
             }
         }
+        let tail = current["tail"].as_str().unwrap_or("leaf");
+        let stock = matches!(tail, "leaf" | "arrow");
+        let enabled = finish.unwrap_or(stock);
+        fields["leaf_veins"] = json!({"default": enabled,
+            "hint":"Leaf and Arrow have a centre ridge. Other vanes get 0.6 mm raised branches. Print the flat face down."});
         let mode = current["mode"].as_str().unwrap_or("design");
         let text=match mode{
             "preset"=>"Choose a starter pair. Size, mount and axle type stay fixed. Reopen after building to customise it.",
@@ -237,8 +276,8 @@ impl exports::craft::plugin::dialog_provider::Guest for Plugin {
         fields["mode"] = json!({"hint":text});
         // On 0.78 the hook may receive the schema baseline for an untouched
         // saved control. Do not label another vane with that default's name.
-        fields["community_vane"]["hint"] = json!("Originals by mrgreen. Reuse the two tail keys. Build, then choose Export plates → Tail vane only.");
-        fields["vane_colour"]["hint"] = json!("To draw your own artwork, build and choose Export plates → Workshop vane pack. Edit the included .sc in a new tab.");
+        fields["community_vane"]["hint"] = json!("Originals by mrgreen. Reuse both keys. Choose Share to community after building. Workshop.txt links to the optional browser extension for autofill.");
+        fields["vane_colour"]["hint"] = json!("Build, then choose Model → Share to community. Workshop.txt includes instructions for the optional autofill extension.");
         fields["vane_code"]["hint"] = match current["vane_code"].as_str().and_then(|code|crate::tail::Design::parse(code).ok()){
             Some(d)=> json!(format!("{} · Build to use this vane. Your rotors and mount stay the same.",d.title())),
             None=>json!("Paste a WV1 code from Workshop or WindCraft report. Your rotors and mount stay the same."),
@@ -396,8 +435,8 @@ impl exports::craft::plugin::entry::Guest for Plugin {
                 Ok(d.to_string())
             };
         }
-        if entry == "plates" {
-            return plates::save(&d, parse(&params)?);
+        if matches!(entry.as_str(), "plates" | "share") {
+            return plates::save(&d, export_input(&entry, parse(&params)?));
         }
         if entry != "air" {
             return Err(bad("Unknown WindCraft command."));
@@ -439,6 +478,7 @@ impl exports::craft::plugin::entry::Guest for Plugin {
                     }
                     for key in [
                         "tail",
+                        "leaf_veins",
                         "community_vane",
                         "vane_shape",
                         "vane_text",

@@ -93,6 +93,9 @@ input[type=range]::-webkit-slider-thumb{appearance:none;height:14px;width:14px;b
 input[type=range]::-moz-range-thumb{height:12px;width:12px;border-radius:50%;background:white;border:2px solid var(--green)}
 .field select,select,input[readonly],textarea{border-radius:8px;padding:6px 8px;border:1px solid var(--line);background:#fff;font-size:12.5px;max-width:100%}
 .field select{max-width:60%}
+label[for=leafVeins]{padding-block:6px;margin-block:8px}
+#veinHint{margin-top:-9px}
+#outlineHint{padding-left:9px;border-left:3px solid #e8ad40}
 #vaneTools{margin:0 0 12px;padding:0 11px 1px;border:1px solid var(--line);border-radius:12px;background:#f8faf8}
 #vaneThumb{width:100%;height:auto;display:block;border-radius:8px;margin:12px 0}
 #vanePaste,#vaneCopyRow{display:flex;gap:6px;align-items:stretch}
@@ -100,6 +103,10 @@ input[type=range]::-moz-range-thumb{height:12px;width:12px;border-radius:50%;bac
 #vaneTools .field input{width:48%;text-transform:uppercase;letter-spacing:.1em}
 #vaneCode{color:var(--green);font-weight:600}
 #vaneTools a{color:var(--green);font-weight:600}
+.vane-autofill{font-size:13px;line-height:1.45;margin:10px 0 4px;padding:12px 14px;border:1px solid #c9ded8;border-radius:10px;color:#294942;background:#f2f8f5}
+.vane-autofill strong{font-size:14px;color:#153e35}
+.vane-autofill p{margin:5px 0 0}
+.vane-autofill a{text-decoration:underline;text-underline-offset:2px}
 #vaneError{color:#982d1d}
 .choice{display:grid;gap:8px;margin:12px 0}
 .choice button{text-align:left;white-space:normal;align-items:stretch;flex-direction:column;gap:3px}

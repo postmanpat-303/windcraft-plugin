@@ -2,8 +2,8 @@
 //! Scanline coverage avoids a 4x supersampled RGBA framebuffer in the guest.
 use crate::vanes::Loops;
 
-fn coverage(loops: &Loops, size: usize) -> Result<Vec<u8>, String> {
-    let outer = loops.first().ok_or("Missing vane outline.")?;
+fn coverage(loops: &Loops, frame: &Loops, size: usize) -> Result<Vec<u8>, String> {
+    let outer = frame.first().ok_or("Missing vane outline.")?;
     let (mut lo, mut hi) = ([f64::INFINITY; 2], [f64::NEG_INFINITY; 2]);
     for p in outer {
         for j in 0..2 {
@@ -47,7 +47,7 @@ fn coverage(loops: &Loops, size: usize) -> Result<Vec<u8>, String> {
         if row.len() % 2 != 0 {
             return Err("Could not fill the vane outline.".into());
         }
-        for pair in row.chunks_exact(2) {
+        for pair in row.as_chunks::<2>().0 {
             let (x, xx) = (pair[0] as usize, pair[1] as usize);
             let offset = (i / 4) * size;
             if x == xx {
@@ -68,7 +68,47 @@ fn mix(bg: [i32; 3], fg: [i32; 3], n: i32) -> [i32; 3] {
 
 /// No web assets, local filenames, printer or assembly data enter the picture.
 pub fn render(loops: &Loops, hex: &str, size: usize) -> Result<Vec<u8>, String> {
-    let mask = coverage(loops, size)?;
+    layered(loops, hex, size, &[])
+}
+
+pub(super) fn veined(
+    loops: &Loops,
+    veins: &Loops,
+    hex: &str,
+    size: usize,
+) -> Result<Vec<u8>, String> {
+    layered(loops, hex, size, &[(veins, hex)])
+}
+
+pub(super) fn custom(v: &super::Vane, size: usize) -> Result<Vec<u8>, String> {
+    let back =
+        v.veins.is_empty() && v.parts.len() > 1 && v.parts[1..].iter().all(|p| p.print[0] < 0.);
+    let mut paths = v.loops.clone();
+    if back {
+        for p in paths.iter_mut().flatten().flatten() {
+            p[0] = -p[0];
+        }
+    }
+    let mut details = paths
+        .iter()
+        .zip(&v.parts)
+        .skip(1)
+        .filter(|(_, p)| (p.print[0] < 0.) == back)
+        .map(|(ring, p)| (ring, p.color.as_str()))
+        .collect::<Vec<_>>();
+    if !v.veins.is_empty() {
+        details.push((&v.veins, &v.parts[0].color));
+    }
+    layered(&paths[0], &v.parts[0].color, size, &details)
+}
+
+fn layered(
+    loops: &Loops,
+    hex: &str,
+    size: usize,
+    details: &[(&Loops, &str)],
+) -> Result<Vec<u8>, String> {
+    let mask = coverage(loops, loops, size)?;
     let v = u32::from_str_radix(hex.trim_start_matches('#'), 16)
         .map_err(|_| "Invalid preview colour.")?;
     let ink = [16u32, 8, 0].map(|s| ((v >> s) & 255) as i32);
@@ -105,6 +145,32 @@ pub fn render(loops: &Loops, hex: &str, size: usize) -> Result<Vec<u8>, String> 
             }
             raw.extend(rgb(px));
             raw.push(255);
+        }
+    }
+    for (paths, color) in details {
+        let detail = coverage(paths, loops, size)?;
+        let v = u32::from_str_radix(color.trim_start_matches('#'), 16)
+            .map_err(|_| "Invalid detail colour.")?;
+        let ink = [16u32, 8, 0].map(|s| ((v >> s) & 255) as i32);
+        let relief = (size / 210).max(1);
+        for y in 0..size {
+            for x in 0..size {
+                let i = y * size + x;
+                let n = detail[i] as i32;
+                let shadow = if y >= relief && x >= relief {
+                    detail[i - relief * size - relief] as i32
+                } else {
+                    0
+                };
+                if shadow == 0 && n == 0 {
+                    continue;
+                }
+                let j = 4 * i + y + 1;
+                let under = std::array::from_fn(|k| raw[j + k] as i32);
+                let side = mix(under, [25, 22, 18], shadow / 3);
+                let fill = mix(ink, [255, 255, 255], (n - shadow).max(0) / 4);
+                raw[j..j + 3].copy_from_slice(&rgb(mix(side, fill, n)));
+            }
         }
     }
     Ok(super::art::encode(&raw, size))

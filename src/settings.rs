@@ -64,6 +64,10 @@ pub struct Settings {
     /// Actual measured outside diameter of the user's round pole in mm.
     pub pole_mm: f64,
     pub tail: String,
+    /// Absent in older documents. Leaf and Arrow had a tapered midrib,
+    /// while every original WV1 outline was flat.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub leaf_veins: Option<bool>,
     pub community_vane: String,
     pub vane_shape: String,
     pub vane_text: String,
@@ -104,6 +108,7 @@ impl Default for Settings {
             base: "pole".into(),
             pole_mm: 20.,
             tail: "leaf".into(),
+            leaf_veins: None,
             community_vane: "smiley".into(),
             vane_shape: "round".into(),
             vane_text: String::new(),
@@ -203,6 +208,7 @@ impl Settings {
                     base: p.base,
                     pole_mm: p.pole_mm,
                     tail: p.tail,
+                    leaf_veins: p.leaf_veins,
                     community_vane: p.community_vane,
                     vane_shape: p.vane_shape,
                     vane_text: p.vane_text,
@@ -388,7 +394,10 @@ impl Settings {
             | ((self.bearing as u8) << 1)
             | ((self.clockwise as u8) << 2)
             | ((self.counter as u8) << 3)
-            | ((self.keyed as u8) << 4);
+            | ((self.keyed as u8) << 4)
+            | ((u8::from(
+                self.air() && self.base != "none" && self.veins() != self.default_veins(),
+            )) << 5);
         let mut code = format!(
             "{}/{}/{}/{}/{}/{}/{}/{}/{}/{}/{}/{}/{}/{}/{}/{}/{}",
             if self.air() { "WC2" } else { "WC1" },
@@ -426,7 +435,10 @@ impl Settings {
             return Err(bad());
         }
         let flags: u8 = a[3].parse().map_err(|_| bad())?;
-        if flags > 31 || (flags & 16 != 0 && (a[0] != "WC2" || flags & 2 == 0 || a[14] == "none")) {
+        if flags > 63
+            || (flags & 32 != 0 && (a[0] != "WC2" || a[14] == "none"))
+            || (flags & 16 != 0 && (a[0] != "WC2" || flags & 2 == 0 || a[14] == "none"))
+        {
             return Err(bad());
         }
         let f = |i: usize| a[i].parse::<f64>().map_err(|_| bad());
@@ -460,6 +472,9 @@ impl Settings {
                 return Err(bad());
             }
             crate::tail::Design::parse(a[15])?.apply(&mut p);
+        }
+        if flags & 32 != 0 {
+            p.leaf_veins = Some(!p.default_veins());
         }
         p.validate()?;
         Ok(p)

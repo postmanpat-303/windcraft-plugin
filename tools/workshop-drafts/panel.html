@@ -17,15 +17,17 @@
   <div id="coded">
     <input id="file" type="file" accept=".txt,.zip,text/plain,application/zip" hidden>
     <button class="drop" id="drop" type="button"><span class="arr">↑</span><span><b>Choose a vane pack</b><small>or drop the ZIP or Workshop.txt here</small></span></button>
-    <p class="note" id="fileNote">Choose <b>Export plates → Parts → Workshop vane pack</b> in WindCraft. Only the vane code is used.</p>
+    <p class="note" id="fileNote">Choose <b>Model → Share to community</b> in WindCraft. This reads the code or your custom vane name and part count.</p>
     <div class="row"><label for="code">Vane code</label><button id="example" type="button" class="link">Try Fart Tail</button></div>
     <input id="code" maxlength="48" autocomplete="off" spellcheck="false" placeholder="Or paste a WV1 code">
     <div class="identity" id="identity" hidden><img alt="" id="tile" width="72" height="72"><div><b id="model"></b><small id="meta"></small></div></div>
   </div>
   <div id="drawn" hidden>
+    <p class="note" id="customFile" hidden></p>
     <p class="note">For a custom outline or an edited WindCraft sketch, share the revised files. A preset code can’t reproduce your edits.</p>
     <label class="check"><input id="mount" type="checkbox"><span>My vane keeps the 2.8 mm mounting end and both 2.9 × 4.9 mm slots, 17 mm apart centre to centre.</span></label>
   </div>
+  <label class="check"><input id="veins" type="checkbox"><span>My vane has raised leaf veins</span></label>
   <label for="design">Design name</label>
   <input id="design" maxlength="52" placeholder="Garden Breeze" autocomplete="off">
   <label for="about">What makes it yours? <small>Optional</small></label>
@@ -54,7 +56,7 @@
     <a id="open" class="primary" target="_blank" rel="noopener noreferrer">Open Workshop ↗</a>
     <button id="download" type="button" class="secondary" disabled>Save draft</button>
   </div>
-  <p id="localTip" class="note">Copy each field into <b>Upload a model</b>. For automatic filling, start on Workshop with the <a id="instructions" target="_blank" rel="noopener noreferrer">browser helper</a>.</p>
+  <p id="localTip" class="note"><b>Autofill the Workshop form</b> with the optional <a id="instructions" target="_blank" rel="noopener noreferrer">WindCraft browser extension</a>. Or copy these four fields into <b>Upload a model</b>. You attach the files and publish.</p>
 </section>
 </main>
 <footer><span>Draft only · No automatic uploads or publishing</span><a id="mainlink" target="_blank" rel="noopener noreferrer">WindCraft on Workshop ↗</a></footer>

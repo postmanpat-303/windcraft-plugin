@@ -12,7 +12,7 @@ import tempfile
 import zipfile
 
 HERE = Path(__file__).resolve().parent
-VERSION = '2.5.1'
+VERSION = '2.6.0'
 ARCHIVE = f'WindCraft-{VERSION}.zip'
 PICKER = 'Change WindCraft folder.exe'
 LAUNCH = 'Open latest in Snapmaker Orca.exe'

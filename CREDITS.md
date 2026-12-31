@@ -2,7 +2,11 @@
 
 WindCraft started with a question. Could someone choose two different flowers, print them flat and watch a third pattern appear as they turn? Thank you to the makers who shared their work and the people who taught us how to look at wind and motion.
 
-![Four makers and four research teams, with WindCraft examples and diagrams of drag, spacing, loops and moiré patterns](gallery/inspiration.png)
+[**Open all eight project cards**](https://postmanpat-303.github.io/windcraft-plugin/credits/). Choose any card to see the original work on its creator’s site.
+
+[![BamBam Design’s sunflower, HenryTheMaker’s motor fan, LCC’s hanging spinner, Brent Peterson’s stack of rings and four research projects](gallery/inspiration.png)](https://postmanpat-303.github.io/windcraft-plugin/credits/)
+
+*WindCraft drew these illustrations to show the projects and experiments named on the cards. The linked pages contain the original photos, diagrams and demonstrations.*
 
 ## See the original illustrations
 
@@ -15,18 +19,18 @@ WindCraft started with a question. Could someone choose two different flowers, p
 
 ## The makers behind the ideas
 
-**BamBam Design** brought the original inspiration together in the [Windmill collection](https://makerworld.com/en/collections/1329083-windmill). Four designs in particular shaped the questions we explored.
+[**BamBam Design**](https://makerworld.com/en/@BamBamDesign) brought the original inspiration together in the [Windmill collection](https://makerworld.com/en/collections/1329083-windmill). Four designs in particular shaped the questions we explored.
 
 - [Sunflower Windmill](https://makerworld.com/en/models/425419-sunflower-windmill-customizable-system) inspired the idea of mixing and matching flower rotors.
 - [Sunflower Windmill 608 bearing mod](https://makerworld.com/en/models/2588455-sunflower-windmill-608-bearing-mod) showed how an optional bearing hub could give makers a second way to build.
 - [Toroidal Windmill](https://makerworld.com/en/models/235261-toroidal-windmill-customizable-system) prompted us to explore curved blades that loop back towards the hub.
 - [Optical Illusion Wind Spinner](https://makerworld.com/en/models/2776438-optical-illusion-wind-spinner-self-adjusting) encouraged us to think about the moving spaces between the blades.
 
-**HenryTheMaker** shared [9 Blade Fan Blades](https://makerworld.com/en/models/627135-9-blade-fan-blades). The nine blades suggested the front rotor count for WindCraft’s **Fan duet**. Try pairing it with the eleven-blade rear rotor and watching the gaps.
+[**HenryTheMaker**](https://makerworld.com/en/@henry140) designed [9-blade fan blades](https://makerworld.com/en/models/627135-9-blade-fan-blades) for a miniature electric motor. The original shows the curved rotor beside the motor. That blade count inspired the front rotor of **Fan duet**.
 
-**LCC** shared a [mountable toroidal garden spinner](https://makerworld.com/en/models/531413-toroidal-garden-spinner-with-bearings-mountable). Its bearing and post options prompted us to consider how a spinner mounts and turns to face a changing breeze.
+[**LCC**](https://makerworld.com/en/@LumleyCustom) designed a [Toroidal Garden Spinner](https://makerworld.com/en/models/531413-toroidal-garden-spinner-with-bearings-mountable) with four 608RS bearings. It stands on a post or hangs beneath a beam. The swivel lets it face the wind.
 
-**Brent Peterson** shared [Toroidal Propeller Lab](https://makerworld.com/en/models/1033053-toroidal-propeller-lab-customizable-rings). The adjustable rings encouraged us to look at how loop shape and blade pitch work together.
+[**Brent Peterson**](https://makerworld.com/en/@BrentPeterson) made [Toroidal Propeller Lab](https://makerworld.com/en/models/1033053-toroidal-propeller-lab-customizable-rings), an OpenSCAD tool for adjusting blade count, pitch and diameter. His stack of colourful loop propellers shows the range of sizes.
 
 ## What NASA taught us about wind
 
@@ -35,7 +39,7 @@ Thank you to **Tom Benson** and the [NASA Glenn Research Center team behind the 
 - [The drag equation](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-equation/) explains why a gust matters. For the same air density, area and drag coefficient, doubling the relative air speed gives four times the drag.
 - [Shape effects on drag](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/shape-effects-on-drag/) compares objects facing the airflow. We used NASA’s flat plate as a reference. A curved, moving petal encounters a different airflow, so the load on a real print still needs to be measured.
 
-**James H. Dittmar** at NASA Lewis Research Center studied [how spacing affects the interaction noise of counter-rotating propellers](https://ntrs.nasa.gov/citations/19870018963). His work helped us ask how the air behind one rotor reaches the next. The study involved aircraft propellers at cruise speeds. WindCraft’s garden rotors need their own tests.
+**James H. Dittmar** at NASA Lewis Research Center studied [how spacing affects the interaction noise of counter-rotating propellers](https://ntrs.nasa.gov/citations/19870018963). His F7–A7 wind tunnel model had eight blades on each rotor. See [the original apparatus in Figures 3 and 4](https://ntrs.nasa.gov/api/citations/19870018963/downloads/19870018963.pdf#page=13). The study involved aircraft propellers at cruise speeds. WindCraft’s garden rotors need their own tests.
 
 ## What reaches the second rotor?
 

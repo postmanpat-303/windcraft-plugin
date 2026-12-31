@@ -202,7 +202,65 @@ pub fn mesh(loops: &Loops) -> Result<Mesh, String> {
     Ok(result)
 }
 
-fn triangulate(points: &[P], holes: &[usize], expected: f64) -> Result<Vec<usize>, String> {
+/// The raised surface is part of the one keyed solid. Retriangulate the front
+/// around each footprint, sharing its boundary vertices with the new walls.
+/// The bed face, mounting tab, apertures and outside walls stay unchanged.
+pub(crate) fn embossed(loops: &Loops, paths: &Loops) -> Result<Mesh, String> {
+    let mut m = mesh(loops)?;
+    if paths.is_empty() {
+        return Ok(m);
+    }
+    let n = m.vertices.len() / 2;
+    m.triangles.retain(|t| t.iter().any(|&v| (v as usize) < n));
+    let mut face: Vec<_> = m.vertices[n..].iter().map(|&[_, z, y]| [-y, z]).collect();
+    let mut holes = Vec::new();
+    let mut area = twice_area(&loops[0]).abs();
+    let mut start = loops[0].len();
+    for hole in &loops[1..] {
+        holes.push(start);
+        start += hole.len();
+        area -= twice_area(hole).abs();
+    }
+    for rib in paths {
+        if rib.len() < 3 || twice_area(rib) <= 1e-8 {
+            return Err(
+                "The vein profile needs more room. Turn Leaf veins off or simplify the outline."
+                    .into(),
+            );
+        }
+        holes.push(face.len());
+        area -= twice_area(rib);
+        face.extend_from_slice(rib);
+    }
+    let cap = triangulate(&face, &holes, area)?;
+    m.vertices
+        .extend(face[n..].iter().map(|&[y, z]| [1.4, z, -y]));
+    for tri in cap.as_chunks::<3>().0 {
+        m.triangles.push(tri.map(|i| (n + i) as u32));
+    }
+    let mut base = (2 * n) as u32;
+    for rib in paths {
+        let top = m.vertices.len() as u32;
+        m.vertices.extend(rib.iter().map(|&[y, z]| [2.0, z, -y]));
+        let count = rib.len() as u32;
+        for i in 0..count {
+            let j = (i + 1) % count;
+            m.triangles
+                .extend([[base + i, base + j, top + j], [base + i, top + j, top + i]]);
+        }
+        for tri in triangulate(rib, &[], twice_area(rib))?.as_chunks::<3>().0 {
+            m.triangles.push(tri.map(|i| top + i as u32));
+        }
+        base += count;
+    }
+    Ok(m)
+}
+
+pub(crate) fn triangulate(
+    points: &[P],
+    holes: &[usize],
+    expected: f64,
+) -> Result<Vec<usize>, String> {
     // Aligned stencil corners can put an earcut seam exactly on a boundary.
     // Choose seams on a 0.0001 mm grid to keep collinear stroke edges
     // exactly aligned. Change the sweep direction if a seam drops a vertex.

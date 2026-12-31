@@ -3,10 +3,10 @@
   "id": "windcraft",
   "name": "WindCraft",
   "kind": "plugin",
-  "version": "2.5.1",
+  "version": "2.6.0",
   "licence": "MIT",
   "min_app_version": "0.78.0",
-  "summary": "Design printable windmills with counter-rotating blades, a printed axle or 608 bearings. Create and share tail vanes or export 3MF plates.",
+  "summary": "Design printable windmills with one or two rotors. Add leaf veins, export a hand-drawn tail and prepare a Workshop post.",
   "description": "WORKSHOP.md",
   "category": "generators",
   "tags": [
@@ -22,7 +22,9 @@
     "snapmaker"
   ],
   "permissions": [
+    "commands:appearance",
     "commands:document",
+    "commands:model",
     "commands:storage",
     "commands:timeline",
     "commands:view",
@@ -30,7 +32,7 @@
   ],
   "files": [
     {
-      "asset": "windcraft-2.5.1.zip",
+      "asset": "windcraft-2.6.0.zip",
       "role": "package"
     },
     {

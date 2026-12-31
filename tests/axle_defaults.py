@@ -1,6 +1,6 @@
 """Exercise WindCraft 2.4 axle choices and real 2.3 documents in disposable CLI profiles.
 
-Run python -B tests/axle_defaults.py --reviewed <reviewed-2.5.1-zip-sha256>.
+Run python -B tests/axle_defaults.py --reviewed <reviewed-2.6.0-zip-sha256>.
 Both release ZIPs default to dist/. No installed plugins or user designs are needed.
 """
 import argparse
@@ -41,9 +41,13 @@ def install(archive, reviewed, version):
     p = h.cmd([('plugin.install', dict(path=str(archive), dry_run=True))])[0]
     assert (p['id'], p['version'], p['archive']) == ('windcraft', version, reviewed)
     assert p['capabilities'] == ['commands@0.2', 'dialog@0.1', 'storage@0.1', 'user-storage@0.1']
-    assert p['entries'] == ['windcraft.air', 'windcraft.plates', 'windcraft.report', 'windcraft.folder']
-    assert p['commands'] == sorted(['storage.get', 'storage.set', 'document.inspect',
-                                    'document.metadata.set', 'timeline.add', 'timeline.delete', 'view.fit'])
+    entries = ['windcraft.air', 'windcraft.plates', 'windcraft.report', 'windcraft.folder']
+    commands = ['storage.get', 'storage.set', 'document.inspect',
+                'document.metadata.set', 'timeline.add', 'timeline.delete', 'view.fit']
+    if version != '2.3.0':
+        entries.insert(2, 'windcraft.share')
+        commands.extend(['model.mesh','appearance.list','model.body_features','timeline.inspect'])
+    assert p['entries'] == entries and p['commands'] == sorted(commands)
     assert p['permissions'] == dict(clock=False, command_groups=[], input_folder=False, net=False,
                                     files=[dict(name='plates', read=False, write=True)])
     assert not p.get('warnings')
@@ -174,12 +178,12 @@ def reopen(h, path, axle, gap, *exports):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--reviewed', required=True, help='Reviewed 2.5.1 primary ZIP SHA-256')
+    parser.add_argument('--reviewed', required=True, help='Reviewed 2.6.0 primary ZIP SHA-256')
     parser.add_argument('--legacy-archive', type=Path, default=ROOT / 'dist/WindCraft-2.3.0.zip')
     args = parser.parse_args()
     if not __debug__:
         parser.error('Run with assertions enabled.')
-    h = install(ROOT / 'dist/WindCraft-2.5.1.zip', args.reviewed.lower(), '2.5.1')
+    h = install(ROOT / 'dist/WindCraft-2.6.0.zip', args.reviewed.lower(), '2.6.0')
     print('Private test folder', h.home, flush=True)
     old = install(args.legacy_archive, OLD_SHA, '2.3.0')
     original = build(old, 'original-608', {}, STEEL, 10)
