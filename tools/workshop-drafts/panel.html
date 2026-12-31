@@ -1,0 +1,61 @@
+<div class="frame">
+<header>
+  <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="-20 -20 40 40" aria-hidden="true"><g fill="#ffc55e"><ellipse cy="-11" ry="8" rx="4"/><ellipse cy="11" ry="8" rx="4"/><ellipse cx="-11" rx="8" ry="4"/><ellipse cx="11" rx="8" ry="4"/><g transform="rotate(45)"><ellipse cy="-11" ry="8" rx="4"/><ellipse cy="11" ry="8" rx="4"/><ellipse cx="-11" rx="8" ry="4"/><ellipse cx="11" rx="8" ry="4"/></g></g><circle r="6" fill="#0c3331"/><circle r="4" fill="#fff"/></svg><strong>WindCraft</strong><span>Workshop</span></div>
+  <a id="browse" target="_blank" rel="noopener noreferrer">Browse vanes ↗</a>
+  <button id="close" type="button" class="quiet" aria-label="Close the draft helper" hidden>Close</button>
+</header>
+<div class="intro">
+  <h1>Share a tail vane</h1>
+  <p id="lead">Start with your vane pack or describe a hand-drawn design. You’ll review the post on Workshop.</p>
+</div>
+<main>
+<section class="source" aria-label="Your design">
+  <div class="switch" aria-label="Design source" role="group">
+    <button id="pack" type="button" aria-pressed="true">WindCraft vane</button>
+    <button id="hand" type="button" aria-pressed="false">Hand-drawn</button>
+  </div>
+  <div id="coded">
+    <input id="file" type="file" accept=".txt,.zip,text/plain,application/zip" hidden>
+    <button class="drop" id="drop" type="button"><span class="arr">↑</span><span><b>Choose a vane pack</b><small>or drop the ZIP or Workshop.txt here</small></span></button>
+    <p class="note" id="fileNote">Choose <b>Export plates → Parts → Workshop vane pack</b> in WindCraft. Only the vane code is used.</p>
+    <div class="row"><label for="code">Vane code</label><button id="example" type="button" class="link">Try Fart Tail</button></div>
+    <input id="code" maxlength="48" autocomplete="off" spellcheck="false" placeholder="Or paste a WV1 code">
+    <div class="identity" id="identity" hidden><img alt="" id="tile" width="72" height="72"><div><b id="model"></b><small id="meta"></small></div></div>
+  </div>
+  <div id="drawn" hidden>
+    <p class="note">For a custom outline or an edited WindCraft sketch, share the revised files. A preset code can’t reproduce your edits.</p>
+    <label class="check"><input id="mount" type="checkbox"><span>My vane keeps the 2.8 mm mounting end and both 2.9 × 4.9 mm slots, 17 mm apart centre to centre.</span></label>
+  </div>
+  <label for="design">Design name</label>
+  <input id="design" maxlength="52" placeholder="Garden Breeze" autocomplete="off">
+  <label for="about">What makes it yours? <small>Optional</small></label>
+  <textarea id="about" rows="2" maxlength="220" placeholder="A curling cloud inspired by a gust of wind"></textarea>
+  <label for="credit">Maker or remix credit <small>Optional</small></label>
+  <input id="credit" maxlength="70" placeholder="Maker or original creator" autocomplete="off">
+  <label for="notes">Print and fit notes <small>Optional</small></label>
+  <textarea id="notes" rows="2" maxlength="240" placeholder="What have you printed and tested?"></textarea>
+</section>
+<section class="result" aria-label="Draft preview">
+  <div class="result-title"><h2>Workshop draft</h2><span class="pill" id="state">Preview</span></div>
+  <div id="alert" role="status" aria-live="polite"></div>
+  <div id="empty">
+    <div id="lineup"><img alt="Acid Smiley"><img alt="Shamrock"><img alt="Fart Tail"></div>
+    <h3 id="emptyHeading">One fitting, many designs</h3>
+    <p>Pick a vane to preview its title, summary, credits, print notes and tags.</p>
+    <p class="hint">The <b>windcraft-vane</b> tag helps people find your model from the main WindCraft listing.</p>
+  </div>
+  <div id="draft" hidden>
+    <div id="outputs"></div>
+    <div class="footnote" id="checks">Add the editable <b>.sc</b>, flat <b>.3mf</b> and a <b>picture</b> yourself. Check the category, required SolidCraft version and licence. Only confirm the rights if they’re yours.</div>
+  </div>
+  <div class="actions">
+    <button id="fill" type="button" class="primary" hidden disabled>Fill Workshop draft</button>
+    <button id="undo" type="button" class="secondary" hidden>Undo fill</button>
+    <a id="open" class="primary" target="_blank" rel="noopener noreferrer">Open Workshop ↗</a>
+    <button id="download" type="button" class="secondary" disabled>Save draft</button>
+  </div>
+  <p id="localTip" class="note">Copy each field into <b>Upload a model</b>. For automatic filling, start on Workshop with the <a id="instructions" target="_blank" rel="noopener noreferrer">browser helper</a>.</p>
+</section>
+</main>
+<footer><span>Draft only · No automatic uploads or publishing</span><a id="mainlink" target="_blank" rel="noopener noreferrer">WindCraft on Workshop ↗</a></footer>
+</div>

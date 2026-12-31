@@ -40,6 +40,8 @@ For a freehand outline, edit a copy of the standalone **.sc** file. Keep the two
 
 ### A common format for Workshop
 
+[**Prepare a draft from your pack**](https://postmanpat-303.github.io/windcraft-plugin/share/) · [Guide and optional autofill helper](../../docs/SHARING.md)
+
 Use this pattern so makers can [find tail vanes](https://workshop.solidcraft.io/search?q=windcraft-vane&kind=model&sort=new) from the main WindCraft page. Give your model a distinctive name. Check the original maker’s licence and keep any required credit.
 
 | Field | Example |

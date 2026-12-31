@@ -69,7 +69,9 @@ Already have a windmill? Choose **Export plates → Parts → Tail vane only** a
 
 [**Browse community vanes on Workshop**](https://workshop.solidcraft.io/search?q=windcraft-vane&kind=model&sort=new) · Newest models first
 
-**Sharing a tail?** Name your model **WindCraft · Your design · Tail vane**. Add the tags **windcraft-vane**, **windcraft**, **tail-vane** and **windmill**. Link back to WindCraft and include your code if it still recreates the part. The search shows matching public models once Workshop indexes them. The plugin’s built-in examples are a separate selection.
+[**Prepare a Workshop post and get the optional autofill helper**](https://github.com/postmanpat-303/windcraft-plugin/blob/main/docs/SHARING.md)
+
+**Sharing a tail?** Use **WindCraft · Your design · Tail vane** and keep the **windcraft-vane** tag. The search above shows matching public models once indexed. Built-in examples are selected separately.
 
 [**Get the six examples and sharing instructions**](https://github.com/postmanpat-303/windcraft-plugin/tree/main/examples/vanes)
 

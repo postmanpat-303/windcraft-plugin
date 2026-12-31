@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>WindCraft form test · offline</title>
+<style>body{font:16px system-ui;margin:1em auto;max-width:780px;padding:8px}label,input,textarea{display:block;max-width:100%;margin-bottom:6px}input[type=text],textarea{width:calc(100% - 1em);padding:9px}textarea{height:9em}</style></head>
+<body><main><h1>Upload a model</h1>
+<form><h2>About the model</h2>
+<label for="pub-name">Name</label><input id="pub-name" type="text" maxlength="80">
+<label for="pub-summary">Summary</label><input id="pub-summary" type="text" maxlength="160">
+<label for="pub-description">Description</label><textarea id="pub-description"></textarea>
+<select id="pub-category"><option>Other</option></select>
+<select id="pub-licence"><option>CC BY 4.0</option></select>
+<label for="pub-tags">Tags</label><input id="pub-tags">
+<input id="pub-version" value="1.0.0">
+<input id="pub-min-app" value="0.40.0">
+<input id="pub-files-design" type="file"><input id="pub-files-preview" type="file"><input id="pub-files-image" type="file">
+<input id="pub-rights" type="checkbox"><button id="submit" disabled>Publish model</button>
+</form></main>
+<script>
+window.values={};window.changes=[];window.submits=0;
+const keys=['name','summary','description','tags'];
+const f=document.querySelector('form');
+f.addEventListener('submit',ev=>{ev.preventDefault();submits++;});
+for(const k of keys){
+ const input=document.getElementById('pub-'+k);
+ let tracked=input.value;
+ const proto=Object.getPrototypeOf(input);
+ const p=Object.getOwnPropertyDescriptor(proto,'value');
+ Object.defineProperty(input,'value',{get:p.get,set(v){tracked=v;p.set.call(input,v)},configurable:true});
+ input.addEventListener('input',()=>{
+  if(tracked!==input.value){tracked=input.value;values[k]=input.value;changes.push(k);}
+ });
+}
+window.other=()=>[submits,...Array.from(f.elements).filter(e=>e.id&&!keys.some(k=>e.id==='pub-'+k)).map(e=>[e.id,e.value,e.checked,e.disabled])];
+</script></body></html>
