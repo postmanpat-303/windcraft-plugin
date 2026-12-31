@@ -77,14 +77,24 @@ SOFTWARE.
     return { code, name, about, version: "2.5.0", original: false, art: m[1] };
   }
   function fromWorkshop(text) {
-    const err2 = "Choose the Workshop.txt inside a WindCraft vane pack, or enter its WV1 code.";
+    const err2 = "Choose Workshop.txt from Share to community or enter a WV1 code.";
     if (typeof text !== "string" || text.length > 32768 || text.includes("\0")) throw Error(err2);
     const lines = text.replace(/^\uFEFF/, "").split(/\r\n?|\n/);
     const matches = lines.filter((x) => /^\s*Vane code\b/i.test(x));
+    const finish = lines.filter((x) => /^Leaf veins[ \t]+(On|Off)$/.test(x));
+    if (finish.length > 1) throw Error(err2);
+    const veins = finish.length && finish[0].endsWith("On") ? { veins: true } : {};
+    const hand = /^WindCraft · ([\p{L}\p{N} _-]{1,52}) · Tail vane$/u.exec(lines[0]);
+    if (hand) {
+      if (matches.length || /WV1-/i.test(text) || !lines.includes("CUSTOM TAIL VANE") || !lines.includes("DESCRIPTION FOR WORKSHOP") || !lines.includes("BEFORE YOU SHARE") || !lines.includes(standardTags.join(", ")) || !/[\p{L}\p{N}]/u.test(hand[1])) throw Error(err2);
+      const details = lines.filter((line2) => /^Detail \d/.test(line2));
+      if (details.length > 4 || details.some((line2, i) => !line2.startsWith("Detail " + (i + 1) + "   #"))) throw Error(err2);
+      return { hand: true, name: hand[1].trim(), pieces: 1 + details.length, ...veins };
+    }
     if (!/^WindCraft · .+ vane$/i.test(lines[0]) || !lines.includes("DESCRIPTION FOR WORKSHOP") || matches.length !== 1) throw Error(err2);
     const line = /^Vane code[ \t]+(WV1-[A-Za-z0-9_-]+)[ \t]*$/i.exec(matches[0]);
     if (!line) throw Error(err2);
-    return decode(line[1]);
+    return { ...decode(line[1]), ...veins };
   }
   async function readPack(file) {
     if (!file || file.size > 32768 || !/\.txt$/i.test(file.name)) throw Error("Choose a small Workshop.txt file. Leave the CAD, image and 3MF for the Workshop upload fields.");
@@ -99,7 +109,7 @@ SOFTWARE.
   function plain(v) {
     return v.replace(/[\\*_~|[\]#\x60]/g, "\\$&");
   }
-  function makeDraft({ mode = "pack", code = "", name = "", about = "", notes = "", credit = "", mount = false } = {}) {
+  function makeDraft({ mode = "pack", code = "", name = "", about = "", notes = "", credit = "", mount = false, pieces = 1, veins = false } = {}) {
     if (!["pack", "hand"].includes(mode)) throw Error("Choose a vane source.");
     const d = mode === "pack" ? decode(code) : null;
     if (!d && !mount) throw Error("Check the two-key fitting before describing a hand-drawn vane as compatible.");
@@ -114,9 +124,13 @@ SOFTWARE.
     if (about.trim()) summary = detail.replace(/[.,!?\s]+$/, "") + ". Fits the two-key WindCraft mount.";
     if (summary.length > 160) summary = fallback;
     const desc = [plain(detail), "", "## Fit and assembly", "This vane fits the two-key yoke on the [WindCraft garden windmill](" + windcraft + "). Slide the narrow end into the yoke, line up both slots and refit the keys. Check that the head turns freely."];
-    if (d) desc.push("", "## Use this vane in WindCraft", "In WindCraft " + d.version + " or later, choose **My design → Mounting and fit → Tail → Community vanes → Paste a vane code**. Enter **" + d.code + "** and build. To print a spare, choose **Export plates → Parts → Tail vane only**.");
+    if (d) desc.push("", "## Use this vane in WindCraft", "In WindCraft " + (veins ? "2.6.0" : d.version) + " or later, choose **My design → Mounting and fit → Tail → Community vanes → Paste a vane code**. Enter **" + d.code + "**" + (veins ? ", turn on **Leaf veins**" : "") + " and build. To print a spare, choose **Export plates → Parts → Tail vane only**.");
     else desc.push("", "## Use this vane", "Use the attached SolidCraft design for this custom outline. A built-in vane code would give you a different shape.");
     desc.push("", "## Printing", "Start with PETG at 0.20 mm layers. Lay the broad face flat at 100% scale in millimetres. Inspect the first layer and any overhangs in your slicer before printing.");
+    if (veins) desc.push("Print the keyed vane with the raised leaf veins facing up. The veins add 0.6 mm above the flat face and print in the same colour.");
+    if (!d && Number.isInteger(pieces) && pieces > 1 && pieces <= 5) {
+      desc.push("Print all " + pieces + " pieces separately. Use the .sc as an alignment guide and bond the details to the matching faces. Keep the two key slots clear.");
+    }
     if (testing) desc.push("", "**Maker’s test notes** · " + plain(testing));
     desc.push("", "## Credits");
     if (maker) desc.push(plain(maker), "");
@@ -682,7 +696,7 @@ SOFTWARE.
   }
 
   // panel.html
-  var panel_default = '<div class="frame">\n<header>\n  <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="-20 -20 40 40" aria-hidden="true"><g fill="#ffc55e"><ellipse cy="-11" ry="8" rx="4"/><ellipse cy="11" ry="8" rx="4"/><ellipse cx="-11" rx="8" ry="4"/><ellipse cx="11" rx="8" ry="4"/><g transform="rotate(45)"><ellipse cy="-11" ry="8" rx="4"/><ellipse cy="11" ry="8" rx="4"/><ellipse cx="-11" rx="8" ry="4"/><ellipse cx="11" rx="8" ry="4"/></g></g><circle r="6" fill="#0c3331"/><circle r="4" fill="#fff"/></svg><strong>WindCraft</strong><span>Workshop</span></div>\n  <a id="browse" target="_blank" rel="noopener noreferrer">Browse vanes ↗</a>\n  <button id="close" type="button" class="quiet" aria-label="Close the draft helper" hidden>Close</button>\n</header>\n<div class="intro">\n  <h1>Share a tail vane</h1>\n  <p id="lead">Start with your vane pack or describe a hand-drawn design. You’ll review the post on Workshop.</p>\n</div>\n<main>\n<section class="source" aria-label="Your design">\n  <div class="switch" aria-label="Design source" role="group">\n    <button id="pack" type="button" aria-pressed="true">WindCraft vane</button>\n    <button id="hand" type="button" aria-pressed="false">Hand-drawn</button>\n  </div>\n  <div id="coded">\n    <input id="file" type="file" accept=".txt,.zip,text/plain,application/zip" hidden>\n    <button class="drop" id="drop" type="button"><span class="arr">↑</span><span><b>Choose a vane pack</b><small>or drop the ZIP or Workshop.txt here</small></span></button>\n    <p class="note" id="fileNote">Choose <b>Export plates → Parts → Workshop vane pack</b> in WindCraft. Only the vane code is used.</p>\n    <div class="row"><label for="code">Vane code</label><button id="example" type="button" class="link">Try Fart Tail</button></div>\n    <input id="code" maxlength="48" autocomplete="off" spellcheck="false" placeholder="Or paste a WV1 code">\n    <div class="identity" id="identity" hidden><img alt="" id="tile" width="72" height="72"><div><b id="model"></b><small id="meta"></small></div></div>\n  </div>\n  <div id="drawn" hidden>\n    <p class="note">For a custom outline or an edited WindCraft sketch, share the revised files. A preset code can’t reproduce your edits.</p>\n    <label class="check"><input id="mount" type="checkbox"><span>My vane keeps the 2.8 mm mounting end and both 2.9 × 4.9 mm slots, 17 mm apart centre to centre.</span></label>\n  </div>\n  <label for="design">Design name</label>\n  <input id="design" maxlength="52" placeholder="Garden Breeze" autocomplete="off">\n  <label for="about">What makes it yours? <small>Optional</small></label>\n  <textarea id="about" rows="2" maxlength="220" placeholder="A curling cloud inspired by a gust of wind"></textarea>\n  <label for="credit">Maker or remix credit <small>Optional</small></label>\n  <input id="credit" maxlength="70" placeholder="Maker or original creator" autocomplete="off">\n  <label for="notes">Print and fit notes <small>Optional</small></label>\n  <textarea id="notes" rows="2" maxlength="240" placeholder="What have you printed and tested?"></textarea>\n</section>\n<section class="result" aria-label="Draft preview">\n  <div class="result-title"><h2>Workshop draft</h2><span class="pill" id="state">Preview</span></div>\n  <div id="alert" role="status" aria-live="polite"></div>\n  <div id="empty">\n    <div id="lineup"><img alt="Acid Smiley"><img alt="Shamrock"><img alt="Fart Tail"></div>\n    <h3 id="emptyHeading">One fitting, many designs</h3>\n    <p>Pick a vane to preview its title, summary, credits, print notes and tags.</p>\n    <p class="hint">The <b>windcraft-vane</b> tag helps people find your model from the main WindCraft listing.</p>\n  </div>\n  <div id="draft" hidden>\n    <div id="outputs"></div>\n    <div class="footnote" id="checks">Add the editable <b>.sc</b>, flat <b>.3mf</b> and a <b>picture</b> yourself. Check the category, required SolidCraft version and licence. Only confirm the rights if they’re yours.</div>\n  </div>\n  <div class="actions">\n    <button id="fill" type="button" class="primary" hidden disabled>Fill Workshop draft</button>\n    <button id="undo" type="button" class="secondary" hidden>Undo fill</button>\n    <a id="open" class="primary" target="_blank" rel="noopener noreferrer">Open Workshop ↗</a>\n    <button id="download" type="button" class="secondary" disabled>Save draft</button>\n  </div>\n  <p id="localTip" class="note">Copy each field into <b>Upload a model</b>. For automatic filling, start on Workshop with the <a id="instructions" target="_blank" rel="noopener noreferrer">browser helper</a>.</p>\n</section>\n</main>\n<footer><span>Draft only · No automatic uploads or publishing</span><a id="mainlink" target="_blank" rel="noopener noreferrer">WindCraft on Workshop ↗</a></footer>\n</div>\n';
+  var panel_default = '<div class="frame">\n<header>\n  <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="-20 -20 40 40" aria-hidden="true"><g fill="#ffc55e"><ellipse cy="-11" ry="8" rx="4"/><ellipse cy="11" ry="8" rx="4"/><ellipse cx="-11" rx="8" ry="4"/><ellipse cx="11" rx="8" ry="4"/><g transform="rotate(45)"><ellipse cy="-11" ry="8" rx="4"/><ellipse cy="11" ry="8" rx="4"/><ellipse cx="-11" rx="8" ry="4"/><ellipse cx="11" rx="8" ry="4"/></g></g><circle r="6" fill="#0c3331"/><circle r="4" fill="#fff"/></svg><strong>WindCraft</strong><span>Workshop</span></div>\n  <a id="browse" target="_blank" rel="noopener noreferrer">Browse vanes ↗</a>\n  <button id="close" type="button" class="quiet" aria-label="Close the draft helper" hidden>Close</button>\n</header>\n<div class="intro">\n  <h1>Share a tail vane</h1>\n  <p id="lead">Start with your vane pack or describe a hand-drawn design. You’ll review the post on Workshop.</p>\n</div>\n<main>\n<section class="source" aria-label="Your design">\n  <div class="switch" aria-label="Design source" role="group">\n    <button id="pack" type="button" aria-pressed="true">WindCraft vane</button>\n    <button id="hand" type="button" aria-pressed="false">Hand-drawn</button>\n  </div>\n  <div id="coded">\n    <input id="file" type="file" accept=".txt,.zip,text/plain,application/zip" hidden>\n    <button class="drop" id="drop" type="button"><span class="arr">↑</span><span><b>Choose a vane pack</b><small>or drop the ZIP or Workshop.txt here</small></span></button>\n    <p class="note" id="fileNote">Choose <b>Model → Share to community</b> in WindCraft. This reads the code or your custom vane name and part count.</p>\n    <div class="row"><label for="code">Vane code</label><button id="example" type="button" class="link">Try Fart Tail</button></div>\n    <input id="code" maxlength="48" autocomplete="off" spellcheck="false" placeholder="Or paste a WV1 code">\n    <div class="identity" id="identity" hidden><img alt="" id="tile" width="72" height="72"><div><b id="model"></b><small id="meta"></small></div></div>\n  </div>\n  <div id="drawn" hidden>\n    <p class="note" id="customFile" hidden></p>\n    <p class="note">For a custom outline or an edited WindCraft sketch, share the revised files. A preset code can’t reproduce your edits.</p>\n    <label class="check"><input id="mount" type="checkbox"><span>My vane keeps the 2.8 mm mounting end and both 2.9 × 4.9 mm slots, 17 mm apart centre to centre.</span></label>\n  </div>\n  <label class="check"><input id="veins" type="checkbox"><span>My vane has raised leaf veins</span></label>\n  <label for="design">Design name</label>\n  <input id="design" maxlength="52" placeholder="Garden Breeze" autocomplete="off">\n  <label for="about">What makes it yours? <small>Optional</small></label>\n  <textarea id="about" rows="2" maxlength="220" placeholder="A curling cloud inspired by a gust of wind"></textarea>\n  <label for="credit">Maker or remix credit <small>Optional</small></label>\n  <input id="credit" maxlength="70" placeholder="Maker or original creator" autocomplete="off">\n  <label for="notes">Print and fit notes <small>Optional</small></label>\n  <textarea id="notes" rows="2" maxlength="240" placeholder="What have you printed and tested?"></textarea>\n</section>\n<section class="result" aria-label="Draft preview">\n  <div class="result-title"><h2>Workshop draft</h2><span class="pill" id="state">Preview</span></div>\n  <div id="alert" role="status" aria-live="polite"></div>\n  <div id="empty">\n    <div id="lineup"><img alt="Acid Smiley"><img alt="Shamrock"><img alt="Fart Tail"></div>\n    <h3 id="emptyHeading">One fitting, many designs</h3>\n    <p>Pick a vane to preview its title, summary, credits, print notes and tags.</p>\n    <p class="hint">The <b>windcraft-vane</b> tag helps people find your model from the main WindCraft listing.</p>\n  </div>\n  <div id="draft" hidden>\n    <div id="outputs"></div>\n    <div class="footnote" id="checks">Add the editable <b>.sc</b>, flat <b>.3mf</b> and a <b>picture</b> yourself. Check the category, required SolidCraft version and licence. Only confirm the rights if they’re yours.</div>\n  </div>\n  <div class="actions">\n    <button id="fill" type="button" class="primary" hidden disabled>Fill Workshop draft</button>\n    <button id="undo" type="button" class="secondary" hidden>Undo fill</button>\n    <a id="open" class="primary" target="_blank" rel="noopener noreferrer">Open Workshop ↗</a>\n    <button id="download" type="button" class="secondary" disabled>Save draft</button>\n  </div>\n  <p id="localTip" class="note"><b>Autofill the Workshop form</b> with the optional <a id="instructions" target="_blank" rel="noopener noreferrer">WindCraft browser extension</a>. Or copy these four fields into <b>Upload a model</b>. You attach the files and publish.</p>\n</section>\n</main>\n<footer><span>Draft only · No automatic uploads or publishing</span><a id="mainlink" target="_blank" rel="noopener noreferrer">WindCraft on Workshop ↗</a></footer>\n</div>\n';
 
   // style.css
   var style_default = ":host{all:initial;color-scheme:light}\n*{box-sizing:border-box}\n[hidden]{display:none!important}\n:root{color-scheme:light}\nbody{margin:0;background:#f4f4ec}\ndialog{border:none;border-radius:22px;padding:0;width:min(1100px,96vw);max-width:96vw;max-height:92dvh;background:#f3f4ed;box-shadow:0 12px 70px #081e2299;overscroll-behavior:contain}\ndialog::backdrop{background:#0928238a;backdrop-filter:blur(3px)}\n.frame,.bar{font:16px/1.48 'Segoe UI',system-ui,sans-serif;color:#153632;letter-spacing:normal;text-align:left;overflow-wrap:anywhere}\n.frame{max-width:1140px;margin:0 auto;padding:0 32px 28px}\n.frame h1,.frame h2,.frame h3,.frame p{margin:0}\n.frame h1,.frame h2,.frame h3,.frame b,.frame strong{font-weight:690}\n.frame h1{font-size:clamp(34px,4.7vw,54px);line-height:1.04;letter-spacing:-.043em}\n.frame h2{font-size:24px;letter-spacing:-.022em}\n.frame h3{font-size:21px;letter-spacing:-.02em}\n.bar{margin:10px 0 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}\n.frame a,.frame button,.bar button{font:inherit;font-size:15px;cursor:pointer;font-weight:650;line-height:1.35;color:#146357;text-underline-offset:3px}\n.frame button,.bar button,.frame .primary,.frame .secondary{appearance:none;display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:42px;border:1px solid transparent;border-radius:11px;padding:10px 16px;text-decoration:none;background:transparent}\n.frame button:disabled{opacity:.5;cursor:default}\n.frame :focus-visible,.bar :focus-visible{outline:3px solid #2690a6;outline-offset:3px}\n.frame .primary,.bar button{background:#11594f;color:white}\n.frame .primary:hover:not(:disabled),.bar button:hover{background:#0b433b}\n.frame .secondary{color:#134e44;background:#fff;border-color:#acc8bc}\n.frame .secondary:hover:not(:disabled){background:#ecf6f1}\n.frame header,.frame footer,.frame .brand,.frame .result-title,.frame .row,.frame .actions{display:flex;gap:12px;align-items:center;justify-content:space-between}\n.frame header{background:#0c3534;color:white;padding:15px 32px;margin:0 -32px}\n.frame .brand{justify-content:flex-start;gap:9px}\n.frame header strong{font-size:22px;letter-spacing:-.03em}\n.frame header .brand span{margin-left:8px;padding-left:16px;border-left:1px solid #85a4a1;font-size:15px;color:#c9e6d9}\n.frame header a{margin-left:auto;color:#f5fff6}\n.frame header .quiet{color:white;border-color:#688585;min-height:35px;padding:5px 13px}\n.frame .intro{padding:30px 0 25px}\n.frame .intro p{margin-top:11px;color:#44625d}\n.frame main{display:grid;grid-template-columns: minmax(0, .88fr) minmax(0,1.12fr);gap:22px;align-items:start}\n.frame section{background:white;border:1px solid #d5dfd9;border-radius:20px;padding:24px;min-width:0;box-shadow:0 2px 6px #0e312c05}\n.frame .switch{display:flex;background:#f0f3f0;padding:4px;gap:2px;border-radius:14px}\n.frame .switch button{flex:1;padding:8px;min-height:39px;font-size:15px;border-radius:10px;color:#46605c}\n.frame .switch button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #0d302419;color:#0d5247}\n.frame label,.frame .fieldTitle{display:flex;align-items:baseline;justify-content:space-between;margin:17px 0 6px;font-weight:650;font-size:15px;gap:7px;flex-wrap:wrap}\n.frame small,.frame .note,.frame footer{font-size:14px;color:#536d66;line-height:1.44}\n.frame small{font-weight:400;display:block}\n.frame input:not([type=checkbox]),.frame textarea{font:inherit;width:100%;display:block;border:1px solid #b8c8be;border-radius:10px;background:#fff;color:#14332e;padding:10px 12px;line-height:1.34;resize:vertical}\n.frame input::placeholder,.frame textarea::placeholder{color:#63776f;font-size:15px}\n.frame #code{font:600 16px/1.35 Consolas,monospace;text-transform:uppercase}\n.frame #code::placeholder{text-transform:none;font-family:'Segoe UI',sans-serif;font-weight:400}\n.frame .note{margin:10px 0 0}\n.frame .check{align-items:flex-start;flex-wrap:nowrap;font-weight:420}\n.frame .check input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:#11594f}\n.frame .drop{border:1.5px dashed #5d8a79;margin-top:18px;background:#f5fbf7;border-radius:12px;padding:16px;width:100%;text-align:left;gap:14px;min-height:86px}\n.frame .drop .arr{background:#e2eee6;color:#195447;font-size:23px;border-radius:50%;width:40px;height:40px;line-height:39px;text-align:center;flex:none}\n.frame .drop .arr+span b{font-size:16px}\n.frame .drop:hover,.frame .drop.over{border-color:#155f50;background:#e6f4ea}\n.frame .link{min-height:20px;padding:0;text-decoration:underline;font-size:14px}\n.frame .identity{margin-top:9px;display:flex;align-items:center;gap:14px;background:#f5f6ef;border-radius:12px;overflow:hidden;padding-right:10px}\n.frame .identity img{display:block;object-fit:contain}\n.frame .result-title{margin-bottom:14px}\n.frame .pill{background:#e6f3eb;color:#125143;border-radius:20px;font-size:13px;font-weight:650;padding:5px 11px;text-align:center}\n.frame #empty{padding:12px 0 18px}\n.frame #lineup{display:flex;align-items:center;margin:0 0 18px;border-radius:14px;overflow:hidden;background:#162c37;padding:10px 6px}\n.frame #empty img{display:block;width:33.333%;height:auto}\n.frame #empty p{color:#4d6862;margin:8px 0 0}\n.frame .hint{font-size:15px;background:#f8f6e8;border-radius:12px;padding:14px}\n.frame .fieldTitle{font-size:14px;margin:14px 0 0;color:#44645c}\n.frame .fieldTitle button{padding:2px 7px;min-height:30px;font-size:14px;color:#0f6657}\n.frame .fieldTitle button:hover{background:#dff0e8}\n.frame #format{margin-left:auto;text-decoration:underline;text-underline-offset:3px}\n.frame .row label,.frame .row button{margin:16px 0 6px}\n.frame #view-description h4{margin:12px 0 3px;color:#0f5147;font-size:16px;line-height:1.3}\n.frame #view-description p+p{margin-top:8px}\n.frame #view-description a,.frame .note a{font-size:inherit}\n.frame #view-description{scrollbar-gutter:stable}\n.frame .expand{margin:0 0 3px;padding:2px 6px;min-height:26px;font-size:14px;text-decoration:underline;text-underline-offset:3px}\n.frame #view-description.full{max-height:none}\n.frame .copy{margin:2px 0 10px;padding-bottom:12px;border-bottom:1px solid #dfe7df;white-space:pre-wrap;user-select:text;font-size:16px;word-break:normal}\n.frame #view-name{font-weight:680;letter-spacing:-.02em;font-size:21px;line-height:1.25}\n.frame #view-description{font-size:14px;background:#f4f7f4;padding:12px;border-radius:9px;max-height:224px;overflow-y:auto;scrollbar-color:#9bb2ab transparent}\n.frame #view-tags{font-size:15px;color:#0f5a51}\n.frame .actions{justify-content:flex-start;flex-wrap:wrap;gap:9px;margin-top:20px}\n.frame .footnote{font-size:14px;line-height:1.5;color:#465b58;margin-top:16px}\n.frame #alert:not(:empty){border-radius:10px;color:#174e3f;background:#e6f3eb;margin:8px 0;padding:11px 14px;font-size:15px}\n.frame #alert.error:not(:empty){background:#fff1df;color:#843c19}\n.frame footer{margin-top:21px;flex-wrap:wrap}\n@media(min-width:861px){dialog .frame .intro{padding:20px 0 14px}dialog .frame h1{font-size:34px}}\n@media(max-width:860px){.frame main{grid-template-columns:1fr}.frame{max-width:680px;padding:0 18px 24px}.frame header{margin:0 -18px;padding:13px 18px}.frame .brand span,.frame header .brand span{display:none}.frame .intro{padding:23px 0 16px}.frame section{padding:18px}.frame .drop{min-height:62px;padding:12px}.frame .switch button{font-size:14px}.frame .brand svg{width:29px;height:29px}.frame header strong{font-size:20px}.frame header a{font-size:14px}.frame .intro p{font-size:15px}.frame .actions>*{flex:1 1 152px}}\n@media(max-width:460px){.frame section{padding:14px}.frame .switch button{padding:5px}.frame header:has(button:not([hidden])) a{display:none}.frame header{gap:7px}.frame .intro h1{font-size:32px}.frame main{gap:14px}.frame .actions>*{flex:1 1 100%}}\n";
@@ -724,11 +738,12 @@ SOFTWARE.
     const get = (id) => root.querySelector("#" + id);
     const controls2 = local ? null : writer(document);
     let mode = "pack", current = null, example = false, reading = 0, issue = "", touched = false;
+    let customFile = null;
     const fileHelp = get("fileNote").textContent;
     get("browse").href = browse;
     get("mainlink").href = windcraft;
     get("open").href = publish;
-    get("instructions").href = "https://github.com/postmanpat-303/windcraft-plugin/blob/main/docs/SHARING.md";
+    get("instructions").href = "https://github.com/postmanpat-303/windcraft-plugin/blob/main/docs/SHARING.md#optional-browser-helper";
     [...get("lineup").children].forEach((el, i) => el.src = art_default[["SMILEY", "SHAMROCK", "FART"][i]]);
     for (const id of ["fill", "close"]) get(id).hidden = local;
     for (const id of ["open", "localTip", "download"]) get(id).hidden = !local;
@@ -826,12 +841,12 @@ SOFTWARE.
         if (data) {
           get("identity").hidden = false;
           get("model").textContent = data.name;
-          get("meta").textContent = "WindCraft " + data.version + " or later";
+          get("meta").textContent = "WindCraft " + (get("veins").checked ? "2.6.0" : data.version) + " or later";
           get("tile").src = art_default[data.art];
           get("tile").alt = data.original ? data.name : data.art.toLowerCase() + " template";
           get("design").placeholder = data.name;
         }
-        current = makeDraft({ mode, code, name: get("design").value, about: get("about").value, credit: get("credit").value, notes: get("notes").value, mount: get("mount").checked });
+        current = makeDraft({ mode, code, name: get("design").value, about: get("about").value, credit: get("credit").value, notes: get("notes").value, mount: get("mount").checked, pieces: customFile?.pieces, veins: get("veins").checked });
       } catch (e) {
         if (force || manual || code.length > 3) status(e.message, true);
         return;
@@ -847,9 +862,15 @@ SOFTWARE.
     }
     function choose(next) {
       reading++;
+      if (customFile) {
+        if (get("design").value === customFile.name) get("design").value = "";
+        customFile = null;
+        get("customFile").hidden = true;
+      }
       issue = "";
       touched = false;
       mode = next;
+      get("veins").checked = false;
       for (const id of ["pack", "hand"]) get(id).setAttribute("aria-pressed", String(id === mode));
       get("drawn").hidden = mode !== "hand";
       get("coded").hidden = mode !== "pack";
@@ -861,7 +882,7 @@ SOFTWARE.
     }
     get("pack").onclick = () => choose("pack");
     get("hand").onclick = () => choose("hand");
-    for (const id of ["code", "design", "about", "credit", "notes", "mount"]) {
+    for (const id of ["code", "design", "about", "credit", "notes", "mount", "veins"]) {
       get(id).addEventListener("input", () => {
         if (id === "code") {
           reading++;
@@ -878,6 +899,7 @@ SOFTWARE.
       reading++;
       issue = "";
       example = true;
+      get("veins").checked = false;
       get("fileNote").textContent = fileHelp;
       get("code").value = "WV1-FART";
       refresh();
@@ -886,6 +908,7 @@ SOFTWARE.
     async function load(files) {
       const stamp = ++reading;
       get("code").value = "";
+      get("veins").checked = false;
       issue = "";
       example = false;
       refresh();
@@ -894,6 +917,18 @@ SOFTWARE.
         if (f.length !== 1) throw Error("Choose one vane pack ZIP or one Workshop.txt.");
         const data = await readChoice(f[0]);
         if (stamp !== reading) return;
+        if (data.hand) {
+          choose("hand");
+          get("veins").checked = !!data.veins;
+          customFile = data;
+          if (!get("design").value.trim()) get("design").value = data.name;
+          const info = get("customFile");
+          info.hidden = false;
+          info.textContent = data.name + " · " + data.pieces + (data.pieces === 1 ? " piece" : " pieces") + ". Check the mount below. Review the name and any notes you previously entered.";
+          refresh(true);
+          return;
+        }
+        get("veins").checked = !!data.veins;
         get("code").value = data.code;
       } catch (e) {
         if (stamp !== reading) return;
