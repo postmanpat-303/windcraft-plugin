@@ -2,6 +2,17 @@
 
 WindCraft started with a question. Could someone choose two different flowers, print them flat and watch a third pattern appear as they turn? Thank you to the makers who shared their work and the people who taught us how to look at wind and motion.
 
+![Four makers and four research teams, with WindCraft examples and diagrams of drag, spacing, loops and moiré patterns](gallery/inspiration.png)
+
+## See the original illustrations
+
+| What to look for | Reference |
+| --- | --- |
+| The drag on a plate, a sphere and a streamlined body | [NASA Glenn’s shape comparison](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/shape-effects-on-drag/) |
+| The layout of a two-rotor experiment | [Hollands, He and Gan · Figure 1](https://link.springer.com/article/10.1007/s12650-020-00643-0#Fig1) |
+| The two ends of a blade joining into a loop | [MIT Lincoln Laboratory’s toroidal propeller](https://www.ll.mit.edu/partner-us/available-technologies/toroidal-propeller-0) |
+| A moving pattern appearing between two sets of spokes | [Boston University’s Project LITE demonstrations](https://www.bu.edu/lite/lite1/moire/index.html) |
+
 ## The makers behind the ideas
 
 **BamBam Design** brought the original inspiration together in the [Windmill collection](https://makerworld.com/en/collections/1329083-windmill). Four designs in particular shaped the questions we explored.
@@ -13,7 +24,7 @@ WindCraft started with a question. Could someone choose two different flowers, p
 
 **HenryTheMaker** shared [9 Blade Fan Blades](https://makerworld.com/en/models/627135-9-blade-fan-blades). The nine blades suggested the front rotor count for WindCraft’s **Fan duet**. Try pairing it with the eleven-blade rear rotor and watching the gaps.
 
-**LCC** shared a [mountable toroidal garden spinner](https://makerworld.com/en/models/531413-toroidal-garden-spinner-with-bearings-mountable). Its swivelling mount drew our attention to how a spinner can turn to face a changing breeze.
+**LCC** shared a [mountable toroidal garden spinner](https://makerworld.com/en/models/531413-toroidal-garden-spinner-with-bearings-mountable). Its bearing and post options prompted us to consider how a spinner mounts and turns to face a changing breeze.
 
 **Brent Peterson** shared [Toroidal Propeller Lab](https://makerworld.com/en/models/1033053-toroidal-propeller-lab-customizable-rings). The adjustable rings encouraged us to look at how loop shape and blade pitch work together.
 
@@ -22,7 +33,7 @@ WindCraft started with a question. Could someone choose two different flowers, p
 Thank you to **Tom Benson** and the [NASA Glenn Research Center team behind the *Beginner’s Guide to Aeronautics*](https://www.grc.nasa.gov/WWW/K-12/airplane/credit.html). Two lessons helped us make early estimates of the forces on WindCraft’s blades and tail.
 
 - [The drag equation](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-equation/) explains why a gust matters. For the same air density, area and drag coefficient, doubling the relative air speed gives four times the drag.
-- [Shape effects on drag](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/shape-effects-on-drag-2/) compares objects facing the airflow. We used NASA’s flat plate as a reference. A curved, moving petal encounters a different airflow, so the load on a real print still needs to be measured.
+- [Shape effects on drag](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/shape-effects-on-drag/) compares objects facing the airflow. We used NASA’s flat plate as a reference. A curved, moving petal encounters a different airflow, so the load on a real print still needs to be measured.
 
 **James H. Dittmar** at NASA Lewis Research Center studied [how spacing affects the interaction noise of counter-rotating propellers](https://ntrs.nasa.gov/citations/19870018963). His work helped us ask how the air behind one rotor reaches the next. The study involved aircraft propellers at cruise speeds. WindCraft’s garden rotors need their own tests.
 

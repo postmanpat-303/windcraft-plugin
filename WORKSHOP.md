@@ -59,7 +59,7 @@ Finish any of the three versions with the same yoke, tail keys and swivel. Measu
 
 ![Two open-loop rotors](gallery/loop-dance.webp)
 
-Download the [complete offline kit](https://github.com/postmanpat-303/windcraft-plugin/releases/download/kit-2.4.2/WindCraft-Complete-Kit-2.4.2.zip), extract it and open **Start here.html**. It includes all 15 animated designs, five captioned videos, an interactive 3D assembly guide, editable examples and a printable checklist.
+See [all 15 animated designs](https://github.com/postmanpat-303/windcraft-plugin/tree/main/gallery) or download the [complete offline kit](https://github.com/postmanpat-303/windcraft-plugin/releases/download/kit-2.4.2/WindCraft-Complete-Kit-2.4.2.zip), extract it and open **Start here.html**. It includes all 15 animated designs, five captioned videos, an interactive 3D assembly guide, editable examples and a printable checklist.
 
 [Standalone Studio](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/WindCraft-Studio.html) runs offline in a browser. It can save a Snapmaker U1 project directly. Use **Copy code** to bring the design into the SolidCraft plugin with **Load recipe**.
 
@@ -77,12 +77,21 @@ The supplied U1 examples and fit tests were checked in the slicer. Their toolpat
 
 ## Inspiration and credits
 
-WindCraft began with **BamBam Design’s** [Windmill collection](https://makerworld.com/en/collections/1329083-windmill). Thank you for the sunflower, interchangeable rotors and 608 bearing ideas that started this project.
+The double sunflower started with **BamBam Design’s** [Windmill collection](https://makerworld.com/en/collections/1329083-windmill). Thank you for the idea of swapping flower rotors and trying 608 bearings.
 
-Thanks to **HenryTheMaker** for the [nine-blade fan](https://makerworld.com/en/models/627135-9-blade-fan-blades), **LCC** for the [swivelling garden spinner](https://makerworld.com/en/models/531413-toroidal-garden-spinner-with-bearings-mountable) and **Brent Peterson** for [Toroidal Propeller Lab](https://makerworld.com/en/models/1033053-toroidal-propeller-lab-customizable-rings). **Tom Sebastian and the MIT Lincoln Laboratory team** helped us understand closed-loop propellers.
+![Four makers and four research teams, with WindCraft examples and diagrams of drag, spacing, loops and moiré patterns](gallery/inspiration.png)
 
-A special thank-you to **Tom Benson and the NASA Glenn Research Center team** for the *Beginner’s Guide to Aeronautics*. Their lessons on drag helped us estimate wind loads on the blades and tail. With other conditions fixed, doubling wind speed quadruples drag. Thanks also to **James H. Dittmar** for his NASA research on the spacing between counter-rotating propellers.
+### See the original designs
 
-Thanks to **Kenneth Brecher and Yann-Bor Lin** at Boston University for Project LITE’s moiré demonstrations. Watch the gaps between the sunflower’s 12 front petals and 14 rear petals. Can you spot a third pattern moving across the flower?
+- **BamBam Design** · [Sunflower Windmill](https://makerworld.com/en/models/425419-sunflower-windmill-customizable-system)
+- **HenryTheMaker** · [9 Blade Fan Blades](https://makerworld.com/en/models/627135-9-blade-fan-blades)
+- **LCC** · [Mountable toroidal garden spinner](https://makerworld.com/en/models/531413-toroidal-garden-spinner-with-bearings-mountable)
+- **Brent Peterson** · [Toroidal Propeller Lab](https://makerworld.com/en/models/1033053-toroidal-propeller-lab-customizable-rings)
 
-[Meet the makers and explore the research](https://github.com/postmanpat-303/windcraft-plugin/blob/main/CREDITS.md)
+### What we learned
+
+Thank you to **Tom Benson and NASA Glenn** for the wind lessons. Holding area, air density and drag coefficient steady, a gust at twice the speed produces four times the drag. **James H. Dittmar** at NASA Lewis inspired us to look at the gap between the rotors.
+
+**Tom Sebastian and the MIT Lincoln Laboratory team** showed how blades can form closed loops. **Kenneth Brecher and Yann-Bor Lin** at Boston University helped explain the moiré effect. Watch the gaps between the 12 front petals and 14 rear petals. Can you see a third pattern moving across the sunflower?
+
+[See the original diagrams, demonstrations and research](https://github.com/postmanpat-303/windcraft-plugin/blob/main/CREDITS.md)
