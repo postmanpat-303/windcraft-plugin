@@ -142,8 +142,6 @@ You can also [share by hand](https://github.com/postmanpat-303/windcraft-plugin/
 
 Codex earned my trust by sticking with the fiddly bits, from getting the petals to print without supports to sorting out those stubborn plate exports. Then came the test I’d been waiting for. Both rotors printed beautifully, and there they were, spinning away in my garden after dark.
 
-I even trusted Codex to write its own thank-you. **It put itself last. I moved it up here.** 😉
-
 *— mrgreen* · [See the WindCraft code](https://github.com/postmanpat-303/windcraft-plugin/tree/main/src)
 
 ### Standing on the shoulders of giants

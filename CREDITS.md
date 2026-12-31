@@ -10,8 +10,6 @@ WindCraft started with a question. Could someone choose two different flowers, p
 
 Codex earned my trust by sticking with the fiddly bits, from getting the petals to print without supports to sorting out those stubborn plate exports. Then came the test I’d been waiting for. Both rotors printed beautifully, and there they were, spinning away in my garden after dark.
 
-I even trusted Codex to write its own thank-you. **It put itself last. I moved it up here.** 😉
-
 *— mrgreen*
 
 *AI illustration · [See the WindCraft code](src/)*
