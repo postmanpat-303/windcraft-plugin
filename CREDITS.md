@@ -4,8 +4,6 @@ WindCraft started with a question. Could someone choose two different flowers, p
 
 [**Open all eight project cards**](https://postmanpat-303.github.io/windcraft-plugin/credits/). Choose any card to see the original work on its creator’s site.
 
-[![BamBam Design’s sunflower, HenryTheMaker’s motor fan, LCC’s hanging spinner, Brent Peterson’s stack of rings and four research projects](gallery/inspiration.png)](https://postmanpat-303.github.io/windcraft-plugin/credits/)
-
 *WindCraft drew these illustrations to show the projects and experiments named on the cards. The linked pages contain the original photos, diagrams and demonstrations.*
 
 ## See the original illustrations
@@ -19,6 +17,8 @@ WindCraft started with a question. Could someone choose two different flowers, p
 
 ## The makers behind the ideas
 
+[![BamBam Design’s Sunflower Windmill and HenryTheMaker’s miniature motor fan](gallery/credits-makers.png)](https://postmanpat-303.github.io/windcraft-plugin/credits/)
+
 [**BamBam Design**](https://makerworld.com/en/@BamBamDesign) brought the original inspiration together in the [Windmill collection](https://makerworld.com/en/collections/1329083-windmill). Four designs in particular shaped the questions we explored.
 
 - [Sunflower Windmill](https://makerworld.com/en/models/425419-sunflower-windmill-customizable-system) inspired the idea of mixing and matching flower rotors.
@@ -28,11 +28,15 @@ WindCraft started with a question. Could someone choose two different flowers, p
 
 [**HenryTheMaker**](https://makerworld.com/en/@henry140) designed [9-blade fan blades](https://makerworld.com/en/models/627135-9-blade-fan-blades) for a miniature electric motor. The original shows the curved rotor beside the motor. That blade count inspired the front rotor of **Fan duet**.
 
+[![LCC’s hanging garden spinner and Brent Peterson’s adjustable ring propellers](gallery/credits-loops.png)](https://postmanpat-303.github.io/windcraft-plugin/credits/)
+
 [**LCC**](https://makerworld.com/en/@LumleyCustom) designed a [Toroidal Garden Spinner](https://makerworld.com/en/models/531413-toroidal-garden-spinner-with-bearings-mountable) with four 608RS bearings. It stands on a post or hangs beneath a beam. The swivel lets it face the wind.
 
 [**Brent Peterson**](https://makerworld.com/en/@BrentPeterson) made [Toroidal Propeller Lab](https://makerworld.com/en/models/1033053-toroidal-propeller-lab-customizable-rings), an OpenSCAD tool for adjusting blade count, pitch and diameter. His stack of colourful loop propellers shows the range of sizes.
 
 ## What NASA taught us about wind
+
+[![NASA Glenn’s shape comparison and the F7–A7 wind tunnel study at NASA Lewis](gallery/credits-wind.png)](https://postmanpat-303.github.io/windcraft-plugin/credits/#science)
 
 Thank you to **Tom Benson** and the [NASA Glenn Research Center team behind the *Beginner’s Guide to Aeronautics*](https://www.grc.nasa.gov/WWW/K-12/airplane/credit.html). Two lessons helped us make early estimates of the forces on WindCraft’s blades and tail.
 
@@ -48,6 +52,8 @@ Thank you to **Tom Benson** and the [NASA Glenn Research Center team behind the 
 **N. O. Jensen** described [a simple model of the wake behind a wind turbine](https://backend.orbit.dtu.dk/ws/files/55857682/ris_m_2411.pdf). **Yulong Ma, Cristina L. Archer and Ahmadreza Vasel-Be-Hagh** explain [how the model applies to wind farms](https://wes.copernicus.org/articles/7/2407/2022/wes-7-2407-2022.html). We borrowed the idea of a spreading wake to try different airflow scenarios. The results are exploratory at the scale of a printed sunflower.
 
 ## Loops and optical illusions
+
+[![MIT Lincoln Laboratory’s loop propellers and Boston University’s Project LITE](gallery/credits-optics.png)](https://postmanpat-303.github.io/windcraft-plugin/credits/#science)
 
 **Tom Sebastian and the MIT Lincoln Laboratory team** explain how a [toroidal propeller](https://www.ll.mit.edu/partner-us/available-technologies/toroidal-propeller-0) joins blades into closed loops. Their work on powered drones helped us understand the geometry. We make no claims about noise or efficiency for a wind-driven print.
 

@@ -230,9 +230,9 @@
     <button id="export" class="full"><i data-icon="download"></i>Separate STLs &amp; plates</button>
     <hr>
     <div class="row"><h2>SolidCraft</h2><button id="copy" class="light"><i data-icon="copy"></i>Copy code</button></div>
-    <p class="sub" id="recipeHint">In SolidCraft, open Model → WindCraft. Set Start with to Load recipe, then paste this code into Recipe.</p>
-    <p class="sub" id="colourRecipe" hidden></p>
-    <input id="recipe" readonly aria-label="WindCraft recipe for SolidCraft">
+    <p class="sub" id="recipeHint">In SolidCraft, open Model → WindCraft. Set Start with to Load recipe. Paste the code into Recipe and choose Build or update.</p>
+    <p class="sub" id="colourRecipe" hidden>This code includes your custom rotor colours. It requires WindCraft 2.7.0+ in SolidCraft.</p>
+    <input id="recipe" readonly aria-label="WindCraft recipe for SolidCraft" aria-describedby="recipeHint">
   </aside>
 </div>
 <dialog id="modal"><div class="row"><h1 id="modalTitle"></h1><button class="bare" id="close" aria-label="Close"><i data-icon="close"></i></button></div><div id="dialogBody"></div></dialog>

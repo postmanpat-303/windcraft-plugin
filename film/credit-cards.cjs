@@ -1,11 +1,13 @@
 // From the repository root, set NODE_PATH to lab/node_modules, then run node film/credit-cards.cjs.
-// Builds an accessible reference page plus a single static board for Workshop.
+// Builds the linked reference page and four illustrated pairs for Workshop.
+// Set CREDIT_PREVIEW to place the HTML and size checks in a separate review folder.
 const fs=require('node:fs'),path=require('node:path');
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const art=require('./reference-art.cjs');
 const gallery=path.resolve(__dirname,'../gallery');
-const output=path.resolve(__dirname,'../dist');
+const preview=process.env.CREDIT_PREVIEW;
+const output=preview?path.resolve(preview):path.resolve(__dirname,'../dist');
 const mw='https://makerworld.com/en/models/';
 const makers=[
  ['BD','BamBam Design','Sunflower Windmill','Two rows of open petals','sunflower','#FFC85E','#382516',mw+'425419-sunflower-windmill-customizable-system'],
@@ -40,9 +42,86 @@ const html='<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta nam
  '<header class="lab"><h1>The science behind the spin</h1><p>Wind, motion and optical illusions</p></header>'+
  '<div class="grid" id="science">'+articles.map(x=>card(x,true)).join('')+'</div>'+
  '<footer>Illustrations by WindCraft. Each shows the credited project or experiment.<span class="online"> See the <a href="https://github.com/postmanpat-303/windcraft-plugin/blob/main/CREDITS.md">full credits and research notes</a>.</span></footer></main></body></html>';
+// Workshop caps the height of an image at 512 px. Each 2:1 spread has two
+// full-width pictures with the credit and project name directly beneath them.
+const pairs=[
+ ['makers',makers.slice(0,2)],['loops',makers.slice(2)],
+ ['wind',articles.slice(0,2)],['optics',articles.slice(2)]
+];
+const spread={width:980,height:490};
+function panel(entry){
+ const [tag,who,what,,img,accent,dark]=entry;
+ const lab=articles.includes(entry);
+ return `<figure>
+  ${lab?`<header style="background:${accent};color:${dark}">${tag}</header>`:''}
+  ${art[img]()}
+  <figcaption><strong>${escape(who)}</strong><span>${escape(what)}</span></figcaption>
+ </figure>`;
+}
+const pairStyle=`
+ *{margin:0;box-sizing:border-box}
+ main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:16px;gap:18px;
+      font:600 40px/46px "Segoe UI",sans-serif;letter-spacing:-1px;text-align:center;
+      background:#e6eee9;color:#103936}
+ figure{border-radius:18px;overflow:hidden;background:#fffefa;box-shadow:0 2px 6px #113f3814}
+ svg{width:100%;display:block}
+ header+svg{height:286px}
+ header{font-size:41px;font-weight:700;line-height:59px}
+ figcaption{height:113px;display:grid;align-content:center;row-gap:2px;white-space:nowrap;padding:0 11px 5px}
+ strong{font-size:52px;font-weight:700;line-height:56px;letter-spacing:-1.35px}
+ header~figcaption strong{font-size:43px;letter-spacing:-1px}
+ span{color:#285653}`;
+async function renderPairs(browser,errors){
+ const page=await browser.newPage({viewport:spread,deviceScaleFactor:2,offline:true});
+ page.on('pageerror',e=>errors.push(String(e)));
+ await page.route(/^https?:/,r=>r.abort());
+ const files=[];
+ for(const [id,entries] of pairs){
+  await page.setContent('<!doctype html><meta charset="UTF-8"><style>'+pairStyle+'</style><main>'+entries.map(panel).join('')+'</main>');
+  const info=await page.evaluate(async()=>{
+   await document.fonts.ready;
+   // Extend just the backdrop of each square research diagram to the edges
+   // of the frame. The shapes and their dimensions stay unchanged.
+   for(const svg of document.querySelectorAll('header+svg')){
+    const box=svg.viewBox.baseVal;
+    const width=box.height*svg.clientWidth/svg.clientHeight;
+    box.x=(box.width-width)/2;box.width=width;
+    const bg=svg.querySelector(':scope > rect');
+    bg.setAttribute('x',box.x);bg.setAttribute('width',width);
+   }
+   const overflow=[...document.querySelectorAll('figure,header,figcaption,strong,span')]
+    .filter(el=>el.clientWidth<el.scrollWidth||(el.matches('figure,header,figcaption')&&el.clientHeight<el.scrollHeight))
+    .map(el=>[el.innerText,el.clientWidth,el.scrollWidth,el.clientHeight,el.scrollHeight]);
+   const {width,height}=document.querySelector('main').getBoundingClientRect();
+   return {width,height,overflow,
+    art:[...document.querySelectorAll('svg[aria-label]')].map(el=>el.getBoundingClientRect().height)};
+  });
+  assert.deepEqual(info.overflow,[]);assert.equal(info.width,spread.width);assert.equal(info.height,spread.height);
+  assert.equal(info.art.length,2);assert(info.art.every(h=>h>=285));
+  const filename=path.join(gallery,'credits-'+id+'.png');
+  files.push(await page.screenshot({path:filename}));
+  console.log(filename,info.art,'CSS px of artwork at 980 px wide.');
+ }
+ await page.close();
+ if(!preview)return;
+ // Review the actual raster files downscaled by the browser, including on mobile.
+ const review=await browser.newPage({offline:true});
+ review.on('pageerror',e=>errors.push(String(e)));
+ await review.setContent('<!doctype html><style>*{margin:0}img{display:block;width:100%;max-height:512px;object-fit:contain}</style>'+
+  files.map(png=>'<img src="data:image/png;base64,'+png.toString('base64')+'">').join(''));
+ await review.evaluate(()=>Promise.all([...document.images].map(img=>img.decode())));
+ for(const width of [980,748,350]){
+  await review.setViewportSize({width,height:width/2});
+  const sizes=await review.evaluate(()=>[...document.images].map(img=>[img.width,img.height]));
+  assert.deepEqual(sizes,files.map(()=>[width,width/2]));
+  await review.screenshot({path:path.join(output,'pairs-'+width+'.png'),fullPage:true});
+ }
+ await review.close();
+}
 (async()=>{
  const browser=await chromium.launch({channel:'msedge',headless:true,args:['--disable-background-networking','--disable-sync']});
  try{
+  fs.mkdirSync(output,{recursive:true});
   const pg=await browser.newPage({viewport:{width:1560,height:940},offline:true});
   const errors=[];pg.on('pageerror',e=>errors.push(String(e)));
   await pg.route(/^https?:/,r=>r.abort());await pg.setContent(html);
@@ -58,12 +137,12 @@ const html='<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta nam
     return {width:document.body.scrollWidth,height:document.body.scrollHeight,overflow:[...document.querySelectorAll('h2,h3,p,.topline,.visual')].filter(el=>el.clientWidth+1<el.scrollWidth).map(el=>el.innerText),figures:document.querySelectorAll('a.card svg[aria-label]').length};
    });
    assert.equal(info.width,w);assert.equal(info.figures,8);assert.deepEqual(info.overflow,[]);
-   if(w===1560)await pg.locator('main').screenshot({path:path.join(gallery,'inspiration.png')});
-   if(process.env.CREDIT_PREVIEW&&[1200,390].includes(w))await pg.screenshot({path:path.resolve(process.env.CREDIT_PREVIEW,'credits-'+w+'.png'),fullPage:true});
+   if(preview&&[1200,390].includes(w))await pg.screenshot({path:path.join(output,'credits-'+w+'.png'),fullPage:true});
    console.log(w,info.height,'All eight original project links and captions fit.');
   }
+  await pg.close();
+  await renderPairs(browser,errors);
   assert.deepEqual(errors,[]);
-  fs.mkdirSync(output,{recursive:true});
   fs.writeFileSync(path.join(output,'WindCraft Credits.html'),html);
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});

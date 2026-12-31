@@ -3,10 +3,10 @@
   "id": "windcraft",
   "name": "WindCraft",
   "kind": "plugin",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "licence": "MIT",
   "min_app_version": "0.78.0",
-  "summary": "Design printable windmills with one or two rotors. Add leaf veins, export a hand-drawn tail and prepare a Workshop post.",
+  "summary": "Design printable windmills with one or two rotors. Bring custom colours from Studio, share tail vanes and export plates.",
   "description": "WORKSHOP.md",
   "category": "generators",
   "tags": [
@@ -32,7 +32,7 @@
   ],
   "files": [
     {
-      "asset": "windcraft-2.6.0.zip",
+      "asset": "windcraft-2.7.0.zip",
       "role": "package"
     },
     {
@@ -84,15 +84,7 @@
       "role": "image"
     },
     {
-      "path": "gallery/slow-wave.webp",
-      "role": "image"
-    },
-    {
       "path": "gallery/ember-web.webp",
-      "role": "image"
-    },
-    {
-      "path": "gallery/berry-dahlia.webp",
       "role": "image"
     },
     {
@@ -104,11 +96,19 @@
       "role": "image"
     },
     {
-      "path": "gallery/lagoon-loops.webp",
+      "path": "gallery/credits-makers.png",
       "role": "image"
     },
     {
-      "path": "gallery/inspiration.png",
+      "path": "gallery/credits-loops.png",
+      "role": "image"
+    },
+    {
+      "path": "gallery/credits-wind.png",
+      "role": "image"
+    },
+    {
+      "path": "gallery/credits-optics.png",
       "role": "image"
     }
   ]

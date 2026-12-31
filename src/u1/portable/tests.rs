@@ -10,6 +10,29 @@ fn air() -> Settings {
     }
 }
 
+#[test]
+fn keep_custom_recipe_in_neutral_rotor_exports_only() {
+    let s = Settings::from_json(serde_json::json!({"construction":"air","palette":"berry",
+        "rotor_colours":["#001122","#FEDCBA"],"tail":"community","community_vane":"shamrock",
+        "pole_mm":19.05}))
+    .unwrap();
+    let mut o = Options {
+        scope: Scope::Rotors,
+        ..Options::default()
+    };
+    let plates = export(&s, &o, [250., 250.], "OrcaSlicer").unwrap();
+    assert_eq!(plates.len(), 2);
+    for plate in &plates {
+        let xml = model(plate);
+        assert!(xml.contains(&s.encode()) && xml.contains("berry~001122~FEDCBA/19.05"));
+        assert!(!xml.contains("filament_colour"));
+    }
+    o.scope = Scope::Share;
+    let shared = export(&s, &o, [250., 250.], "Workshop").unwrap();
+    let xml = model(&shared[0]);
+    assert!(xml.contains("WV1-SHAMROCK") && !xml.contains("001122~FEDCBA"));
+}
+
 // Inspect the actual deflated OPC records, including the CRC of each part.
 fn model(plate: &Plate) -> String {
     let mut data = plate.bytes.as_slice();

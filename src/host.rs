@@ -186,6 +186,12 @@ fn report_dialog(d: &Value) -> Value {
     hints["vane_code"] = json!({"visible":false});
     if let Ok(s) = Settings::from_json(d["settings"].clone()) {
         if s.air() {
+            if let Some(pair) = &s.rotor_colours {
+                hints["recipe"]["hint"] = json!(format!(
+                    "{} Copy the whole code to keep both Studio colours.",
+                    colour_label(pair, s.double)
+                ));
+            }
             plates::report(&s, &mut hints);
             if let Ok(Some(vane)) = s.vane() {
                 if s.base != "none" {
@@ -196,10 +202,18 @@ fn report_dialog(d: &Value) -> Value {
     }
     hints
 }
-fn inputs(entry: &str, mut v: Value) -> Result<Settings, String> {
+fn colour_label([front, rear]: &[String; 2], twin: bool) -> String {
+    if twin {
+        format!("Front {front} · Rear {rear}.")
+    } else {
+        format!("Front {front} · Rear {rear} saved for twin mode.")
+    }
+}
+fn inputs(entry: &str, mut v: Value, previous: &Value) -> Result<Settings, String> {
     if entry == "air" {
         let fields = v.as_object_mut().ok_or("Check the design fields.")?;
         fields.insert("construction".into(), json!("air"));
+        crate::settings::restore_studio_colours(fields, previous);
     }
     let mut s = Settings::from_json(v)?;
     if entry == "air" && !s.air() {
@@ -245,7 +259,10 @@ impl exports::craft::plugin::dialog_provider::Guest for Plugin {
                 finish = Some(p.veins());
                 if let Ok(Value::Object(map)) = serde_json::to_value(&p) {
                     for (key, val) in map {
-                        if matches!(key.as_str(), "mode" | "code" | "construction") {
+                        if matches!(
+                            key.as_str(),
+                            "mode" | "code" | "construction" | "rotor_colours"
+                        ) {
                             continue;
                         }
                         if p.air() != (entry == "air")
@@ -265,9 +282,25 @@ impl exports::craft::plugin::dialog_provider::Guest for Plugin {
         fields["leaf_veins"] = json!({"default": enabled,
             "hint":"Leaf and Arrow have a centre ridge. Other vanes get 0.6 mm raised branches. Print the flat face down."});
         let mode = current["mode"].as_str().unwrap_or("design");
+        // The picker is for named palettes. Showing the saved named swatch
+        // as active while custom colours are in use would be misleading.
+        fields["studio_colours"] = json!({"visible":false});
+        if mode == "design" {
+            if let Ok(p) = Settings::from_json(d["settings"].clone()) {
+                if let Some(pair) = &p.rotor_colours {
+                    fields["studio_colours"] = json!({
+                        "default":true,
+                        "hint":format!("{} Turn off to choose a preset instead.", colour_label(pair, p.double))
+                    });
+                    if current["studio_colours"] != false {
+                        fields["palette"]["visible"] = json!(false);
+                    }
+                }
+            }
+        }
         let text=match mode{
             "preset"=>"Choose a starter pair. Size, mount and axle type stay fixed. Reopen after building to customise it.",
-            "code" if entry=="air"=>"Paste a WC2 recipe. WC1 patterns convert to a 1 mm skin with a 52° fin.",
+            "code" if entry=="air"=>"Paste the whole Studio code, including any custom colours. WC1 patterns convert to a 1 mm skin with a 52° fin.",
             "shuffle"=>"Change the number for a different pair. Size and hardware stay fixed.",
             _ if entry=="air" && d.is_null()=>"Start with two thin sunflowers. Print the flat web down with supports off. Test the bore samples first.",
             _ if entry=="air" && d["settings"]["construction"]!="air"=>"Rebuild with thin, self-supporting blades and matching fittings. Save a copy first to keep the original.",
@@ -282,7 +315,7 @@ impl exports::craft::plugin::dialog_provider::Guest for Plugin {
             Some(d)=> json!(format!("{} · Build to use this vane. Your rotors and mount stay the same.",d.title())),
             None=>json!("Paste a WV1 code from Workshop or WindCraft report. Your rotors and mount stay the same."),
         };
-        if let Ok(s) = inputs(&entry, current.clone()) {
+        if let Ok(s) = inputs(&entry, current.clone(), &d["settings"]) {
             if s.base == "pole" && mode != "code" {
                 fields["pole_mm"]["hint"]=json!(format!("Measure outside across the pole. Common sizes include 16, 19.05, 20, 22, 25, 25.4 and 32 mm. This makes a {} mm socket and {} mm key.",crate::workshop::dim(s.pole_mm+0.6),crate::workshop::dim(s.pole_mm+15.)));
             }
@@ -297,6 +330,13 @@ impl exports::craft::plugin::dialog_provider::Guest for Plugin {
                     format!(
                         "Rebuild {} at {:.1} mm. New 1 mm skin and 52° fin.",
                         s.style, s.diameter
+                    )
+                } else if let Some(pair) = &s.rotor_colours {
+                    format!(
+                        "Loaded {} at {:.1} mm. {}",
+                        s.style,
+                        s.diameter,
+                        colour_label(pair, s.double)
                     )
                 } else {
                     format!("Loaded {} at {:.1} mm.", s.style, s.diameter)
@@ -492,8 +532,11 @@ impl exports::craft::plugin::entry::Guest for Plugin {
                 }
             }
         }
-        let settings = inputs(&entry, input).map_err(|reason| {
-            if reason.starts_with("Paste a vane code") {
+        let is_code = input["mode"] == "code";
+        let settings = inputs(&entry, input, &d["settings"]).map_err(|reason| {
+            if is_code {
+                invalid("code", reason)
+            } else if reason.starts_with("Paste a vane code") {
                 invalid("vane_code", reason)
             } else if reason.starts_with("Use up to four letters") {
                 invalid("vane_text", reason)

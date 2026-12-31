@@ -43,10 +43,8 @@ pub struct Settings {
     pub vane_colour: String,
     pub vane_code: String,
     pub palette: String,
-    #[cfg(all(
-        target_arch = "wasm32",
-        not(any(feature = "plugin", feature = "save-as"))
-    ))]
+    /// Optional WC2 override in front, rear order. Keep the underlying named
+    /// palette so a user can return to it after importing a Studio design.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub rotor_colours: Option<[String; 2]>,
     pub layout: String,
@@ -90,10 +88,6 @@ impl Default for Settings {
             vane_colour: "gold".into(),
             vane_code: String::new(),
             palette: "sunrise".into(),
-            #[cfg(all(
-                target_arch = "wasm32",
-                not(any(feature = "plugin", feature = "save-as"))
-            ))]
             rotor_colours: None,
             layout: "assembly".into(),
             hardware: true,
@@ -102,6 +96,37 @@ impl Default for Settings {
             plate: 0,
             wind: 4.,
         }
+    }
+}
+
+/// The desktop control belongs to the form, not the recipe. A design edit
+/// keeps its previous RGB pair until the user chooses the palette picker.
+/// A new code, starter pair or shuffle always supplies its own colours.
+#[cfg(any(feature = "plugin", test))]
+pub(crate) fn restore_studio_colours(
+    fields: &mut serde_json::Map<String, Value>,
+    previous: &Value,
+) {
+    let keep = fields.remove("studio_colours");
+    if fields
+        .get("mode")
+        .and_then(Value::as_str)
+        .unwrap_or("design")
+        != "design"
+        || previous["rotor_colours"].is_null()
+    {
+        return;
+    }
+    let palette = fields
+        .entry("palette")
+        .or_insert_with(|| previous["palette"].clone());
+    if keep
+        .as_ref()
+        .and_then(Value::as_bool)
+        .unwrap_or(*palette == previous["palette"])
+    {
+        *palette = previous["palette"].clone();
+        fields.insert("rotor_colours".into(), previous["rotor_colours"].clone());
     }
 }
 
@@ -230,6 +255,7 @@ impl Settings {
                 p.sweep = (15 + next(81)) as f64;
                 p.phase = next(24) as f64;
                 p.palette = COLORS[next(8)].0.into();
+                p.rotor_colours = None;
                 p.counter = true;
             }
             "code" => {
@@ -253,6 +279,11 @@ impl Settings {
         }
         p.mode = "design".into();
         p.code.clear();
+        if let Some(pair) = &mut p.rotor_colours {
+            for colour in pair {
+                colour.make_ascii_uppercase();
+            }
+        }
         p.resolve_tail()?;
         if !p.bearing || p.base == "none" {
             p.keyed = false;
@@ -321,11 +352,10 @@ impl Settings {
         if !COLORS.iter().any(|c| c.0 == self.palette) {
             return Err("Choose a colour palette.".into());
         }
-        #[cfg(all(
-            target_arch = "wasm32",
-            not(any(feature = "plugin", feature = "save-as"))
-        ))]
         if let Some(pair) = &self.rotor_colours {
+            if !self.air() {
+                return Err("Use a WC2 design for custom rotor colours.".into());
+            }
             if pair.iter().any(|c| {
                 c.len() != 7
                     || !c.starts_with('#')
@@ -375,10 +405,6 @@ impl Settings {
         (front, rear)
     }
     pub fn colors(&self) -> (&str, &str) {
-        #[cfg(all(
-            target_arch = "wasm32",
-            not(any(feature = "plugin", feature = "save-as"))
-        ))]
         if let Some([front, rear]) = &self.rotor_colours {
             return (front, rear);
         }
@@ -418,6 +444,14 @@ impl Settings {
             self.tail_token(),
             self.palette
         );
+        // Extend just the palette token so named WC1/WC2 codes, vane codes
+        // and the optional final pole diameter keep their original positions.
+        if let Some(pair) = &self.rotor_colours {
+            for colour in pair {
+                code.push('~');
+                code.push_str(&colour.trim_start_matches('#').to_ascii_uppercase());
+            }
+        }
         if self.air() && self.base == "pole" && self.pole_mm != 20. {
             code.push_str(&format!("/{}", self.pole_mm));
         }
@@ -442,6 +476,16 @@ impl Settings {
             return Err(bad());
         }
         let f = |i: usize| a[i].parse::<f64>().map_err(|_| bad());
+        let mut colours = a[16].split('~');
+        let palette = colours.next().unwrap_or_default();
+        let rotor_colours = match (colours.next(), colours.next(), colours.next()) {
+            (None, None, None) => None,
+            (Some(front), Some(rear), None) if a[0] == "WC2" => {
+                // validate() checks both lengths and hex digits before use.
+                Some([front, rear].map(|rgb| format!("#{}", rgb.to_ascii_uppercase())))
+            }
+            _ => return Err("Paste the full WC2 code with both rotor colours.".into()),
+        };
         let mut p = Self {
             construction: if a[0] == "WC2" { "air" } else { "classic" }.into(),
             style: a[1].into(),
@@ -464,7 +508,8 @@ impl Settings {
             base: a[14].into(),
             pole_mm: if extended { f(17)? } else { 20. },
             tail: a[15].into(),
-            palette: a[16].into(),
+            palette: palette.into(),
+            rotor_colours,
             ..Self::default()
         };
         if !matches!(a[15], "leaf" | "arrow") {
@@ -481,8 +526,7 @@ impl Settings {
     }
 }
 
-// WC1 and WC2 use this fixed catalogue. Studio stores optional custom RGB
-// values separately so both editions can open the same recipe code.
+// Shared by WC1 and WC2. The optional WC2 overrides do not change this list.
 pub const STYLES: [&str; 8] = [
     "sunflower",
     "spiral",
@@ -519,6 +563,110 @@ pub const COLORS: [(&str, &str, &str); 8] = [
 mod tests {
     use super::*;
     use serde_json::json;
+    const BASE: &str = "WC2/sunflower/match/9/180/85/12/14/52/55/1/12/12/0/pole/leaf/eclipse";
+    #[test]
+    fn colour_recipes_keep_their_named_palette_and_pole() {
+        for pole in ["", "/19.05", "/32"] {
+            let named = format!("{BASE}{pole}");
+            let original = Settings::decode(&named).unwrap();
+            assert_eq!(original.encode(), named);
+            assert_eq!(original.colors(), ("#F2EDDA", "#273146"));
+            assert!(serde_json::to_value(&original)
+                .unwrap()
+                .get("rotor_colours")
+                .is_none());
+            for (front, rear) in [
+                ("000000", "FFFFFF"),
+                ("00000a", "eF0a0F"),
+                ("AA77F3", "AA77F3"),
+            ] {
+                let code = format!("{BASE}~{front}~{rear}{pole}");
+                let s = Settings::from_json(
+                    json!({"mode":"code","code":format!(" {code}\n"),"wind":8}),
+                )
+                .unwrap();
+                let pair = [front, rear].map(|v| v.to_ascii_uppercase());
+                assert_eq!(s.encode(), format!("{BASE}~{}~{}{pole}", pair[0], pair[1]));
+                assert_eq!(s.wind, 8.);
+                assert_eq!(s.pole_mm, original.pole_mm);
+                assert_eq!(s.palette, "eclipse");
+                assert_eq!(s.rotor_colours, Some(pair.map(|x| format!("#{x}"))));
+                assert_eq!(
+                    Settings::from_json(serde_json::to_value(&s).unwrap()).unwrap(),
+                    s
+                );
+            }
+        }
+    }
+    #[test]
+    fn reject_incomplete_or_unsafe_colour_tokens() {
+        for bad in [
+            "~",
+            "~AABBCC",
+            "~012345~",
+            "~123~456",
+            "~#223344~334455",
+            "~112233~445566~",
+            "~123456~7890G0",
+            "~12345678~000000",
+            "~12é34~334455",
+            "~112233~<>&987",
+        ] {
+            assert!(Settings::decode(&format!("{BASE}{bad}")).is_err(), "{bad}");
+        }
+        let legacy = BASE
+            .replace("WC2/", "WC1/")
+            .replace("/52/55/1/", "/25/55/2/");
+        assert_eq!(Settings::decode(&legacy).unwrap().encode(), legacy);
+        assert!(Settings::decode(&format!("{legacy}~112233~445566")).is_err());
+        for invalid in [
+            json!(["#00FF00"]),
+            json!(["#00FF00", null]),
+            json!(["#000000", "#abc"]),
+            json!(["#000000", "#111111", "#222222"]),
+        ] {
+            assert!(
+                Settings::from_json(json!({"construction":"air","rotor_colours":invalid})).is_err()
+            );
+        }
+    }
+    #[test]
+    fn desktop_edits_keep_custom_colours_until_opt_out_or_another_recipe() {
+        let code = format!("{BASE}~39DAD3~7322B6");
+        let prev = serde_json::to_value(Settings::decode(&code).unwrap()).unwrap();
+        let submit = |mut v: Value| {
+            let fields = v.as_object_mut().unwrap();
+            fields.insert("construction".into(), json!("air"));
+            restore_studio_colours(fields, &prev);
+            Settings::from_json(v).unwrap()
+        };
+        assert_eq!(
+            submit(json!({"count":13})).encode(),
+            code.replacen("/12/14/", "/13/14/", 1)
+        );
+        assert_eq!(
+            submit(json!({"studio_colours":true,"palette":"sunrise"})).encode(),
+            code
+        );
+        assert_eq!(submit(json!({"studio_colours":false})).encode(), BASE);
+        assert_eq!(
+            submit(json!({"palette":"berry"})).colors(),
+            ("#DC356A", "#542457")
+        );
+        assert_eq!(
+            submit(json!({"studio_colours":false,"palette":"lagoon"})).colors(),
+            ("#12A99A", "#164769")
+        );
+        assert_eq!(
+            submit(json!({"mode":"code","code":BASE,"studio_colours":true})).encode(),
+            BASE
+        );
+        for mode in ["shuffle", "preset"] {
+            assert!(submit(json!({"mode":mode,"studio_colours":true}))
+                .rotor_colours
+                .is_none());
+        }
+    }
     #[test]
     fn starter_pair_preserves_mount_and_local_machine() {
         let p = Settings::from_json(

@@ -1,8 +1,8 @@
-import {makeEngine,convertRecipe} from './engine.js';
+import {makeEngine,convertRecipe,restoreDesign} from './engine.js';
 import {viewer,tile} from './render.js';
 import {airPatterns,palettes,recipes,variants,optic,rotorTitle,findPattern,interference,looks} from './catalog.js';
 import {bundleKit,shoppingList,workshopNotes,fitFile,saveBlob,printAdvice,designRecord} from './print.js';
-import {setupColours,paletteName} from './colours.js';
+import {setupColours} from './colours.js';
 import {patternCard} from './shadow.js';
 import {metric,imperial,maxWind,shownWind,readWind,windMotion} from './wind.js';
 import {regionalWind} from './regions.js';
@@ -573,7 +573,8 @@ $('#u1').onclick=()=>{
 };
 async function copyCode(){
   if(!current())return;
-  try{await navigator.clipboard.writeText(kit.code);notify(s.rotor_colours?'Code copied with the '+paletteName(s)+' palette. Save design keeps custom colours.':kit.code.split('/')[0]+' code copied');}
+  const message=s.rotor_colours?'WC2 code copied with custom rotor colours. Use WindCraft 2.7.0+.':'WC2 code copied';
+  try{await navigator.clipboard.writeText(kit.code);notify(message);}
   catch{byId('recipe').select();notify('Press Ctrl+C or ⌘C to copy');}
 }
 $('#copy').onclick=copyCode;
@@ -611,7 +612,7 @@ $('#save').onclick=()=>{
   notify('Design downloaded');
 };
 $('#open').onclick=()=>{
-  modal('Open a design','<p>Paste a recipe or choose a saved WindCraft JSON file. A pasted recipe keeps your printer settings.</p><textarea id="code" rows="3" placeholder="WC2/…" aria-label="Design code"></textarea><input type="file" id="readFile" accept=".json"><div id="importError" role="alert" class="status"></div><button id="apply" class="primary full">Load design</button>');
+  modal('Open a design','<p>Paste a recipe or choose a saved WindCraft JSON file. A pasted recipe restores its rotor colours and keeps your printer settings.</p><textarea id="code" rows="3" placeholder="WC2/…" aria-label="Design code"></textarea><input type="file" id="readFile" accept=".json"><div id="importError" role="alert" class="status"></div><button id="apply" class="primary full">Load design</button>');
   let conversion=null;
   const clear=()=>{conversion=null;$('#apply').textContent='Load design';$('#importError').textContent='';};
   $('#code').oninput=()=>{$('#readFile').value='';clear();};
@@ -621,10 +622,14 @@ $('#open').onclick=()=>{
       const file=$('#readFile').files[0];
       if(file&&file.size>16384)throw Error('Choose a small WindCraft recipe file.');
       const saved=file?JSON.parse(await file.text()):null;
-      if(file&&(!saved?.settings||saved.version!==1||typeof saved.code!=='string'))throw Error('Choose a saved WindCraft design.');
+      if(file&&(!saved?.settings||typeof saved.settings!=='object'||Array.isArray(saved.settings)||
+        saved.version!==1||typeof saved.code!=='string'))throw Error('Choose a saved WindCraft design.');
       let code=saved?saved.code:$('#code').value.trim();
       const previous=code.startsWith('WC1/');
       if(previous){
+        if(saved&&(saved.settings.rotor_colours!==undefined||saved.preview?.rotorColours!==undefined)){
+          throw Error('Custom rotor colours require a WC2 design.');
+        }
         const converted=convertRecipe(code);
         if(conversion!==code){
           conversion=code;
@@ -636,17 +641,8 @@ $('#open').onclick=()=>{
       }
       if(!code.startsWith('WC2/'))throw Error('Paste a complete WindCraft recipe.');
       const local=saved?.settings||s;
-      const input=saved&&!previous?
-        {...local,construction:'air',mode:'design',code:''}:
-        {...air,mode:'code',code,bed:local.bed,margin:local.margin,wind:local.wind};
-      const colours=saved?.preview?.rotorColours;
-      if(colours!==undefined&&(!Array.isArray(colours)||colours.length!==2||
-        colours.some(v=>typeof v!=='string'||!/^#[0-9a-f]{6}$/i.test(v)))){
-        throw Error('Choose a design with two rotor colours in #RRGGBB format.');
-      }
-      const check=build({...input,layout:'assembly',plate:0,hardware:true,
-        rotor_colours:colours?.map(v=>v.toUpperCase())});
-      if(file&&!previous&&code!==check.code)throw Error('The saved code does not match these settings.');
+      const settings=saved&&!previous?restoreDesign(build,saved):
+        build({...air,mode:'code',code,bed:local.bed,margin:local.margin,wind:local.wind}).settings;
       chosen=-1;need=false;pause();motion(0);view='rotors';
       for(const field of ['rearSpeed','speed']){
         const el=byId(field),val=saved?.preview?.[field];
@@ -654,7 +650,10 @@ $('#open').onclick=()=>{
       }
       loadU1(saved?.u1);
       if([metric,imperial].includes(saved?.preview?.windUnit))windUnit=saved.preview.windUnit;
-      if(update(check.settings,true))close();
+      if(update(settings,true)){
+        close();
+        if(s.rotor_colours)notify('Custom rotor colours loaded. Copy code includes them.');
+      }
     }catch(e){$('#importError').textContent=e.message;}
   };
 };

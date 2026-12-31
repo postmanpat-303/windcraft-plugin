@@ -8,7 +8,8 @@ const name='WindCraft Studio.html',archive='WindCraft-Studio.zip';
 const dist=new URL('../dist/',import.meta.url),out=new URL('studio/',dist);
 const html=readFileSync(new URL(name,dist));
 const source=html.toString('utf8');
-for(const check of ['id="windPanel"','id="chooseWind"','id="windUnits"','NASA POWER','Wind by region']){
+for(const check of ['id="windPanel"','id="chooseWind"','id="windUnits"','NASA POWER','Wind by region',
+                    'id="customColours"','id="colourRecipe"','WindCraft 2.7.0+']){
   assert(source.includes(check),'Missing Studio feature '+check);
 }
 assert(!/\b[a-z]:[\\/](?:Users|Documents)\b|<script\b[^>]*\bsrc\s*=/i.test(source));

@@ -4,7 +4,7 @@
 
 [![Printed shaft + two 608 bearings · Open the interactive player](../../gallery/guide-keyed.webp)](https://postmanpat-303.github.io/windcraft-plugin/#keyed)
 
-**Double sunflower** · 14 steps · 1:09 · [Download MP4](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.6.0/printed-608-shaft.mp4) · [All four guides](../../ASSEMBLY.md)
+**Double sunflower** · 14 steps · 1:09 · [Download MP4](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.7.0/printed-608-shaft.mp4) · [All four guides](../../ASSEMBLY.md)
 
 Supply two sealed 608 bearings and a pole. Print the 7.90 mm shaft, bearing hubs, cap, supports and key. Turn on **Use 608 bearings** and **Print 608 axle**. Check the fit by hand first. This trial is for gentle, supervised airflow.
 
@@ -29,6 +29,6 @@ Select a step to open the model at that point. Press **Play** to watch it once. 
 | [13 · Check the full stack](https://postmanpat-303.github.io/windcraft-plugin/#keyed/13/study) | The key holds the parts together without bolt preload. Stop for rocking, rubbing or a loose inner ring. |
 | [14 · Check both directions](https://postmanpat-303.github.io/windcraft-plugin/#keyed/14/study) | Viewed from the nose, the front turns anticlockwise and the rear turns clockwise. Test by hand first. |
 
-**Next** · [D · Tail, swivel and pole](mount.md) · [Six example plates for Snapmaker U1](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.6.0/printed-608-shaft-u1.3mf)
+**Next** · [D · Tail, swivel and pole](mount.md) · [Six example plates for Snapmaker U1](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.7.0/printed-608-shaft-u1.3mf)
 
 [Hardware checklist](../../examples/hardware.pdf) · [WindCraft on Workshop](https://workshop.solidcraft.io/plugin/mrgreen/windcraft)

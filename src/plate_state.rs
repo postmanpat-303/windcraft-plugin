@@ -21,6 +21,28 @@ pub fn settings(d: &Value) -> Result<Settings, String> {
     Ok(s)
 }
 
+#[test]
+fn both_exporters_verify_the_custom_pair_against_the_stored_recipe() {
+    let s = Settings::from_json(json!({"construction":"air","palette":"berry",
+        "rotor_colours":["#001122","#FEDCBA"],"tail":"community","community_vane":"shamrock",
+        "pole_mm":19.05}))
+    .unwrap();
+    let mut document = json!({"version":1,"code":s.encode(),"settings":s});
+    assert_eq!(settings(&document).unwrap(), s);
+    document["settings"]["rotor_colours"][0] = json!("#001121");
+    assert!(settings(&document).is_err());
+    document["settings"]
+        .as_object_mut()
+        .unwrap()
+        .remove("rotor_colours");
+    assert!(settings(&document).is_err());
+    document["code"] = json!(s.encode().replace("~001122~FEDCBA", ""));
+    assert_eq!(
+        settings(&document).unwrap().colors(),
+        ("#DC356A", "#542457")
+    );
+}
+
 pub fn fields(v: &Value) -> Result<u1::Options, String> {
     let mut params = json!({});
     for k in ["name", "scope", "fits", "spares", "brim", "stabilize"] {

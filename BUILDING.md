@@ -1,10 +1,10 @@
-# Building and testing WindCraft 2.6.0
+# Building and testing WindCraft 2.7.0
 
 [Return to WindCraft](README.md)
 
 ## Release layout
 
-Use the repository root as the working directory. The main release has one plugin ZIP, named `windcraft-2.6.0.zip`, so SolidCraft can resolve both Install from URL and updates. The build writes `WindCraft-2.6.0.zip`. Use the same bytes with the lowercase name on GitHub. Keep the optional exporter and the complete kit on the separate `kit-2.6.0` release. Only the main release is marked latest.
+Use the repository root as the working directory. The main release has one plugin ZIP, named `windcraft-2.7.0.zip`, so SolidCraft can resolve both Install from URL and updates. The build writes `WindCraft-2.7.0.zip`. Use the same bytes with the lowercase name on GitHub. Keep the optional exporter and the complete kit on the separate `kit-2.7.0` release. Only the main release is marked latest.
 
 The Workshop manifest names the main ZIP and nineteen images. Keep the default branch and release tag in sync. The first image is the AI artwork. The animations show the model geometry.
 
@@ -14,7 +14,7 @@ The verification machine used Rust 1.99.1, the wasm32-unknown-unknown target, wa
 
     python tools/build_air.py --verify
 
-The command checks both components, runs the plugin tests in a private profile and compares the ZIPs with tools/windcraft-2.6.0.sha256. It does not install a live plugin. Keep work/air-art and windcraft/tiles to reproduce the artwork. Any new build needs its own review. The internal air entry name and the construction field preserve older editable designs.
+The command checks both components, runs the plugin tests in a private profile and compares the ZIPs with tools/windcraft-2.7.0.sha256. It does not install a live plugin. Keep work/air-art and windcraft/tiles to reproduce the artwork. Any new build needs its own review. The internal air entry name and the construction field preserve older editable designs.
 
     npm ci --prefix lab
     python tools/build_air.py --studio --verify
@@ -27,7 +27,7 @@ The browser tests use the installed Edge browser and intercept external requests
 
 ## Wind by region and the browser setup guide
 
-The latest Studio is published separately from the pinned 2.6.0 plugin and kit. To test its wind controls and build the web and offline editions, continue in **lab** with Node 24 and the Studio core built above.
+The hosted Studio, offline HTML and plugin use the same WC2 recipe format. To test its wind controls and build the web and offline editions, continue in **lab** with Node 24 and the Studio core built above.
 
     node test-blade-advice.mjs
     node test-wind-ui.mjs
@@ -44,13 +44,28 @@ The two HTML copies under **dist/studio** and inside **WindCraft-Studio.zip** ha
 
 The [Windows setup build and illustrated guide tests](tools/workshop-drafts/setup/) use the same published 1.1.0 browser extension. They are separate from the SolidCraft plugin build.
 
+## Colour transfer
+
+Custom WC2 designs add two six-digit RGB values to the palette token, front first. For example, `eclipse~39DAD3~7322B6` preserves the underlying Eclipse preset. A non-default pole size still comes last. Named WC2 and WC1 codes keep their previous format. WV1 shares only a vane.
+
+Run the following checks after the Studio build. The cross-engine test compares colours, meshes, recipes and U1 filament assignments. The two extended rotor sweeps are included in the Rust run.
+
+    cargo test --release --locked --lib -- --include-ignored
+    cargo build --locked --release --bins
+    python tests/colour_recipes.py
+    python tests/colour_transfer.py --reviewed 14bfcba59fb7738f33dd880ee026a22b66933cc0d6782b7b94ba8485fed0dc70 --companion 9c5f3405096f4979d28e50d81cbb0369c66602c386cda56a771cc885703b9352
+
+The last command checks and installs the two reviewed ZIPs in a disposable SolidCraft profile. It reads RGB values from saved .sc meshes and compares the two export paths. To use the actual value from Studio, run `node test-colours.mjs --show-code` inside lab. Save the single WC2 line to a text file and pass that path with `--clipboard`.
+
+In a disposable drawing, paste the example from the README into **Load recipe**. Check the colours in the dialog and report. Save, reopen, change the tail, rebuild, and export through both commands. Check the two U1 slots and the workshop list. Switch **Use Studio colours** off and choose a named palette. A second export should carry only that palette.
+
 ## Community vanes
 
 Generate the seven thumbnail tiles with the native catalogue tool if the vane shapes change. Rebuild and review both archives after changing any tiles. To test the released builds, use their exact hashes below. These tests run in a private profile.
 
     cargo build --locked --release --bins
-    python tests/vane_finish.py --reviewed ac548cd6eb5259241daecacf144a9b5d4a8d4cfac0fa506118a31875a47df4e3 --companion ef748286fa07355a6830c5ba21f7266d673cd63400655f0df2c5b6e70c12c685
-    python tests/vane_workshop.py --reviewed ac548cd6eb5259241daecacf144a9b5d4a8d4cfac0fa506118a31875a47df4e3 --companion ef748286fa07355a6830c5ba21f7266d673cd63400655f0df2c5b6e70c12c685 --output work/vane-packs
+    python tests/vane_finish.py --reviewed 14bfcba59fb7738f33dd880ee026a22b66933cc0d6782b7b94ba8485fed0dc70 --companion 9c5f3405096f4979d28e50d81cbb0369c66602c386cda56a771cc885703b9352
+    python tests/vane_workshop.py --reviewed 14bfcba59fb7738f33dd880ee026a22b66933cc0d6782b7b94ba8485fed0dc70 --companion 9c5f3405096f4979d28e50d81cbb0369c66602c386cda56a771cc885703b9352 --output work/vane-packs
     cd lab
     node test-vanes.mjs --cpu
     node test-vanes.mjs
@@ -96,7 +111,7 @@ To rebuild the cutaways from scratch after building mill and installing the opti
 
 To verify defaults and backward compatibility in a private SolidCraft profile, supply an original reviewed WindCraft 2.3 archive if you have one. This optional migration test is for maintainers with that historical archive.
 
-    python tests/axle_defaults.py --reviewed ac548cd6eb5259241daecacf144a9b5d4a8d4cfac0fa506118a31875a47df4e3 --legacy-archive <path-to-WindCraft-2.3.0.zip>
+    python tests/axle_defaults.py --reviewed 14bfcba59fb7738f33dd880ee026a22b66933cc0d6782b7b94ba8485fed0dc70 --legacy-archive <path-to-WindCraft-2.3.0.zip>
 
 ## Tests
 
@@ -111,10 +126,10 @@ From the repository root, install the optional Python test dependencies and run 
 
 Set WINDCRAFT_U1_MATRIX=1 for the expanded native export suite. tests/u1_desktop.py uses a private SolidCraft profile and requires a reviewed ZIP digest. The optional --designs folder accepts the original three saved design filenames.
 
-    python tests/u1_desktop.py --reviewed ac548cd6eb5259241daecacf144a9b5d4a8d4cfac0fa506118a31875a47df4e3
-    python tests/u1_locations.py --reviewed ac548cd6eb5259241daecacf144a9b5d4a8d4cfac0fa506118a31875a47df4e3 --companion ef748286fa07355a6830c5ba21f7266d673cd63400655f0df2c5b6e70c12c685
+    python tests/u1_desktop.py --reviewed 14bfcba59fb7738f33dd880ee026a22b66933cc0d6782b7b94ba8485fed0dc70
+    python tests/u1_locations.py --reviewed 14bfcba59fb7738f33dd880ee026a22b66933cc0d6782b7b94ba8485fed0dc70 --companion 9c5f3405096f4979d28e50d81cbb0369c66602c386cda56a771cc885703b9352
 
-    python tests/export_targets.py --reviewed ac548cd6eb5259241daecacf144a9b5d4a8d4cfac0fa506118a31875a47df4e3 --companion ef748286fa07355a6830c5ba21f7266d673cd63400655f0df2c5b6e70c12c685
+    python tests/export_targets.py --reviewed 14bfcba59fb7738f33dd880ee026a22b66933cc0d6782b7b94ba8485fed0dc70 --companion 9c5f3405096f4979d28e50d81cbb0369c66602c386cda56a771cc885703b9352
 
 To check portable files using separately installed slicers, run `python tests/slicer_imports.py <folder>`. For process tests, `tests/portable_slices.py` expects six 608 sunflower plates under each of bambu, orca and anycubic. The separate `tests/creality_slice.py <folder> --exe <CrealityPrint.exe>` checks the same example against Creality Print 7.3.3 and K1 PETG. The scripts use private profiles and save local test artifacts only.
 

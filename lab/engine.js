@@ -46,10 +46,32 @@ export function makeEngine(base64) {
   return build;
 }
 
+function savedColours(value){
+  if(value===undefined)return;
+  if(!Array.isArray(value)||value.length!==2||value.some(v=>typeof v!=='string'||!/^#[0-9a-f]{6}$/i.test(v))){
+    throw Error('Choose a design with two rotor colours in #RRGGBB format.');
+  }
+  return value.map(v=>v.toUpperCase());
+}
+
+// Studio 2.6 stored custom colours in preview, with a named recipe. Only
+// migrate that pair after verifying the original code against its settings.
+export function restoreDesign(build,saved){
+  const pair=savedColours(saved.settings.rotor_colours);
+  const legacy=savedColours(saved.preview?.rotorColours);
+  if(pair&&legacy&&pair.some((v,i)=>v!==legacy[i])){
+    throw Error('The saved rotor colours disagree with the preview.');
+  }
+  const check=build({...saved.settings,construction:'air',mode:'design',code:'',
+    layout:'assembly',plate:0,hardware:true,rotor_colours:pair});
+  if(check.code!==saved.code)throw Error('The saved code does not match these settings.');
+  return legacy&&!pair?{...check.settings,rotor_colours:legacy}:check.settings;
+}
+
 // Convert only the construction-specific fields. The engine validates all remaining values.
 export function convertRecipe(code){
   const fields=code.trim().split('/');
-  if(fields[0]!=='WC1'||fields.length!==17||!(+fields[8]>=10&&+fields[8]<=35)||
+  if(fields[0]!=='WC1'||fields.length!==17||fields[16].includes('~')||!(+fields[8]>=10&&+fields[8]<=35)||
      !(+fields[10]>=1.6&&+fields[10]<=3.2))throw Error('Choose a complete older WindCraft recipe.');
   fields[0]='WC2';fields[8]='52';fields[10]='1';
   return fields.join('/');

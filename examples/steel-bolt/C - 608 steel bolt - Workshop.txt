@@ -1,7 +1,7 @@
 WINDCRAFT    /    SNAPMAKER U1
 Double sunflower 180mm 608
 
-WHAT TO BUY OR HAVE ON HAND FOR THE COMPLETE DESIGN
+WHAT YOU WILL NEED FOR THE COMPLETE DESIGN
 [ ] 2 × 608 sealed bearing, 8 × 22 × 7 mm
 [ ] 1 × M8 × 1.25 × 100 mm partly threaded hex bolt (DIN 931)
 [ ] 1 × M8 flat washer, 8.4 × 16 × 1.6 mm (ISO 7089)

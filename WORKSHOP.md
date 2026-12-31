@@ -1,12 +1,20 @@
 # WindCraft
 
-Design a windmill with one rotor or two that spin in opposite directions. Mix nine blade patterns and eight palettes. Choose a pole, stake, post clamp or no mount.
+Design a windmill with one rotor or two that spin in opposite directions. Choose from nine blade patterns. Pick a palette or bring your own colours from Studio. Choose a pole, stake, post clamp or no mount.
 
 [**Interactive assembly guides**](https://github.com/postmanpat-303/windcraft-plugin/blob/main/ASSEMBLY.md) · Choose your shaft below to see a preview, play each step or download the video.
 
 The cover is an AI illustration. The gallery animations show the generated geometry. They illustrate the motion, and actual speed depends on wind and friction.
 
 ![Double sunflower with the front and rear rotors turning in opposite directions](gallery/sun-garden.webp)
+
+## Bring your colours from Studio
+
+1. In [WindCraft Studio](https://github.com/postmanpat-303/windcraft-plugin#bring-your-colours-into-solidcraft), open **Rotors → Custom colours** and pick the front and rear colours. Choose **Copy code**.
+2. In **Model → WindCraft**, set **Start with** to **Load recipe**. Paste the entire code into **Recipe** and select **Build or update**.
+3. Leave **Use Studio colours** on when editing. Switch it off to pick a preset.
+
+Use WindCraft **2.7.0 or later** for custom colours. If you use Save As, update the companion too. Older named codes still work.
 
 ## Build your first sunflower
 
@@ -27,7 +35,7 @@ Open the **3D guide** for your hardware and select **Open player**. Pause, repla
 
 ![All printed · No bearings · animated cutaway preview](gallery/guide-plain.webp)
 
-[**3D guide A · 13 steps**](https://github.com/postmanpat-303/windcraft-plugin/blob/main/docs/assembly/plain.md) · [Download MP4](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.6.0/printed-axle.mp4)
+[**3D guide A · 13 steps**](https://github.com/postmanpat-303/windcraft-plugin/blob/main/docs/assembly/plain.md) · [Download MP4](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.7.0/printed-axle.mp4)
 
 The 8 mm axle, plain hubs, sleeves and key are printed. Supply your own pole. Leave **Use 608 bearings** off.
 
@@ -35,7 +43,7 @@ The 8 mm axle, plain hubs, sleeves and key are printed. Supply your own pole. Le
 
 ![Printed shaft + two 608 bearings · animated cutaway preview](gallery/guide-keyed.webp)
 
-[**3D guide B · 14 steps**](https://github.com/postmanpat-303/windcraft-plugin/blob/main/docs/assembly/keyed.md) · [Download MP4](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.6.0/printed-608-shaft.mp4)
+[**3D guide B · 14 steps**](https://github.com/postmanpat-303/windcraft-plugin/blob/main/docs/assembly/keyed.md) · [Download MP4](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.7.0/printed-608-shaft.mp4)
 
 Use two sealed 608 bearings with the printed 7.90 mm shaft and short key. Turn on **Use 608 bearings** and **Print 608 axle**. Check the fit first. This option is for gentle, supervised airflow.
 
@@ -43,7 +51,7 @@ Use two sealed 608 bearings with the printed 7.90 mm shaft and short key. Turn o
 
 ![M8 × 100 mm steel bolt + two 608 bearings · animated cutaway preview](gallery/guide-steel.webp)
 
-[**3D guide C · 13 steps**](https://github.com/postmanpat-303/windcraft-plugin/blob/main/docs/assembly/steel.md) · [Download MP4](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.6.0/steel-bolt.mp4)
+[**3D guide C · 13 steps**](https://github.com/postmanpat-303/windcraft-plugin/blob/main/docs/assembly/steel.md) · [Download MP4](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.7.0/steel-bolt.mp4)
 
 Use a partly threaded bolt, an M8 washer and a nylon locknut. Turn on **Use 608 bearings** and leave **Print 608 axle** off.
 
@@ -51,11 +59,11 @@ Use a partly threaded bolt, an M8 washer and a nylon locknut. Turn on **Use 608 
 
 ![Tail, swivel and pole · All three builds · animated cutaway preview](gallery/guide-mount.webp)
 
-[**3D guide D · 11 steps**](https://github.com/postmanpat-303/windcraft-plugin/blob/main/docs/assembly/mount.md) · [Download MP4](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.6.0/tail-and-pole.mp4)
+[**3D guide D · 11 steps**](https://github.com/postmanpat-303/windcraft-plugin/blob/main/docs/assembly/mount.md) · [Download MP4](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.7.0/tail-and-pole.mp4)
 
 Finish any of the three versions with the same yoke, tail keys and swivel. Measure your own pole. The tutorial uses 24.3 mm.
 
-[Watch the complete printed build · 2:01](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.6.0/full-assembly.mp4) · [Print times and hardware checklist](https://github.com/postmanpat-303/windcraft-plugin/blob/main/ASSEMBLY.md)
+[Watch the complete printed build · 2:01](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.7.0/full-assembly.mp4) · [Print times and hardware checklist](https://github.com/postmanpat-303/windcraft-plugin/blob/main/ASSEMBLY.md)
 
 ## Swap the tail vane
 
@@ -89,11 +97,11 @@ Keep **windcraft-vane** in Tags so makers can find your design. The built-in lis
 
 ![Two open-loop rotors](gallery/loop-dance.webp)
 
-Browse [15 moving designs](https://github.com/postmanpat-303/windcraft-plugin/tree/main/gallery) or extract the [offline kit](https://github.com/postmanpat-303/windcraft-plugin/releases/download/kit-2.6.0/WindCraft-Complete-Kit-2.6.0.zip) and open **Start here.html** for examples, tutorials and hardware lists.
+Browse [15 moving designs](https://github.com/postmanpat-303/windcraft-plugin/tree/main/gallery) or extract the [offline kit](https://github.com/postmanpat-303/windcraft-plugin/releases/download/kit-2.7.0/WindCraft-Complete-Kit-2.7.0.zip) and open **Start here.html** for examples, tutorials and hardware lists.
 
-[Standalone Studio](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.6.0/WindCraft-Studio.html) runs offline in a browser. It can save a Snapmaker U1 project directly. Use **Copy code** to bring the design into the SolidCraft plugin with **Load recipe**.
+[Standalone Studio](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.7.0/WindCraft-Studio.html) runs offline in a browser. It can save a Snapmaker U1 project directly. Use **Copy code** to bring the design into the SolidCraft plugin with **Load recipe**.
 
-The [optional Save As companion](https://github.com/postmanpat-303/windcraft-plugin/releases/download/kit-2.6.0/WindCraft-Save-As-2.6.0.zip) adds a **File → Export** destination picker. The Windows folder tools match SolidCraft 0.78.0.
+The [optional Save As companion](https://github.com/postmanpat-303/windcraft-plugin/releases/download/kit-2.7.0/WindCraft-Save-As-2.7.0.zip) adds a **File → Export** destination picker. The Windows folder tools match SolidCraft 0.78.0.
 
 ## Print settings
 
@@ -107,21 +115,34 @@ The supplied U1 examples and fit tests were checked in the slicer. Their toolpat
 
 ## Inspiration and credits
 
-Thank you to **BamBam Design** for the [Windmill collection](https://makerworld.com/en/collections/1329083-windmill). These illustrations show the original projects and experiments.
+Thank you to **BamBam Design** for the [Windmill collection](https://makerworld.com/en/collections/1329083-windmill) that started this project. The illustrations below show each maker’s project or experiment. Follow the links to see the original photos and research.
 
-![BamBam Design’s sunflower, HenryTheMaker’s motor fan, LCC’s hanging spinner, Brent Peterson’s stack of rings and four research projects](gallery/inspiration.png)
+### Flowers and fan blades
 
-### See the makers’ original photos
+![BamBam Design’s two rows of sunflower petals and HenryTheMaker’s fan for a miniature motor](gallery/credits-makers.png)
 
 - **BamBam Design** · [Sunflower Windmill](https://makerworld.com/en/models/425419-sunflower-windmill-customizable-system)
 - **HenryTheMaker** · [9 Blade Fan Blades](https://makerworld.com/en/models/627135-9-blade-fan-blades)
+
+### Loop rotors
+
+![LCC’s hanging garden spinner and Brent Peterson’s stack of adjustable ring propellers](gallery/credits-loops.png)
+
 - **LCC** · [Mountable toroidal garden spinner](https://makerworld.com/en/models/531413-toroidal-garden-spinner-with-bearings-mountable)
 - **Brent Peterson** · [Toroidal Propeller Lab](https://makerworld.com/en/models/1033053-toroidal-propeller-lab-customizable-rings)
 
-### What we learned
+### How shape and spacing affect airflow
 
-Thank you to **Tom Benson and NASA Glenn** for the shape and drag comparisons, and to **James H. Dittmar** at NASA Lewis for the F7–A7 rotor spacing study.
+![NASA Glenn’s comparison of shapes facing the wind and the two propellers in NASA Lewis’s F7–A7 study](gallery/credits-wind.png)
 
-**Tom Sebastian’s team at MIT Lincoln Laboratory** tested loop propellers on a drone. **Kenneth Brecher and Yann-Bor Lin** at Boston University showed how overlapping radial patterns create moiré.
+- **Tom Benson and the NASA Glenn team** · [Shape effects on drag](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/shape-effects-on-drag/) helped us compare shapes with the same frontal area.
+- **James H. Dittmar at NASA Lewis** · [The F7–A7 wind tunnel study](https://ntrs.nasa.gov/citations/19870018963) inspired us to look at the gap between the rotors.
 
-[Open the project cards, original diagrams and research](https://github.com/postmanpat-303/windcraft-plugin/blob/main/CREDITS.md)
+### Propellers and optical illusions
+
+![MIT Lincoln Laboratory’s loop propellers on a drone and Boston University’s overlapping radial grids](gallery/credits-optics.png)
+
+- **Tom Sebastian and the MIT Lincoln Laboratory team** · [Toroidal propeller](https://www.ll.mit.edu/partner-us/available-technologies/toroidal-propeller-0) shows how the blades join into loops.
+- **Kenneth Brecher and Yann-Bor Lin at Boston University** · [Project LITE](https://www.bu.edu/lite/lite1/moire/index.html) shows how overlapping lines create moving moiré patterns.
+
+[More original diagrams, projects and research](https://github.com/postmanpat-303/windcraft-plugin/blob/main/CREDITS.md)

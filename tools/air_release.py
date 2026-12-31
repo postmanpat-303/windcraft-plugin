@@ -7,7 +7,7 @@ from manifest import ROOT, PACKAGE, make, eq, no, all_of, STYLES
 WORK=ROOT/'work'
 TARGET=WORK/'u1-release'/'windcraft'
 ART=WORK/'air-art'
-VERSION='2.6.0'
+VERSION='2.7.0'
 VANE_READS=['model.mesh','timeline.inspect']
 SLICERS=json.loads((ROOT/'src/u1/slicers.json').read_text(encoding='utf-8'))
 OUT=ROOT/'dist'/f'WindCraft-{VERSION}.zip'
@@ -180,6 +180,10 @@ def manifest():
           VISIBLE:all_of(no(eq('mode','code')),eq('base','pole'))}
     ordered={}
     for k,v in fields.items():
+        if k=='palette':
+            ordered['studio_colours']={'type':'boolean','title':'Use Studio colours','default':True,
+                VISIBLE:v[VISIBLE],
+                'description':'Keep the exact front and rear colours from your recipe. Turn off to choose a named palette.'}
         ordered[k]=v
         if k=='bearing':
             ordered['keyed']={'type':'boolean','title':'Print 608 axle','default':False,
@@ -209,7 +213,7 @@ def manifest():
                     ('blue','Lagoon blue'),('coral','Coral'),('ivory','Ivory'),('ink','Midnight blue')]]}
     fields=air['input_schema']['properties']=ordered
     fields['mode']['oneOf'][-1]['title']='Load recipe'
-    fields['code']['description']='Load a WC2 design or convert a WC1 design to a 1 mm skin and 52° fin.'
+    fields['code']['description']='Paste the entire Studio code to load a WC2 design with its colours. WC1 converts to a 1 mm skin and 52° fin.'
     fields['thickness'].update(title='Petal skin',default=1.,minimum=.8,maximum=1.4,
         description='Base skin in mm. At 0.20 mm, 1 mm gives five flat layers. Roots are reinforced.')
     fields['pitch'].update(title='Fin angle',default=52.,minimum=50.,maximum=62.,
@@ -278,6 +282,13 @@ def cases(folder, m):
     case('fit',{'layout':'fit'},3)
     case('old-recipe',{'mode':'code','code':code.replace('WC2','WC1').replace('/52/55/1/','/25/55/2/')},18,{'code':code})
     case('new-recipe',{'mode':'code','code':code},18,{'code':code})
+    rgb=plain.replace('/sunrise','/eclipse~39DAD3~7322B6')
+    colours={'palette':'eclipse','rotor_colours':['#39DAD3','#7322B6']}
+    case('studio-colours',{'mode':'code','code':rgb},15,{'code':rgb,'settings':colours})
+    pair=keyed.replace('/leaf/sunrise','/WV1-SHAMROCK/eclipse~39DAD3~7322B6/25.4')
+    case('studio-keyed',{'mode':'code','code':pair},17,{'code':pair,'settings':{**colours,'pole_mm':25.4,'keyed':True}})
+    case('studio-missing-rear',{'mode':'code','code':rgb.split('~7322')[0]},fail='both rotor colours')
+    case('studio-malformed',{'mode':'code','code':rgb.replace('39DAD3','FF00GG')},fail='#RRGGBB')
     case('bad-code',{'mode':'code','code':'WC2/bad'},fail='complete')
     for d in [12,19.05,25.4,32]:
         case('pole-'+str(d),dict(pole_mm=d),15,{'code':plain+'/'+str(d)})

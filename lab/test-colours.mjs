@@ -1,9 +1,9 @@
-// From lab, run after node bundle.mjs --air. Test the actual Studio WASM, JSON, 3MF and browser interface.
+// From lab, run after node bundle.mjs --air. Add --core-only to skip browser checks.
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {unzipSync,strFromU8} from 'fflate';
-import {makeEngine} from './engine.js';
+import {makeEngine,convertRecipe,restoreDesign} from './engine.js';
 import {bundleKit,designRecord} from './print.js';
 import {parseHex} from './colours.js';
 
@@ -28,14 +28,31 @@ for(const field of fields){
 }
 assert.deepEqual(cfg,old);
 for(const name of Object.keys(prev)){
-  if(name.endsWith('.model')||name.includes('pick_')||name.includes('model_settings'))assert.deepEqual(files[name],prev[name],name);
+  if(name==='3D/3dmodel.model'){
+    const model=read(files,name);
+    assert(model.includes(custom.code));
+    assert.equal(model.replace(custom.code,basic.code),read(prev,name));
+  }else if(name.endsWith('.model')||name.includes('pick_')||name.includes('model_settings')){
+    assert.deepEqual(files[name],prev[name],name);
+  }
 }
-assert.equal(custom.code,basic.code);
+assert(basic.code.endsWith('/eclipse'));
+assert.equal(custom.code,basic.code+'~FF0000~0000FF');
 assert.deepEqual(custom.parts.slice(0,2).map(p=>p.color),inks);
 assert.deepEqual(custom.report,basic.report);
 assert.deepEqual(custom.plan,basic.plan);
 assert.deepEqual(custom.parts.slice(2),basic.parts.slice(2));
-assert.deepEqual(build({mode:'code',code:custom.code}).settings.palette,'eclipse');
+const fromCode=code=>build({construction:'air',mode:'code',code});
+const restored=fromCode(custom.code);
+assert.deepEqual(restored.settings,custom.settings);
+assert.equal(restored.code,custom.code);
+assert.deepEqual(restored.parts.slice(0,2).map(p=>p.color),inks);
+assert.equal(fromCode(basic.code+'~ff0000~0000ff').code,custom.code);
+assert.equal(fromCode(basic.code).settings.rotor_colours,undefined);
+for(const suffix of ['~FF0000','~FF0000~','~fff~0000FF','~#FF0000~#0000FF','~FF0000~0000FF~000000','~FF0000~zzzzzz']){
+  assert.throws(()=>fromCode(basic.code+suffix));
+}
+assert.throws(()=>convertRecipe(build({}).code+'~FF0000~0000FF'));
 assert.equal(parseHex('  #abc '),'#AABBCC');
 assert.equal(parseHex('000000'),'#000000');
 for(const bad of ['#abcdef00','<b>bad!','1234','#12xxab','0','##fff','#🤍00']){
@@ -45,9 +62,25 @@ for(const bad of ['#abcdef00','<b>bad!','1234','#12xxab','0','##fff','#🤍00'])
 }
 const split=unzipSync(bundleKit(custom,build({...custom.settings,layout:'fit'})));
 const saved=JSON.parse(read(split,'WindCraft.json'));
-assert.deepEqual(saved.preview.rotorColours,inks);
-assert.deepEqual(saved.settings,basic.settings);
-assert.deepEqual(designRecord(custom,{},undefined).preview,saved.preview);
+assert.equal(saved.code,custom.code);
+assert.deepEqual(saved.settings,custom.settings);
+assert.deepEqual(restoreDesign(build,saved),custom.settings);
+assert.equal(designRecord(custom,{},undefined).preview.rotorColours,undefined);
+const originalFile=designRecord(basic,{windUnit:'mph'},{brim:true});
+const legacy={...originalFile,preview:{...originalFile.preview,rotorColours:['#ff0000','#0000ff']}};
+assert.deepEqual(restoreDesign(build,originalFile),basic.settings);
+assert.deepEqual(restoreDesign(build,legacy),custom.settings);
+assert.deepEqual(restoreDesign(build,{...saved,preview:legacy.preview}),custom.settings);
+const mismatch={...basic.settings,diameter:192};
+for(const bad of [{...legacy,settings:mismatch},{...saved,code:basic.code},
+                  {...saved,settings:basic.settings},{...saved,code:custom.code.replace('FF0000','123456')}]){
+  assert.throws(()=>restoreDesign(build,bad),/does not match/);
+}
+assert.throws(()=>restoreDesign(build,{...saved,preview:{rotorColours:[...inks].reverse()}}),/disagree/);
+for(const bad of [null,{},'red',[],[inks[0]],[...inks,'#123456'],['#abc',inks[1]],[inks[0],null]]){
+  assert.throws(()=>restoreDesign(build,{...legacy,preview:{rotorColours:bad}}),/rotor colours/);
+  assert.throws(()=>restoreDesign(build,{...saved,settings:{...saved.settings,rotor_colours:bad}}),/rotor colours/);
+}
 for(const colour of inks){
   assert(read(split,'Start here.txt').includes(colour));
   const models=Object.keys(split).filter(k=>k.startsWith('Plates/')).map(k=>read(unzipSync(split[k]),'3D/3dmodel.model'));
@@ -58,16 +91,27 @@ for(const colour of inks){
 }
 const rgb=['#000000','#FFFFFF'];
 for(const p of [{double:false},{bearing:true,keyed:true},{tail:'community',community_vane:'smiley',leaf_veins:true}]){
-  const s=build({...basic.settings,...p,rotor_colours:rgb}).settings;
+  const design=build({...basic.settings,...p,rotor_colours:rgb});
+  const s=fromCode(design.code).settings;
+  assert.deepEqual(s.rotor_colours,rgb);
+  assert.equal(build(s).code,design.code);
   verifyProfile(unzipSync(build.saveU1(s)),rgb);
 }
-console.log('Verified exact U1 colours, unchanged geometry, all four profile arrays, separate 3MF materials, fit samples and legacy settings.');
+console.log('Verified WC2 colours, 2.6 migration, malformed and conflicting files, U1 colours, unchanged geometry, all four profile arrays, separate 3MF materials and fit samples.');
+if(process.argv.includes('--core-only'))process.exit(0);
 const browser=await chromium.launch({...(process.env.WC_TEST_BRAVE?{executablePath:process.env.WC_TEST_BRAVE}:{channel:'msedge'}),
   headless:true,args:['--disable-background-networking','--disable-sync',process.argv.includes('--cpu')?'--disable-webgl':'--enable-unsafe-swiftshader']});
 const errors=[];
 try{
   const page=await browser.newPage({offline:true,serviceWorkers:'block',reducedMotion:'reduce',acceptDownloads:true,
     viewport:{width:1420,height:940}});
+  // Capture exactly what Copy code writes without touching the system clipboard.
+  await page.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:{
+    writeText:async text=>{
+      if(window.denyCopy)throw Error('Clipboard unavailable');
+      window.copiedCode=text;
+    }
+  }}));
   page.setDefaultTimeout(11000);
   page.on('pageerror',e=>errors.push(String(e)));
   const $=q=>page.locator(q);
@@ -78,9 +122,15 @@ try{
     return readFileSync(await download.path());
   };
   const save=async()=>JSON.parse(await dump('#save'));
+  const copy=async()=>{
+    await page.evaluate(()=>{window.copiedCode=null;});
+    await click('#copy');
+    return page.evaluate(()=>window.copiedCode);
+  };
   const load=async file=>{
     await click('#open');
-    await $('#readFile').setInputFiles({name:'test.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(file))});
+    if(typeof file==='string')await $('#code').fill(file);
+    else await $('#readFile').setInputFiles({name:'test.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(file))});
     await click('#apply');
   };
   const hex=async(side,v)=>{await $('#'+side+'Hex').fill(v);await $('#'+side+'Hex').press('Enter');await frames();};
@@ -90,6 +140,7 @@ try{
   await $('#patterns img').first().waitFor();await frames();
   await click('[data-palette="eclipse"]');
   const original=await save(),namedPicture=await sample();
+  assert.equal(await copy(),basic.code);
   await click('#customColours summary');
   assert.deepEqual(await displayed(),['#F2EDDA','#273146']);
   await $('#frontColour').fill('#ff0000');await frames();
@@ -98,11 +149,24 @@ try{
   assert.notEqual(await sample(),namedPicture);
   assert.equal(await $('#palette-name').innerText(),'Custom');
   assert.equal(await $('#colours button.on').count(),0);
-  assert.match(await $('#colourRecipe').innerText(),/Eclipse/);
+  assert.match(await $('#colourRecipe').innerText(),/custom rotor colours.*WindCraft 2\.7\.0\+/);
+  assert.match(await $('#colourHelp').innerText(),/Copy code/);
   const customFile=await save();
-  assert.deepEqual(customFile.preview.rotorColours,inks);
-  assert.deepEqual(customFile.settings,original.settings);
-  assert.equal(customFile.code,original.code);
+  assert.equal(customFile.preview.rotorColours,undefined);
+  assert.deepEqual(customFile.settings,{...original.settings,rotor_colours:inks});
+  assert.equal(customFile.code,custom.code);
+  const copied=await copy();
+  assert.equal(copied,custom.code);
+  assert.equal(copied,await $('#recipe').inputValue());
+  assert.match(await $('#toast').innerText(),/copied with custom rotor colours/);
+  await page.evaluate(()=>{window.denyCopy=true;});
+  assert.equal(await copy(),null);
+  assert.equal(await $('#recipe').evaluate(el=>el.value.slice(el.selectionStart,el.selectionEnd)),copied);
+  await page.evaluate(()=>{window.denyCopy=false;});
+  await load(original.code);assert.deepEqual(await save(),original);
+  await load(copied);assert.deepEqual(await displayed(),inks);
+  assert.match(await $('#toast').innerText(),/Custom rotor colours loaded/);
+  assert.deepEqual(await save(),customFile);
   await click('#swapColours');assert.deepEqual(await displayed(),[...inks].reverse());
   await click('#undo');assert.deepEqual(await displayed(),inks);
   await click('#redo');assert.deepEqual(await displayed(),[...inks].reverse());
@@ -114,9 +178,31 @@ try{
   await load(customFile);
   assert(!await $('#modal').isVisible(),await $('#importError').textContent());
   assert.deepEqual(await save(),customFile);
-  const bad={...customFile,preview:{...customFile.preview,rotorColours:['#010203','invalid']}};
-  await load(bad);assert.match(await $('#importError').innerText(),/rotor colours/);await click('#close');
+  // The last edit commits on blur when the user immediately clicks Copy code.
+  const local={bed:245,margin:7,wind:5.7};
+  await load({...original,settings:{...original.settings,...local}});
+  await hex('front','#39dad3');
+  await $('#rearHex').fill('7322b6');
+  const example=await copy();
+  assert.equal(example,original.code+'~39DAD3~7322B6');
+  await load(example+'/25.4');
+  const transfer=await copy();
+  assert.equal(transfer,example+'/25.4');
+  if(process.argv.includes('--show-code'))console.log(transfer);
+  assert.deepEqual((await save()).settings,{...original.settings,...local,pole_mm:25.4,rotor_colours:['#39DAD3','#7322B6']});
+  await load({...original,preview:{...original.preview,rotorColours:legacy.preview.rotorColours}});
+  assert.deepEqual(await displayed(),inks);
   assert.deepEqual(await save(),customFile);
+  assert.equal(await copy(),copied);
+  for(const [bad,message] of [
+    [{...customFile,preview:{rotorColours:['#010203','invalid']}},/rotor colours/],
+    [{...customFile,preview:{rotorColours:[...inks].reverse()}},/disagree/],
+    [{...customFile,code:original.code},/does not match/],
+    [original.code+'~FF0000',/rotor colours/]
+  ]){
+    await load(bad);assert.match(await $('#importError').innerText(),message);await click('#close');
+    assert.deepEqual(await save(),customFile);
+  }
   await click('#export');
   const pack=unzipSync(await dump('#getZip'));
   assert.deepEqual(JSON.parse(read(pack,'WindCraft.json')),customFile);
@@ -137,7 +223,7 @@ try{
     },{graphic,channel});
     assert(hits>500,'No custom rotor colour in U1 preview '+plate);
   }
-  console.log('Both rotor thumbnail colours, download, preview, ZIP, Undo/Redo, swap and JSON round trip passed.');
+  console.log('Clipboard, manual copy, WC2 paste, 2.6 import, conflicting file recovery, thumbnails, ZIP, Undo/Redo, swap and JSON round trip passed.');
   for(const width of [1440,1024,768,390,320]){
     await page.setViewportSize({width,height:900});await frames();
     await $('#customColours').scrollIntoViewIfNeeded();
@@ -147,9 +233,13 @@ try{
   }
   await click('label:has([data-key="double"])');assert(!await $('#rearColour').isVisible());assert(!await $('#swapColours').isVisible());
   await hex('front','112233');
+  const single=await copy();
+  assert(single.endsWith('/eclipse~112233~0000FF'));
+  await load(original.code);await load(single);assert(!await $('#rearColour').isVisible());
   await click('label:has([data-key="double"])');assert.deepEqual(await displayed(),['#112233','#0000FF']);
   await click('[data-palette="berry"]');assert(!await $('#colourRecipe').isVisible());
-  assert.equal((await save()).preview.rotorColours,undefined);
+  assert.equal((await save()).settings.rotor_colours,undefined);
+  assert.equal((await copy()).includes('~'),false);
   await load(original);assert.deepEqual(await save(),original);
   assert.deepEqual(errors,[]);
   console.log('Named palette recovery, single rotor and narrow colour controls passed.');

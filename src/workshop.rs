@@ -98,6 +98,20 @@ pub fn sheet(s: &Settings, p: &crate::u1::Project) -> String {
 }
 
 fn custom_notes(s: &Settings, o: &crate::u1::Options, native: bool, lines: &mut Vec<String>) {
+    use crate::u1::Scope;
+    if let Some([front, rear]) = &s.rotor_colours {
+        let inks = match o.scope {
+            Scope::All | Scope::Rotors if s.double => Some(format!("Front {front} · Rear {rear}")),
+            Scope::All | Scope::Rotors | Scope::Front => Some(format!("Front {front}")),
+            Scope::Rear => Some(format!("Rear {rear}")),
+            _ => None,
+        };
+        if let Some(inks) = inks {
+            lines.push(format!(
+                "Studio colours · {inks}. Match the filaments in your slicer."
+            ));
+        }
+    }
     if let Some(custom) = &o.custom {
         let kit = o.scope != crate::u1::Scope::Vane;
         if !kit {
@@ -144,7 +158,7 @@ pub(crate) fn project_sheet(
         "WINDCRAFT    /    SNAPMAKER U1".to_string(),
         p.name.clone(),
         String::new(),
-        "WHAT TO BUY OR HAVE ON HAND FOR THE COMPLETE DESIGN".into(),
+        "WHAT YOU WILL NEED FOR THE COMPLETE DESIGN".into(),
     ];
     let list = shopping(s);
     if list.is_empty() {
@@ -255,7 +269,7 @@ pub fn portable_sheet(
     }
     lines.extend([
         "".into(),
-        "WHAT TO BUY OR HAVE ON HAND FOR THE COMPLETE DESIGN".into(),
+        "WHAT YOU WILL NEED FOR THE COMPLETE DESIGN".into(),
     ]);
     let parts = shopping(s);
     if parts.is_empty() {

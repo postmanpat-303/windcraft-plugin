@@ -2,7 +2,6 @@ import {palettes} from './catalog.js';
 
 const byId=id=>document.getElementById(id);
 const palette=s=>palettes.find(q=>q[0]===s.palette);
-export const paletteName=s=>palette(s)[1];
 const pair=s=>s.rotor_colours??palette(s).slice(2);
 export function parseHex(input){
   const hex=input.trim().replace(/^#/,'').toUpperCase();
@@ -48,7 +47,7 @@ export function setupColours(settings,apply){
   return function sync(){
     const s=settings(),custom=!!s.rotor_colours,colours=pair(s);
     panel.classList.toggle('active',custom);
-    byId('palette-name').textContent=custom?'Custom':paletteName(s);
+    byId('palette-name').textContent=custom?'Custom':palette(s)[1];
     byId('pairPreview').style.background=s.double?
       'linear-gradient(125deg,'+colours[0]+' 50%,'+colours[1]+' 50%)':colours[0];
     controls.forEach(([well,text],i)=>{
@@ -56,9 +55,9 @@ export function setupColours(settings,apply){
       if(document.activeElement!==text)text.value=colours[i];
     });
     byId('colourRecipe').hidden=!custom;
-    byId('colourRecipe').textContent='This code uses '+paletteName(s)+'. Choose Save design to keep your exact colours.';
+    byId('recipe').setAttribute('aria-describedby',custom?'recipeHint colourRecipe':'recipeHint');
     byId('colourHelp').textContent=custom?
-      'Studio files and U1 projects keep your colours. The SolidCraft code uses '+paletteName(s)+'.':
+      'Copy code, Save design and U1 projects keep your colours. Choose a palette above to go back.':
       'Pick a colour or enter a hex code. Choose a palette above to go back.';
   };
 }

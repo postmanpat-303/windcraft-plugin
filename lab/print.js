@@ -132,12 +132,8 @@ function explain(k,parts,u1,unit) {
   }
   return instructions.join('\r\n')+'\r\n';
 }
-// Older Studio versions validate every settings key. Store the RGB pair
-// alongside preview preferences so they can still read the named palette.
 export function designRecord(k,preview,u1){
-  const {rotor_colours:colours,...settings}=k.settings;
-  if(colours)preview={...preview,rotorColours:colours};
-  return {version:1,code:k.code,settings,preview,u1};
+  return {version:1,code:k.code,settings:k.settings,preview,u1};
 }
 export function bundleKit(k,fit,preview,u1){
   const data={},parts=printParts(k);

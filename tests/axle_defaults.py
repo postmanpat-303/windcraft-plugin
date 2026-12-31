@@ -1,6 +1,6 @@
 """Exercise WindCraft 2.4 axle choices and real 2.3 documents in disposable CLI profiles.
 
-Run python -B tests/axle_defaults.py --reviewed <reviewed-2.6.0-zip-sha256>.
+Run python -B tests/axle_defaults.py --reviewed <reviewed-2.7.0-zip-sha256>.
 Both release ZIPs default to dist/. No installed plugins or user designs are needed.
 """
 import argparse
@@ -134,7 +134,7 @@ def check_export(h, result, options, report, axle):
     assert not set(names).intersection(report['hardware'])
     sheet = (h.folder / result['workshop']).read_text(encoding='utf-8')
     assert report['code'] in sheet
-    purchases = sheet.split('WHAT TO BUY', 1)[1].split('\n\n', 1)[0].splitlines()[1:]
+    purchases = sheet.split('WHAT YOU WILL NEED', 1)[1].split('\n\n', 1)[0].splitlines()[1:]
     assert purchases == ['[ ] ' + item for item in report['shopping']], purchases
     if options.get('scope') == 'axle':
         expected = [axle, 'Axle key']
@@ -178,12 +178,12 @@ def reopen(h, path, axle, gap, *exports):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--reviewed', required=True, help='Reviewed 2.6.0 primary ZIP SHA-256')
+    parser.add_argument('--reviewed', required=True, help='Reviewed 2.7.0 primary ZIP SHA-256')
     parser.add_argument('--legacy-archive', type=Path, default=ROOT / 'dist/WindCraft-2.3.0.zip')
     args = parser.parse_args()
     if not __debug__:
         parser.error('Run with assertions enabled.')
-    h = install(ROOT / 'dist/WindCraft-2.6.0.zip', args.reviewed.lower(), '2.6.0')
+    h = install(ROOT / 'dist/WindCraft-2.7.0.zip', args.reviewed.lower(), '2.7.0')
     print('Private test folder', h.home, flush=True)
     old = install(args.legacy_archive, OLD_SHA, '2.3.0')
     original = build(old, 'original-608', {}, STEEL, 10)

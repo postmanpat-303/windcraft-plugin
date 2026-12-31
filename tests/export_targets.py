@@ -87,7 +87,7 @@ def check(h):
         if r['workshop']:
             sheet=payload['Workshop.txt'].decode('utf8')
             assert r['code'] in sheet and 'Snapmaker' not in sheet and '100%' in sheet
-            assert 'nozzle' in sheet and 'WHAT TO BUY' in sheet
+            assert 'nozzle' in sheet and 'WHAT YOU WILL NEED' in sheet
             assert all(p in sheet for p in r['plates'])
             assert opts.get('name','') in sheet
             assert 'Printer G-code' not in sheet
