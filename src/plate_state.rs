@@ -217,7 +217,7 @@ pub fn hints(model: Result<&Value, String>, v: &Value, choose: bool) -> Value {
 
 pub fn verified_features(d: &Value, state: &Value) -> Result<Vec<u64>, String> {
     let problem = || {
-        "This kit has been changed or has later features. Rebuild in a fresh design using the recipe from WindCraft report.".to_string()
+        "This kit has been changed or has later features. Export plates uses the saved recipe and cannot include manual edits. In a new design, load the code from WindCraft report and choose your tail before building.".to_string()
     };
     let ids = d["ids"].as_array().ok_or_else(problem)?;
     let names = d["parts"].as_array().ok_or_else(problem)?;

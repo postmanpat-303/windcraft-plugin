@@ -579,6 +579,9 @@ def expected_slot(name):
 
 def compare_native(parts, settings, layout, mill, fits, spares, colors):
     main, coupons = native(settings, layout, mill)
+    # U1 slot 3 supplies the vane, thrust sleeves and bearing supports.
+    # The assembly shows the fittings in mint even for a custom-coloured vane.
+    vane_color = next((p['color'] for p in main['parts'] if p['name'].endswith(' tail')), None)
     required = {p['name']:p for p in main['parts'] if not p['hardware']}
     if layout == 'rotors':
         required = {n:p for n,p in required.items() if n.endswith('CW')}
@@ -597,6 +600,8 @@ def compare_native(parts, settings, layout, mill, fits, spares, colors):
             require(same_geometry(part, required[source]), f'Mesh differs from the native recipe for {name}')
             require(part.slot == expected_slot(source), f'Unexpected filament assignment for {name}')
             color = required[source].get('color')
+            if vane_color and source.endswith((' sleeve', ' support')):
+                color = vane_color
             if color and (source.endswith('CW') or part.slot in (3, 4)):
                 require(colors[part.slot - 1][:7].upper() == color.upper(),
                         f'Wrong palette color for {name}')

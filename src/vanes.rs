@@ -12,6 +12,38 @@ mod tests;
 type P = [f64; 2];
 pub type Loops = Vec<Vec<P>>;
 
+// Keep each fixed design's printable outline and original CAD features together.
+pub(crate) struct CommunityVane {
+    pub name: &'static str,
+    pub colour: &'static str,
+    outline: &'static str,
+    pub features: &'static str,
+}
+
+pub(crate) fn community(id: &str) -> Option<CommunityVane> {
+    Some(match id {
+        "smiley" => CommunityVane {
+            name: "Acid Smiley",
+            colour: "gold",
+            outline: include_str!("vanes/smiley.json"),
+            features: include_str!("vane_native/smiley.json"),
+        },
+        "shamrock" => CommunityVane {
+            name: "Shamrock",
+            colour: "green",
+            outline: include_str!("vanes/shamrock.json"),
+            features: include_str!("vane_native/shamrock.json"),
+        },
+        "fart" => CommunityVane {
+            name: "Fart Tail",
+            colour: "gold",
+            outline: include_str!("vanes/fart.json"),
+            features: include_str!("vane_native/fart.json"),
+        },
+        _ => return None,
+    })
+}
+
 fn slot(z: f64) -> Vec<P> {
     let [dy, dz] = TAIL_KEY_HALF_SIZE;
     vec![
@@ -80,16 +112,12 @@ fn pennant(p: &mut Vec<P>) {
 /// Return the CCW perimeter and CW cutouts of a named vane. Lettering is
 /// available on round, shield and pennant blanks. Community art stays fixed.
 pub fn profile(id: &str, text: &str) -> Result<Loops, String> {
+    if let Some(vane) = community(id) {
+        return serde_json::from_str(vane.outline)
+            .map_err(|e| format!("Invalid {id} outline. {e}"));
+    }
     let mut outline = vec![[40.35, -54.0], [56.0, -54.0]];
     let centre = match id {
-        "smiley" | "shamrock" => {
-            let source = if id == "smiley" {
-                include_str!("vanes/smiley.json")
-            } else {
-                include_str!("vanes/shamrock.json")
-            };
-            return serde_json::from_str(source).map_err(|e| format!("Invalid {id} outline. {e}"));
-        }
         "round" => {
             round(&mut outline);
             [141.0, 0.0]

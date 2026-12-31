@@ -1,4 +1,4 @@
-//! Standalone SolidCraft 0.78 designs. The two community feature lists are
+//! Standalone SolidCraft 0.78 designs. The community feature lists are
 //! the original fixed curves and extrusions, stripped of the assembly and its
 //! metadata. Personal designs use the same planar rings as the print mesh.
 //! Omit all optional caches so the reader rebuilds from the actual features.
@@ -37,21 +37,14 @@ pub fn document(
         |(tip, low, high), &[y, z]| (tip.max(y), low.min(z), high.max(z)),
     );
     let mut params = vec![];
-    let (mut features, face) = match id {
-        "smiley" | "shamrock" => {
-            let source = if id == "smiley" {
-                include_str!("vane_native/smiley.json")
-            } else {
-                include_str!("vane_native/shamrock.json")
-            };
-            let features = serde_json::from_str::<Vec<Value>>(source)
-                .map_err(|e| format!("Could not load the {id} sketch. {e}"))?;
-            (features, "F2:start")
-        }
-        "round" | "shield" | "pennant" => {
-            (personalized(loops, tip - 56., &mut params)?, "F2:bottom")
-        }
-        _ => return Err("Unknown vane shape.".into()),
+    let (mut features, face) = if let Some(vane) = crate::vanes::community(id) {
+        let features = serde_json::from_str::<Vec<Value>>(vane.features)
+            .map_err(|e| format!("Could not load the {id} sketch. {e}"))?;
+        (features, "F2:start")
+    } else if matches!(id, "round" | "shield" | "pennant") {
+        (personalized(loops, tip - 56., &mut params)?, "F2:bottom")
+    } else {
+        return Err("Unknown vane shape.".into());
     };
     features[1]["body_names"] = json!([name]);
     features[1]["requested_body_names"] = json!([name]);
@@ -237,15 +230,13 @@ mod tests {
 
     #[test]
     fn original_curves_survive_community_export() {
-        for (id, source, n, curves) in [
-            ("smiley", include_str!("vanes/smiley.json"), 2, 30),
-            ("shamrock", include_str!("vanes/shamrock.json"), 4, 19),
-        ] {
-            let loops: Vec<Vec<Point>> = serde_json::from_str(source).unwrap();
+        for (id, n, curves) in [("smiley", 2, 30), ("shamrock", 4, 19), ("fart", 2, 37)] {
+            let loops = crate::vanes::profile(id, "").unwrap();
             let doc = open(id, &loops);
             let f = doc["features"].as_array().unwrap();
             assert_eq!(f.len(), n);
             assert_eq!(f[0]["sketch"]["curves"].as_array().unwrap().len(), curves);
+            assert_eq!(f[1]["extent"]["distance"], "2.8");
             assert_eq!(doc["print_faces"]["Test tail"]["name"], "F2:start");
         }
     }

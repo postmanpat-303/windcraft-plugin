@@ -4,7 +4,7 @@
 
 [![M8 × 100 mm bolt + two 608 bearings · Open the interactive player](../../gallery/guide-steel.webp)](https://postmanpat-303.github.io/windcraft-plugin/#steel)
 
-**Double sunflower** · 13 steps · 1:06 · [Download MP4](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.5.0/steel-bolt.mp4) · [All four guides](../../ASSEMBLY.md)
+**Double sunflower** · 13 steps · 1:06 · [Download MP4](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.5.1/steel-bolt.mp4) · [All four guides](../../ASSEMBLY.md)
 
 Supply a partly threaded M8 × 1.25 × 100 mm steel bolt, an M8 washer, an M8 nylon locknut, two sealed 608 bearings and a pole. Turn on **Use 608 bearings** and leave **Print 608 axle** off.
 
@@ -28,6 +28,6 @@ Select a step to open the model at that point. Press **Play** to watch it once. 
 | [12 · Check the full stack](https://postmanpat-303.github.io/windcraft-plugin/#steel/12/study) | Check that the spacers sit on the inner rings and the seals turn freely. |
 | [13 · Check both directions](https://postmanpat-303.github.io/windcraft-plugin/#steel/13/study) | Viewed from the nose, the front turns anticlockwise and the rear turns clockwise. Test by hand first. |
 
-**Next** · [D · Tail, swivel and pole](mount.md) · [Six example plates for Snapmaker U1](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.5.0/steel-bolt-u1.3mf)
+**Next** · [D · Tail, swivel and pole](mount.md) · [Six example plates for Snapmaker U1](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.5.1/steel-bolt-u1.3mf)
 
 [Hardware checklist](../../examples/hardware.pdf) · [WindCraft on Workshop](https://workshop.solidcraft.io/plugin/mrgreen/windcraft)

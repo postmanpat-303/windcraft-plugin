@@ -68,6 +68,7 @@ fn community_outlines_keep_the_original_slots_and_apertures() {
     for (shape, holes, y, bottom, top) in [
         ("smiley", 5, 199.0, -67.0, 57.0),
         ("shamrock", 26, 199.45264, -69.89408, 55.93215),
+        ("fart", 5, 198.14071, -66.14157, 55.03949),
     ] {
         let loops = profile(shape, "").unwrap();
         assert_eq!(loops, profile(shape, "ignored").unwrap());
@@ -78,6 +79,15 @@ fn community_outlines_keep_the_original_slots_and_apertures() {
         assert_eq!(lo, [-1.4, bottom, -y]);
         assert_eq!(hi, [1.4, top, -40.35]);
     }
+}
+
+#[test]
+fn fart_tail_print_volume_tracks_the_original_curved_solid() {
+    let loops = profile("fart", "").unwrap();
+    let volume = mesh(&loops).unwrap().volume();
+    // The print profile samples the original curves. Allow 0.05% for the chords.
+    let original = 9_512.53 * 2.8;
+    assert!((volume - original).abs() < 0.0005 * original, "{volume}");
 }
 
 #[test]

@@ -7,7 +7,7 @@ use crate::{u1, workshop};
 
 const COUNTER: &str = "u1.serial";
 const RELATIVE: &str = "u1.subfolder";
-const APPROVED_HINT: &str = "The folder chosen at installation. To check or grant write access to ‘plates’, review WindCraft in Preferences → Plugins.";
+const APPROVED_HINT: &str = "The folder chosen at installation. Check write access to ‘plates’ in Preferences → Plugins. For other locations use File → Export → Additional Formats → WindCraft plates with Save As.";
 const CHILD_HINT: &str =
     "Enter a name such as Garden or Garden/Blue. Missing subfolders are created when you save.";
 
@@ -106,6 +106,7 @@ pub(super) fn dialog(d: &Value, v: &Value) -> Reply<Value> {
     // clean install the host knows the folder but the plugin knows only its
     // grant name. Don't show Browse until we can validate an absolute path.
     if loc.root.is_empty() {
+        hints["other_folders"] = json!({"visible":false});
         let last = last_child()?.unwrap_or_default();
         let mode = if last.is_empty() {
             "approved"
@@ -132,11 +133,14 @@ pub(super) fn dialog(d: &Value, v: &Value) -> Reply<Value> {
     }
     hints["save_to"] = json!({"visible":false});
     hints["subfolder"] = json!({"visible":false});
-    if let Ok(t) = loc.select(v["destination"].as_str()) {
-        if t.location.destination != t.location.root {
-            hints["scope"] = json!({"hint":format!("Approved folder · {} · Use File → Export → Additional Formats for other locations.",loc.root)});
+    let route = "For another drive, choose Additional Formats → WindCraft plates with the Save As companion.";
+    let help = match loc.select(v["destination"].as_str()) {
+        Ok(t) if t.location.destination != t.location.root => {
+            format!("Approved folder · {} · {route}", loc.root)
         }
-    }
+        _ => route.to_string(),
+    };
+    hints["other_folders"] = json!({"hint":help});
     hints["destination"] =
         json!({"default":loc.destination,"hint":loc.hint(v["destination"].as_str())});
     Ok(hints)

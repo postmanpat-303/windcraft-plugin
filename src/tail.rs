@@ -25,15 +25,12 @@ impl Design {
     }
 
     fn gallery(id: &str) -> Result<Self, String> {
-        let colour = match id {
-            "smiley" => "gold",
-            "shamrock" => "green",
-            _ => return Err("Choose Acid Smiley, Shamrock or Paste a vane code.".into()),
-        };
+        let vane = vanes::community(id)
+            .ok_or("Choose Acid Smiley, Shamrock, Fart Tail or Paste a vane code.")?;
         Ok(Self {
             id: id.into(),
             text: String::new(),
-            colour: colour.into(),
+            colour: vane.colour.into(),
         })
     }
 
@@ -58,21 +55,20 @@ impl Design {
     }
 
     pub fn is_gallery(&self) -> bool {
-        matches!(self.id.as_str(), "smiley" | "shamrock")
+        vanes::community(&self.id).is_some()
     }
 
     pub fn name(&self) -> &'static str {
         match self.id.as_str() {
-            "smiley" => "Acid Smiley",
-            "shamrock" => "Shamrock",
             "round" => "Round",
             "shield" => "Shield",
             "pennant" => "Pennant",
-            _ => "WindCraft",
+            _ => vanes::community(&self.id).map_or("WindCraft", |v| v.name),
         }
     }
     pub fn body(&self) -> String {
-        format!("{} tail", self.name())
+        // The complete-kit plate planner recognises the lowercase " tail" suffix.
+        format!("{} tail", self.name().trim_end_matches(" Tail"))
     }
     pub fn title(&self) -> String {
         if self.text.is_empty() {
@@ -190,13 +186,32 @@ mod tests {
         assert!(!s.bearing);
         let full = s.encode();
         assert_eq!(Settings::decode(&full).unwrap().encode(), full);
-        for id in ["smiley", "shamrock"] {
+        for id in ["smiley", "shamrock", "fart"] {
             v["vane_code"] = json!(format!("WV1-{id}"));
             let t = Settings::from_json(v.clone()).unwrap();
             assert_eq!(t.tail, "community");
             assert_eq!(t.community_vane, id);
+            assert!(t.vane_code.is_empty());
+            assert_eq!(t.tail_token(), format!("WV1-{}", id.to_ascii_uppercase()));
             assert_eq!(Settings::decode(&t.encode()).unwrap().community_vane, id);
         }
+    }
+    #[test]
+    fn fart_tail_selection_matches_the_pasted_code() {
+        let s = Settings::from_json(json!({
+            "construction":"air", "tail":"community", "community_vane":"fart",
+            "vane_text":"TEST", "vane_colour":"ink"
+        }))
+        .unwrap();
+        let d = s.vane().unwrap().unwrap();
+        assert_eq!(d, Design::parse(" wv1-Fart ").unwrap());
+        assert_eq!(d.code(), "WV1-FART");
+        assert_eq!(d.title(), "Fart Tail");
+        assert_eq!(d.body(), "Fart tail");
+        assert_eq!(d.colour, "gold");
+        assert_eq!(d.hex(), "#FFDF00");
+        assert!(d.text.is_empty());
+        assert!(s.encode().contains("/WV1-FART/"));
     }
     #[test]
     fn bounded_recipes_and_private_drafts() {
@@ -206,6 +221,8 @@ mod tests {
             "WC2/foo",
             "WV1-CAT",
             "WV1-SMILEY-INK",
+            "WV1-FART-GOLD",
+            "WV1-FART-GOLD-A",
             "WV1-SHIELD-INK-",
             "WV1-ROUND-GOLD-abcde",
             "WV1-PENNANT-BLUE-X!",

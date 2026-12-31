@@ -4,7 +4,7 @@
 
 [![Tail, swivel and pole · Open the interactive player](../../gallery/guide-mount.webp)](https://postmanpat-303.github.io/windcraft-plugin/#mount)
 
-**Double sunflower** · 11 steps · 0:57 · [Download MP4](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.5.0/tail-and-pole.mp4) · [All four guides](../../ASSEMBLY.md)
+**Double sunflower** · 11 steps · 0:57 · [Download MP4](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.5.1/tail-and-pole.mp4) · [All four guides](../../ASSEMBLY.md)
 
 Choose any of the three shaft assemblies. Print the tail, two tail keys, swivel yoke, mast and retaining keys. The example uses a 24.3 mm pole. Enter your own measured diameter before printing.
 

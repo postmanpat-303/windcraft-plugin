@@ -33,6 +33,7 @@ fn main() -> Result<(), String> {
     for (id, ink) in [
         ("smiley", "#FFDF00"),
         ("shamrock", "#159657"),
+        ("fart", "#FFDF00"),
         ("round", "#078CBA"),
         ("shield", "#EF5849"),
         ("pennant", "#263854"),

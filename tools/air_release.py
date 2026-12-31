@@ -7,7 +7,7 @@ from manifest import ROOT, PACKAGE, make, eq, no, all_of, STYLES
 WORK=ROOT/'work'
 TARGET=WORK/'u1-release'/'windcraft'
 ART=WORK/'air-art'
-VERSION='2.5.0'
+VERSION='2.5.1'
 SLICERS=json.loads((ROOT/'src/u1/slicers.json').read_text(encoding='utf-8'))
 OUT=ROOT/'dist'/f'WindCraft-{VERSION}.zip'
 SAVE_AS=ROOT/'dist'/f'WindCraft-Save-As-{VERSION}.zip'
@@ -16,6 +16,7 @@ IMAGE='x-solidcraft-image'
 VISIBLE='x-solidcraft-visible-when'
 DEFAULTS='x-solidcraft-defaults'
 AIR_PRESETS=json.loads((ROOT/'air-presets.json').read_text(encoding='utf-8'))
+COMMUNITY=[('smiley','Acid Smiley'),('shamrock','Shamrock'),('fart','Fart Tail')]
 
 def information(title):
     return {'type':'string','title':title,'default':'','maxLength':768,
@@ -52,8 +53,12 @@ def save_entry(choose=False):
            description='Use the plates folder chosen during installation or a subfolder inside it.'),
       'subfolder':{'type':'string','title':'Subfolder','maxLength':160,VISIBLE:eq('save_to','subfolder'),
            'description':'Type a name such as Garden or Garden/Blue. WindCraft will create missing subfolders.'},
-      'destination':dict(type='string',title='Save to',format='directory',maxLength=760,
-           description='Browse for a subfolder or paste its full path. For another folder, use File → Export → Additional Formats → WindCraft plates.'),
+      'destination':dict(type='string',title='Quick save',format='directory',maxLength=760,
+           description='Browse only inside your approved plates folder. If SolidCraft denies a path, browse back to that folder or cancel and reopen Export plates.'),
+      # SolidCraft drops live hints if a directory is outside the grant. Keep
+      # the one-off route readable even with just the declared fields.
+      'other_folders':{**information('Other folders'),'default':'File → Export',
+           'description':'Cancel and choose File → Export → Additional Formats → WindCraft plates. The optional Save As companion lets you pick a folder or ZIP.'},
       'scope':dict(type='string',title='Parts',default='all',oneOf=[
           dict(const=key,title=label) for key,label in [
             ('all','Complete kit'),('rotors','Rotors only'),('front','Front rotor'),
@@ -89,6 +94,7 @@ def save_entry(choose=False):
         fields.pop('save_to')
         fields.pop('subfolder')
         fields.pop('destination')
+        fields.pop('other_folders')
         fields['name']['description']='Optional. Choose a different name to keep both copies in the same folder.'
         schema.pop('x-solidcraft-submit-label')
         schema.pop('x-solidcraft-preview')
@@ -158,8 +164,7 @@ def manifest():
             def shapes(label,items,visible):
                 return {'type':'string','title':label,'default':items[0][0],VISIBLE:visible,
                         'oneOf':[{'const':key,'title':title,IMAGE:'tiles/vane-'+key+'.png'} for key,title in items]}
-            ordered['community_vane']=shapes('Community design',
-                [('smiley','Acid Smiley'),('shamrock','Shamrock'),('code','Paste a vane code')],gallery)
+            ordered['community_vane']=shapes('Community design', [*COMMUNITY,('code','Paste a vane code')],gallery)
             ordered['vane_code']={'type':'string','title':'Vane code','default':'','maxLength':48,
                 'description':'Paste the WV1 code from a Workshop listing. Only the tail changes.',
                 VISIBLE:all_of(gallery,eq('community_vane','code'))}
@@ -210,14 +215,20 @@ def cases(folder, m):
     keyed=code.replace('/11/180','/27/180')
     case('default',{},15,{'code':plain,'settings':{'construction':'air','bearing':False,'keyed':False,'gap':12.}})
     case('print',{'layout':'print'},14)
-    for id in ['smiley','shamrock']:
-        case('gallery-'+id,{'tail':'community','community_vane':id},15,{'code':plain.replace('/leaf/','/WV1-'+id.upper()+'/')})
+    for id,_ in COMMUNITY:
+        token='WV1-'+id.upper()
+        case('gallery-'+id,{'tail':'community','community_vane':id},15,
+             {'code':plain.replace('/leaf/','/'+token+'/'),'vane_code':token})
     for id in ['round','shield','pennant']:
         case('custom-'+id,{'tail':'custom','vane_shape':id,'vane_text':'Go7','vane_colour':'blue'},15,
              {'code':plain.replace('/leaf/','/WV1-'+id.upper()+'-BLUE-GO7/')})
     case('custom-blank',{'tail':'custom','vane_shape':'shield'},15,{'code':plain.replace('/leaf/','/WV1-SHIELD-GOLD/')})
     case('shared',{'tail':'community','community_vane':'code','vane_code':'wv1-pennant-coral-hi'},15,
          {'code':plain.replace('/leaf/','/WV1-PENNANT-CORAL-HI/')})
+    fart=plain.replace('/leaf/','/WV1-FART/')
+    restored={'code':fart,'vane_code':'WV1-FART','settings':{'construction':'air','tail':'community','community_vane':'fart'}}
+    case('fart-shared',{'tail':'community','community_vane':'code','vane_code':'wv1-fart'},15,restored)
+    case('fart-recipe',{'mode':'code','code':fart},15,restored)
     case('bad-vane',{'tail':'community','community_vane':'code','vane_code':'WV1-X'},fail='Paste a vane code')
     case('bad-text',{'tail':'custom','vane_text':'A/B'},fail='four letters')
     case('shamrock-recipe',{'mode':'code','code':plain.replace('/leaf/','/WV1-SHAMROCK/')},15,{'code':plain.replace('/leaf/','/WV1-SHAMROCK/')})

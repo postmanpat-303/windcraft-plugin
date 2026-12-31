@@ -157,11 +157,11 @@ impl Location {
     pub fn hint(&self, choice: Option<&str>) -> String {
         match self.select(choice) {
             Ok(t) if t.location.root == t.location.destination => format!(
-                "{} · Browse for a subfolder. For other folders use File → Export → Additional Formats.",
+                "{} · Browse only inside this approved folder.",
                 t.location.root
             ),
             Ok(t) => format!(
-                "{} · This subfolder will be remembered after saving.",
+                "{} · Browse only inside the approved folder. Saving remembers this subfolder.",
                 t.location.destination
             ),
             Err(e) if self.root.is_empty() => e,

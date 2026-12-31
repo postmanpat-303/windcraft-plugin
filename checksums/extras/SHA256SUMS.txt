@@ -1,2 +1,2 @@
-830c99e3cd3f0b1885d9bcae66d09c10fbc517c1c6d0087ea2a7cf2c2027eca7  WindCraft-Complete-Kit-2.5.0.zip
-2408b41064a84666a8cb3731a76fffe52ff5412a07b20295c8d961cb00122153  WindCraft-Save-As-2.5.0.zip
+77312434fc7edb62238df3eca1a612d8870dabb7bae477d3e73eddfc672c4c8a  WindCraft-Complete-Kit-2.5.1.zip
+4bfa711d26a6186d17003389e2b456841cc96d1d75a60a9153742dbf25ed9a1c  WindCraft-Save-As-2.5.1.zip

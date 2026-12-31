@@ -20,15 +20,19 @@ fn draft(d: &Design) -> Vec<u8> {
     } else {
         "Open the .sc in a new tab. Edit the outline or add a new sketch on the broad face and cut through. Leave the mounting tab and key slots unchanged."
     };
-    let title = d.title();
+    let mut title = d.title();
+    if !title.ends_with(" Tail") {
+        title.push_str(" tail");
+    }
     let code = d.code();
+    let minimum = if code == "WV1-FART" { "2.5.1" } else { "2.5" };
     let lines=[
-        format!("WindCraft · {title} tail vane"),
+        format!("WindCraft · {title} vane"),
         String::new(),
         "DESCRIPTION FOR WORKSHOP".into(),
-        format!("A swappable {title} tail vane for WindCraft garden windmills. Fits the standard two-key swivel yoke."),
+        format!("A swappable {title} vane for WindCraft garden windmills. Fits the standard two-key swivel yoke."),
         format!("Vane code    {code}"),
-        "In WindCraft 2.5 or later, choose Tail → Community vanes → Paste a vane code. Paste this code and build to change just the vane.".into(),
+        format!("In WindCraft {minimum} or later, choose Tail → Community vanes → Paste a vane code. Paste this code and build to change just the vane."),
         "Print the 3MF flat at 100% in millimetres. Start with PETG, 0.20 mm layers and supports off. Reuse the two tail keys. Check that the keys seat and the head turns freely.".into(),
         source.into(),
         "https://workshop.solidcraft.io/plugin/mrgreen/windcraft".into(),
@@ -93,6 +97,7 @@ mod tests {
         for code in [
             "WV1-SMILEY",
             "WV1-SHAMROCK",
+            "WV1-FART",
             "WV1-PENNANT-GREEN-A7",
             "WV1-ROUND-INK",
             "WV1-SHIELD-CORAL-BOB",
@@ -118,7 +123,14 @@ mod tests {
             assert!(p.models[0].path.ends_with(".sc"));
             assert!(p.models[1].path.ends_with(".3mf"));
             assert!(p.models[2].data.starts_with(b"\x89PNG"));
-            assert!(String::from_utf8_lossy(&p.workshop.as_ref().unwrap().data).contains(code));
+            let guide = String::from_utf8_lossy(&p.workshop.as_ref().unwrap().data);
+            assert!(guide.contains(code));
+            if code == "WV1-FART" {
+                assert!(guide.contains("In WindCraft 2.5.1 or later"));
+                assert!(p.models[0].path.ends_with("WindCraft - Fart Tail.sc"));
+                assert!(guide.starts_with("WindCraft · Fart Tail vane\r\n"));
+                assert!(guide.contains("Original vane by mrgreen"));
+            }
         }
     }
 }

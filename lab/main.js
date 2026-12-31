@@ -247,7 +247,8 @@ function syncVane(){
   if(vaneUrl)URL.revokeObjectURL(vaneUrl);
   vaneUrl=url;
   $('#vaneThumb').src=url;
-  $('#vaneThumb').alt='WindCraft tail vane '+kit.vaneCode;
+  const design=s.tail==='community'&&$('[data-key="community_vane"] option:checked');
+  $('#vaneThumb').alt=design?design.label+'. '+design.dataset.preview+'.':'WindCraft tail vane '+kit.vaneCode;
   $('#vaneCode').value=kit.vaneCode;
 }
 function sync(){
