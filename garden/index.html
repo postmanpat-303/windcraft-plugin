@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#092f2e">
+  <meta name="description" content="Watch mrgreen’s printed WindCraft windmill turn into the breeze. A silent 38-second garden test with two wavy rotors, filmed after dark.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; media-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta property="og:title" content="WindCraft after dark">
+  <meta property="og:description" content="Watch two 3D-printed rotors catch the breeze in a 38-second garden test.">
+  <meta property="og:image" content="https://postmanpat-303.github.io/windcraft-plugin/garden/after-dark.jpg">
+  <meta property="og:type" content="video.other">
+  <link rel="canonical" href="https://postmanpat-303.github.io/windcraft-plugin/garden/">
+  <title>WindCraft after dark · Garden test</title>
+  <link rel="stylesheet" href="garden.css">
+  <script defer src="garden.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <a class="brand" href="https://github.com/postmanpat-303/windcraft-plugin" aria-label="WindCraft on GitHub">
+        <svg width="35" height="35" viewBox="-20 -20 40 40" aria-hidden="true">
+          <defs><path id="petal" d="M-1 -5C-7 -9 -6 -16 0 -19C5 -16 6 -9 1 -5Z"/></defs>
+          <g fill="#ffc352"><use href="#petal"/><use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(270)"/></g>
+          <g fill="#eb852b"><use href="#petal" transform="rotate(45)"/><use href="#petal" transform="rotate(135)"/><use href="#petal" transform="rotate(225)"/><use href="#petal" transform="rotate(315)"/></g>
+          <circle r="5" fill="#103e3a"/><circle r="2.8" fill="#fff3cd"/>
+        </svg>WindCraft
+      </a>
+      <nav aria-label="WindCraft">
+        <a href="../studio/">Studio</a>
+        <a href="../">Assembly</a>
+        <a href="https://workshop.solidcraft.io/plugin/mrgreen/windcraft?tab=builds">Workshop <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <p class="eyebrow"><span aria-hidden="true"></span>Garden test &nbsp; / &nbsp; @mrgreen</p>
+        <h1>WindCraft <em>after dark</em></h1>
+        <p class="lead">Watch the gaps between the wavy blades. As the two rotors spin past each other, a ripple travels around the wheel.</p>
+      </div>
+      <figure>
+        <video id="film" controls muted playsinline preload="metadata" width="432" height="768" poster="after-dark.jpg" aria-label="WindCraft after dark. Two printed rotors turn on a garden pole at night. A green tail swings the windmill back into the breeze.">
+          <source src="windcraft-after-dark.mp4" type="video/mp4">
+          <a href="windcraft-after-dark.mp4">Open the silent MP4</a>
+        </video>
+        <figcaption><span>Silent footage</span><a href="windcraft-after-dark.mp4">Open MP4 <span aria-hidden="true">↗</span></a></figcaption>
+        <p id="fallback" hidden>Video paused. <a href="windcraft-after-dark.mp4">Open the MP4 directly</a>.</p>
+      </figure>
+      <div class="details">
+        <div id="shortcuts" hidden>
+          <div class="row"><h2>Jump to a moment</h2><button id="slow" aria-pressed="false" title="Toggle half speed">½ speed</button></div>
+          <div class="chapters" role="group" aria-label="Video chapters">
+            <button data-time="0"><b>0:00</b>The ripple</button>
+            <button data-time="14"><b>0:14</b>Blades up close</button>
+            <button data-time="21"><b>0:21</b>The tail turns</button>
+            <button data-time="29"><b>0:29</b>A fresh gust</button>
+          </div>
+        </div>
+        <section>
+          <h2>From the maker</h2>
+          <blockquote>“Both rotors printed beautifully! I reckon the colours might work better the other way round. I’ll try the darker rotor at the front next time and see if the ripple stands out more.”</blockquote>
+          <a class="source" href="https://workshop.solidcraft.io/plugin/mrgreen/windcraft?tab=comments">mrgreen on Workshop <span aria-hidden="true">↗</span></a>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
