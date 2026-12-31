@@ -132,13 +132,11 @@ You can also [share by hand](https://github.com/postmanpat-303/windcraft-plugin/
 
 **Where did yours end up?** Share a photo in **Builds**. I’d love to see what you put by the gate.
 
-*The cover and the Codex comic are AI illustrations. WindCraft after dark is real garden footage. The other animations show the designs and assembly steps.*
+*The cover and the garden giant are AI illustrations. WindCraft after dark is real garden footage. The other animations show the designs and assembly steps.*
 
 ## Inspiration and credits
 
 ### A thank-you to Codex 🤖
-
-[![“One more?” asks a maker at his laptop. “Yep! By the gate!” agrees little Codex, perched on his shoulder. Later, the robot watches the windmill turn in the moonlight.](gallery/credit-codex.png) **See the WindCraft code**](https://github.com/postmanpat-303/windcraft-plugin/tree/main/src)
 
 **OpenAI Codex** did the heavy lifting on WindCraft’s code, testing and formatting. I’ll take full responsibility for the Fart Tail. 😄
 
@@ -146,9 +144,15 @@ Codex earned my trust by sticking with the fiddly bits, from getting the petals 
 
 I even trusted Codex to write its own thank-you. **It put itself last. I moved it up here.** 😉
 
-*— mrgreen*
+*— mrgreen* · [See the WindCraft code](https://github.com/postmanpat-303/windcraft-plugin/tree/main/src)
 
-WindCraft is [standing on the shoulders of giants](https://github.com/postmanpat-303/windcraft-plugin/blob/main/CREDITS.md#standing-on-the-shoulders-of-giants). We can see a little further because the makers and researchers below shared what they learnt. Codex took the shoulder bit literally. 😊
+### Standing on the shoulders of giants
+
+We can see a little further because the makers and researchers below shared what they learnt. Codex took the shoulder bit literally. 😊
+
+[![A maker stands on a friendly wooden giant’s shoulder. The giant wears BamBam Design’s open-petal sunflower on his hat. Little Codex points from the maker’s shoulder and says “Yep! I can see the gate!”](gallery/shoulders-of-giants.png) **BamBam Design’s original Sunflower Windmill**](https://makerworld.com/en/models/425419-sunflower-windmill-customizable-system)
+
+[The story behind the saying](https://github.com/postmanpat-303/windcraft-plugin/blob/main/CREDITS.md#standing-on-the-shoulders-of-giants)
 
 ### Meet the makers
 

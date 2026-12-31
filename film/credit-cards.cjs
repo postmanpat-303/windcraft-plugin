@@ -36,10 +36,16 @@ const safe=s=>escape(s).replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll
 const words=credit[3].split('\n\n').map(p=>'<p>'+safe(p).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/^\*(.+)\*$/,'<em>$1</em>')+'</p>').join('');
 const shoulder=guide.match(/^## Standing on the shoulders of giants\n\n([^\n]+)/m);
 assert(shoulder,'Missing acknowledgements');
+const giant=guide.match(/\[!\[([^\]]+)\]\(gallery\/shoulders-of-giants\.png\)\]\((https:\/\/makerworld\.com\/en\/models\/[a-z0-9-]+)\)/);
+assert(giant&&giant[2]===makers[0].at(-1),'The garden giant should lead to the original sunflower');
 const project='https://github.com/postmanpat-303/windcraft-plugin';
 const intro='<section class="intro online" aria-labelledby="codex"><header><h1 id="codex">'+safe(credit[1])+'</h1></header>'+
  '<div class="note"><a class="comic" href="'+project+'/tree/main/src"><img src="credit-codex.png" width="1961" height="802" alt="'+safe(credit[2])+'"><span>See the WindCraft code ↗</span></a>'+
- '<div class="letter">'+words+'</div></div><p class="recognition">WindCraft is <a href="'+project+'/blob/main/CREDITS.md#standing-on-the-shoulders-of-giants">standing on the shoulders of giants</a>. '+safe(shoulder[1])+'</p></section>';
+ '<div class="letter">'+words+'</div></div>'+
+ '<header class="lab"><h1 id="giants">Standing on the shoulders of giants</h1></header>'+
+ '<div class="note"><a class="comic giant" href="'+giant[2]+'"><img src="shoulders-of-giants.png" width="1672" height="941" alt="'+safe(giant[1])+'"><span>BamBam Design’s original Sunflower Windmill ↗</span></a>'+
+ '<div class="letter"><p>'+safe(shoulder[1])+'</p><p>Look at the giant’s hat. The two rows of open petals are a nod to the sunflower that started WindCraft.</p>'+
+ '<p class="recognition"><a href="'+project+'/blob/main/CREDITS.md#standing-on-the-shoulders-of-giants">The story behind the saying ↗</a></p></div></div></section>';
 const css=[
  '.intro{margin-bottom:34px}.note{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:26px;padding:22px;border-radius:22px;background:#fffefa;border:1px solid #d6e0d9}.intro a{color:#145c50;font-weight:650;text-underline-offset:3px}.comic{display:block;min-width:0;border-radius:14px}.comic img{display:block;width:100%;height:auto;border-radius:14px}.comic span{display:inline-block;margin-top:12px;text-decoration:underline}.intro a:focus-visible{outline:3px solid #39796f;outline-offset:3px}.intro a:hover{color:#944616}.intro p{font-size:clamp(16px,1.45vw,18px);line-height:1.48;color:#254d47}.letter p+p{margin-top:12px}.letter strong{color:#123d38}.recognition{margin:18px 4px 0}.board .intro{display:none}@media(max-width:1020px){.note{grid-template-columns:1fr;gap:15px}}@media(max-width:500px){.note{padding:14px;border-radius:17px}.intro .comic img{border-radius:10px}.intro{margin-bottom:24px}}',
  '*{margin:0;box-sizing:border-box}body{background:#edf1eb;color:#113e39;font-family:"Segoe UI",sans-serif}main{max-width:1180px;padding:34px 32px 28px;margin:auto}header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:12px}header.lab{margin-top:36px}header h1{font-size:clamp(28px,3vw,38px);line-height:1.13;font-weight:750;letter-spacing:-.9px}header p{font-size:19px;font-weight:600;letter-spacing:0;color:#40615d}',
@@ -54,7 +60,7 @@ const html='<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta nam
  '<div class="grid" id="makers">'+makers.map(x=>card(x,false)).join('')+'</div>'+
  '<header class="lab"><h1>The science behind the spin</h1><p>Wind, motion and optical illusions</p></header>'+
  '<div class="grid" id="science">'+articles.map(x=>card(x,true)).join('')+'</div>'+
- '<footer>The eight WindCraft cards illustrate the original projects and experiments.<span class="online"> The Codex comic is an AI illustration. See the <a href="https://github.com/postmanpat-303/windcraft-plugin/blob/main/CREDITS.md">full credits and research notes</a>.</span></footer></main></body></html>';
+ '<footer>The eight WindCraft cards illustrate the original projects and experiments.<span class="online"> The Codex comic and garden giant are AI illustrations. See the <a href="https://github.com/postmanpat-303/windcraft-plugin/blob/main/CREDITS.md">full credits and research notes</a>.</span></footer></main></body></html>';
 // Keep paired illustrations for existing guides. Workshop needs one file
 // per target so either picture in a row can be selected independently.
 const creditNames={
@@ -158,13 +164,14 @@ async function renderPairs(browser,errors){
   const pg=await browser.newPage({viewport:{width:1560,height:940},offline:true});
   const errors=[];pg.on('pageerror',e=>errors.push(String(e)));
   fs.copyFileSync(path.join(gallery,'credit-codex.png'),path.join(output,'credit-codex.png'));
+  fs.copyFileSync(path.join(gallery,'shoulders-of-giants.png'),path.join(output,'shoulders-of-giants.png'));
   const file=path.join(output,'WindCraft Credits.html');
   fs.writeFileSync(file,html);
   await pg.route(/^https?:/,r=>r.abort());
   await pg.goto(require('node:url').pathToFileURL(file).href);
-  await pg.locator('.comic img').evaluate(img=>img.decode());
+  await pg.locator('.comic img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
   assert.equal(await pg.locator('h1').first().textContent(),credit[1]);
-  assert.equal(await pg.locator('.comic').getAttribute('href'),project+'/tree/main/src');
+  assert.deepEqual(await pg.locator('.comic').evaluateAll(links=>links.map(a=>a.href)),[project+'/tree/main/src',giant[2]]);
   const links=await pg.locator('.card').evaluateAll(cards=>cards.map(c=>c.href));
   const sources=guide;
   assert.equal(links.length,8);assert.equal(new Set(links).size,8);

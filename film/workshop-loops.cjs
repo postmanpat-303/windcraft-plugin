@@ -1,5 +1,5 @@
 // Group existing animated previews without resampling frames or changing speed.
-// Workshop allows 20 files, including the plugin, Codex comic and eight source cards.
+// Workshop allows 20 files, including the plugin, garden giant and eight source cards.
 const fs=require('node:fs');
 const path=require('node:path');
 const assert=require('node:assert/strict');

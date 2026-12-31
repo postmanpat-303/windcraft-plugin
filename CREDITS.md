@@ -20,6 +20,10 @@ I even trusted Codex to write its own thank-you. **It put itself last. I moved i
 
 We can see a little further because the makers and researchers below shared what they learnt. Codex took the shoulder bit literally. 😊
 
+[![A maker stands on a friendly wooden giant’s shoulder. The giant wears BamBam Design’s open-petal sunflower on his hat. Little Codex points from the maker’s shoulder and says “Yep! I can see the gate!”](gallery/shoulders-of-giants.png)](https://makerworld.com/en/models/425419-sunflower-windmill-customizable-system)
+
+*A garden giant inspired by [BamBam Design’s Sunflower Windmill](https://makerworld.com/en/models/425419-sunflower-windmill-customizable-system). AI illustration.*
+
 The idea goes back at least to the 12th century. [John of Salisbury credited Bernard of Chartres](https://plato.stanford.edu/entries/john-salisbury/) with the image of a smaller person seeing further from a giant’s shoulders. Centuries later, [Isaac Newton used it in a letter to Robert Hooke](https://newtonproject.ox.ac.uk/view/texts/normalized/OTHE00101), acknowledging work by Descartes and Hooke.
 
 [**Open all eight project cards**](https://postmanpat-303.github.io/windcraft-plugin/credits/). Choose any card to see the original work on its creator’s site.
