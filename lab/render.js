@@ -122,7 +122,7 @@ export function viewer(box,onPart){
   key.shadow.normalBias=.25;key.shadow.bias=-.0002;key.shadow.radius=3;
   const fill=new T.DirectionalLight(0xe4f6ff,.58);fill.position.set(300,-120,310);scene.add(fill);
   const rim=new T.DirectionalLight(0xffecd4,1.9);rim.position.set(100,75,-210);scene.add(rim);
-  let kit,mode='rotors',plate=1,angle=0,rearRate=1,width=1,height=1;
+  let kit,mode='rotors',plate=1,angle=0,backAngle=0,width=1,height=1;
   let center=V(),radius=100;
   const dispose=()=>{for(const o of group.children){o.material.dispose();o.geometry.dispose();}group.clear();};
   function resize(){
@@ -144,11 +144,11 @@ export function viewer(box,onPart){
     camera.position.copy(center).add(V(...angles[mode]).normalize().multiplyScalar(900));
     camera.zoom=1;camera.lookAt(center);controls.update();resize();
   }
-  function spin(value,rate=rearRate){
-    angle=value;rearRate=rate;
-    const a=angle*Math.PI/180;
+  function spin(value,rear=backAngle){
+    angle=value;backAngle=rear;
     for(const o of group.children)if(o.userData.p?.isRotor && mode!=='plates'){
-      o.rotation.z=a*(o.name.endsWith('CCW')?1:-1)*(o.name.startsWith('Rear ')?rearRate:1);
+      const degrees=o.name.startsWith('Rear ')?backAngle:angle;
+      o.rotation.z=degrees*Math.PI/180*(o.name.endsWith('CCW')?1:-1);
     }
     changed=true;
   }

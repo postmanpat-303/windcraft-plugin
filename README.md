@@ -2,7 +2,7 @@
 
 Design a printable windmill with one rotor or two layers that turn in opposite directions. Preview the motion in WindCraft Studio, build the assembly in SolidCraft or go straight to the slicer.
 
-**[Open in SolidCraft Workshop](https://workshop.solidcraft.io/plugin/mrgreen/windcraft)** · **[Download the plugin · v2.6.0](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.6.0/windcraft-2.6.0.zip)** · [Standalone Studio](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.6.0/WindCraft-Studio.html) · [Complete kit with animated guide](https://github.com/postmanpat-303/windcraft-plugin/releases/download/kit-2.6.0/WindCraft-Complete-Kit-2.6.0.zip) · [All 15 designs](gallery/README.md) · [Interactive assembly player](https://postmanpat-303.github.io/windcraft-plugin/) · [Assembly guide](ASSEMBLY.md)
+**[Open in SolidCraft Workshop](https://workshop.solidcraft.io/plugin/mrgreen/windcraft)** · **[Download the plugin · v2.6.0](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.6.0/windcraft-2.6.0.zip)** · [Standalone Studio](https://postmanpat-303.github.io/windcraft-plugin/studio/) · [Complete kit with animated guide](https://github.com/postmanpat-303/windcraft-plugin/releases/download/kit-2.6.0/WindCraft-Complete-Kit-2.6.0.zip) · [All 15 designs](gallery/README.md) · [Interactive assembly player](https://postmanpat-303.github.io/windcraft-plugin/) · [Assembly guide](ASSEMBLY.md)
 
 [![WindCraft with a golden double sunflower, a turquoise loop spinner and a berry rose](gallery/windcraft.png)](gallery/README.md)
 
@@ -18,6 +18,20 @@ The **double sunflower** has a 12-petal front rotor and a 14-petal rear rotor. W
 | Printed axle by default | Open, curved blades | Moving bands of colour |
 
 Choose from nine blade patterns and eight palettes. Set 5–20 blades per rotor, a 120–240 mm diameter and a 12–32 mm round pole. You can also use a stake, post clamp or no mount.
+
+## Try the wind where you live
+
+[**Open WindCraft Studio**](https://postmanpat-303.github.io/windcraft-plugin/studio/) · [**Download the offline Studio ZIP**](https://postmanpat-303.github.io/windcraft-plugin/studio/WindCraft-Studio.zip) · [Wind data and method](tools/wind-atlas/)
+
+1. Under **Wind check**, move the slider from calm to a breeze. Studio uses **km/h** by default. Flick the switch to **mph** without changing the wind. Press **Play** if the preview is paused.
+2. Select **Wind by region**, search for a place and try its yearly average. Choose a month or tap one of the twelve bars to see how the wind changes through the year.
+3. Choose **Compare 9 blade patterns**. Look at which rotors could start, how far the tips might bend and how much space remains. Use **Try** to apply a suggestion or **Undo** to go back. Selecting a place alone keeps your blades.
+
+[![Dublin in Studio. The sunflower preview and monthly wind bars sit beside a suggestion to try a toroidal pair.](gallery/region-wind.png)](https://postmanpat-303.github.io/windcraft-plugin/studio/)
+
+The preview speeds up with wind and checks each rotor’s estimated starting speed separately. Animation speed is scaled for visibility. Actual RPM depends on the print, friction and airflow.
+
+Studio includes yearly and monthly means for 258 countries and territories and 4,545 regional choices. These estimates use **NASA POWER data for 2001–2020 at 10 m above ground**. You can try other speeds with the slider. A low garden pole, nearby fences and gusts can give very different results. Check the fit and try your print in a light breeze. The lookup works offline and needs no location permission.
 
 ## Swap the tail vane
 
@@ -37,6 +51,8 @@ Already have a windmill? Choose **Export plates → Parts → Tail vane only** a
 
 ### Autofill the Workshop form
 
+[**Try the example and see the pictures**](https://postmanpat-303.github.io/windcraft-plugin/share/setup/) · [**Windows setup instructions**](docs/SHARING.md#optional-browser-helper)
+
 Use the optional [**WindCraft Workshop drafts browser extension**](docs/SHARING.md#optional-browser-helper) to fill the **name, summary, formatted description and tags** together. In **Upload a model**, choose **Share a WindCraft vane**, load the ZIP or **Workshop.txt**, preview your post and select **Fill Workshop draft**. For a hand-drawn pack, the helper reads the name, piece count and vein setting. Check the mounting end before filling the form.
 
 You attach the files, review rights and publish. You can also [prepare a draft and copy each field](https://postmanpat-303.github.io/windcraft-plugin/share/) without installing anything.
@@ -47,13 +63,13 @@ You attach the files, review rights and publish. You can also [prepare a draft a
 
 | I want to… | Best place to start |
 | --- | --- |
-| Watch the two layers spin, change their relative speeds or try an optical effect | [Standalone Studio](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.6.0/WindCraft-Studio.html) in a browser |
+| Watch the two layers spin, change their relative speeds or try an optical effect | [Standalone Studio](https://postmanpat-303.github.io/windcraft-plugin/studio/) in a browser |
 | Print on a Snapmaker U1 | Either tool. Studio can save a complete 3MF directly. |
 | Keep editing the settings without CAD | **Save design** in Studio. Open the JSON file in Studio to continue. |
 | Check fit against a part I designed, or reopen a `.sc` assembly | [SolidCraft plugin](https://workshop.solidcraft.io/plugin/mrgreen/windcraft). The recipe and individual mesh parts travel with the CAD document. |
 | Choose Bambu Lab, Creality, Anycubic, OrcaSlicer or Other | **Model → Export plates** in SolidCraft. Choose your actual printer, material and colours in the slicer. |
 
-**For a quick print**, download [Studio](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.6.0/WindCraft-Studio.html) and open the HTML file in a browser. It works offline without SolidCraft. Check your pole size, choose **Save Snapmaker U1 3MF** and open the file as a project in Snapmaker Orca. For individual meshes and plates, use **Separate STLs & plates**. The optional **Buy me a coffee** link opens a separate website only when you select it.
+**For a quick print**, open [Studio](https://postmanpat-303.github.io/windcraft-plugin/studio/) in a browser. For offline use, extract [the Studio ZIP](https://postmanpat-303.github.io/windcraft-plugin/studio/WindCraft-Studio.zip) and open **WindCraft Studio.html**. Check your pole size, choose **Save Snapmaker U1 3MF** and open the file as a project in Snapmaker Orca. For individual meshes and plates, use **Separate STLs & plates**. The optional **Buy me a coffee** link opens a separate website only when you select it.
 
 **To move a design into SolidCraft**, select **Copy code** in Studio. In **Model → WindCraft**, set **Start with** to **Load recipe**, paste into **Recipe** and choose **Build or update**.
 

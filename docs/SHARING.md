@@ -4,9 +4,49 @@
 
 ## Autofill the Workshop form
 
-The optional [WindCraft Workshop drafts browser extension](#optional-browser-helper) fills the **name, summary, formatted description and tags**. You can preview and edit all four fields. Prefer to copy them yourself? Use the [draft page](https://postmanpat-303.github.io/windcraft-plugin/share/).
+Want to share your tail vane on SolidCraft Workshop? **WindCraft Workshop drafts** adds a button above **Name** on the **Upload a model** page. Give it your WindCraft ZIP or **Workshop.txt** and it writes a draft you can edit. You still attach the files, review your rights and decide when to publish.
 
-For a clear listing, give your vane a short, distinctive name and show the whole silhouette in the first picture. Preview the print instructions and maker credit. Keep **windcraft-vane** in Tags so the community search can find your design. You attach the files, choose a licence and press **Publish model** yourself.
+## Optional browser helper
+
+[**Try the example and see the steps**](https://postmanpat-303.github.io/windcraft-plugin/share/setup/) · [**Download Windows setup**](https://postmanpat-303.github.io/windcraft-plugin/share/setup/WindCraft-Workshop-Setup-1.1.0.exe) · [**Skip installation and copy the text**](https://postmanpat-303.github.io/windcraft-plugin/share/)
+
+The helper fills **Name**, **Summary**, **Description** and **Tags** in Brave, Chrome or Edge. It works separately from the SolidCraft plugin. Try **Fill the example** on the illustrated guide to see an Acid Smiley post without signing in.
+
+| 1 · Find the new button | 2 · Review the draft | 3 · Check the four fields |
+| --- | --- | --- |
+| [![Share a WindCraft vane above the model name](../gallery/drafts/1-open.png)](../gallery/drafts/1-open.png) | [![Preview with the editable information and Fill Workshop draft button](../gallery/drafts/2-review.png)](../gallery/drafts/2-review.png) | [![The four fields filled, with file attachments and rights left to you](../gallery/drafts/3-filled.png)](../gallery/drafts/3-filled.png) |
+| Choose **Share a WindCraft vane**. | Load the pack, add credit and choose **Fill Workshop draft**. | Make your edits. **Undo fill** restores an untouched draft. |
+
+*The pictures show the extension on an offline sample form. Select a picture to enlarge it.*
+
+### Install once on Windows
+
+Windows 10 or 11 · Version 1.1.0 · 149 KB · [Checksums](https://postmanpat-303.github.io/windcraft-plugin/share/setup/SHA256SUMS.txt) · [Setup source](../tools/workshop-drafts/setup)
+
+The Windows setup file is unsigned. Use it only if you trust its source. If your device blocks installation or you prefer to keep Developer mode off, use the [draft page](https://postmanpat-303.github.io/windcraft-plugin/share/).
+
+1. Run **WindCraft-Workshop-Setup-1.1.0.exe**. Choose your browser and select **Prepare folder**. Setup checks and unpacks four files into a permanent folder. Keep that folder in place.
+2. Open the extensions address shown in setup. If you have version 1.0, save any draft and turn off the old copy before loading 1.1.0.
+3. Turn on **Developer mode** and select **Load unpacked**. In setup choose **Copy folder path**. In the folder picker, press **Ctrl+L**, paste the path, press **Enter** and choose **Select Folder**.
+4. Check for **WindCraft Workshop drafts 1.1.0** in Extensions. Open [Workshop Publish](https://workshop.solidcraft.io/publish) in a fresh tab, sign in and choose **Upload a model**.
+
+[![Step three of Windows setup showing the folder picker for Brave](../gallery/drafts/4-setup.png)](https://postmanpat-303.github.io/windcraft-plugin/share/setup/#install)
+
+<details>
+<summary>Manual ZIP installation, troubleshooting and privacy</summary>
+
+[Download the 1.1.0 ZIP](https://postmanpat-303.github.io/windcraft-plugin/share/WindCraft-Workshop-drafts-1.1.0.zip) · [Read the extension source](../tools/workshop-drafts) · [ZIP checksums](https://postmanpat-303.github.io/windcraft-plugin/share/SHA256SUMS.txt)
+
+1. Review the source and extract the ZIP to a folder you can keep. The folder should contain **manifest.json**, **open.js**, **windcraft.js** and **LICENSE**.
+2. On a desktop browser that permits unpacked extensions, follow the official [Edge](https://learn.microsoft.com/en-us/microsoft-edge/extensions/getting-started/extension-sideloading) or [Chrome](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked) instructions. Choose **Load unpacked** and select that folder. If your device is managed or you prefer to avoid developer mode, use the draft page.
+3. Click the extension’s toolbar icon to open Workshop. Sign in if needed and choose **Upload a model**. If the button is missing after switching pages, open the [Publish page](https://workshop.solidcraft.io/publish) in a new tab.
+4. Use **Review WindCraft draft → Undo fill** to restore the previous four fields while the draft is unchanged. If you have edited a field, the helper preserves it. Use the individual **Copy** controls to update just what you want.
+
+The helper runs on the Workshop Publish page. It reads the small Workshop.txt in your selected pack locally. A WV1 code selects a preset. For a hand-drawn part it reads the name, piece count and vein setting, then asks you to check the mount. It does not attach files, check rights, choose a licence or submit a post. The standalone page never puts your design in the URL. Only use text you intend to share on the Workshop form.
+
+If the form changes, you can still copy each field from the [draft page](https://postmanpat-303.github.io/windcraft-plugin/share/). To remove the helper, open Extensions and choose **Remove** on its card.
+
+</details>
 
 ## Make your pack
 
@@ -43,22 +83,5 @@ If a later edit affects the rotors or hardware, keep the full editable file. Win
 2. Extract the ZIP if you used one. On Workshop, add your **.sc** under **SolidCraft design**, **.3mf** under **3D previews** and **.png** under **Pictures**. Keep Workshop.txt as your draft.
 3. Pick a category such as **Hobby & toys**. Verify the model version, minimum SolidCraft version and licence. Check all credit requirements before confirming your rights. Use **Publish model** yourself when everything looks right.
 4. Keep **windcraft-vane** in the Tags field. Once Workshop indexes a public model, the **Browse community vanes** link on the [main WindCraft page](https://workshop.solidcraft.io/plugin/mrgreen/windcraft) searches for matching models, newest first. Search results can appear without a plugin update. Built-in menu items are curated separately.
-
-### Optional browser helper
-
-[**Download the browser helper · 1.1.0 ZIP**](https://postmanpat-303.github.io/windcraft-plugin/share/WindCraft-Workshop-drafts-1.1.0.zip) · [Read the source](../tools/workshop-drafts) · [Checksums](https://postmanpat-303.github.io/windcraft-plugin/share/SHA256SUMS.txt)
-
-The helper is an optional desktop browser extension. It works separately from the SolidCraft plugin. You can use the [draft page](https://postmanpat-303.github.io/windcraft-plugin/share/) without changing your browser.
-
-**Already using 1.0?** For automatic detection of hand-drawn packs and leaf veins, review the new files, replace the four files in your existing extension folder and choose **Reload** in your browser’s extensions manager. Refresh the Workshop Publish tab after saving any draft text. You can keep using the old version with presets.
-
-1. Review the source and extract the ZIP to a folder you can keep. The folder should contain **manifest.json**, **open.js**, **windcraft.js** and **LICENSE**.
-2. On a desktop browser that permits unpacked extensions, follow the official [Edge](https://learn.microsoft.com/en-us/microsoft-edge/extensions/getting-started/extension-sideloading) or [Chrome](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked) instructions. Choose **Load unpacked** and select that folder. If your device is managed or you prefer to avoid developer mode, use the draft page.
-3. Click the extension’s toolbar icon to open Workshop. Sign in if needed and choose **Upload a model**. If the button is missing after switching pages, open the [Publish page](https://workshop.solidcraft.io/publish) in a new tab.
-4. Use **Review WindCraft draft → Undo fill** to restore the previous four fields while the draft is unchanged. If you have edited a field, the helper preserves it. Use the individual **Copy** controls to update just what you want.
-
-The helper runs on the Workshop Publish page. It reads the small Workshop.txt in your selected pack locally. A WV1 code selects a preset. For a hand-drawn part it reads the name, piece count and vein setting, then asks you to check the mount. It does not attach files, check rights, choose a licence or submit a post. The standalone page never puts your design in the URL. Only use text you intend to share on the Workshop form.
-
-**Testing** covered the six sample packs, flat and raised custom vanes, ZIPs from Studio and Save As, and a local simulation of the four observed Workshop fields in Edge. No test model was published. If Workshop changes its form, use the draft page and copy the text.
 
 [Six editable examples](../examples/vanes) · [Assembly guide](../ASSEMBLY.md) · [Official Workshop publishing guide](https://workshop.solidcraft.io/docs/publishing.md)

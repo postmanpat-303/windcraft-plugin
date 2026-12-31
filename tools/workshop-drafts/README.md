@@ -2,6 +2,8 @@
 
 [Guide for makers](../../docs/SHARING.md) · [Open the draft page](https://postmanpat-303.github.io/windcraft-plugin/share/)
 
+[Try the sample and view the illustrated Windows guide](https://postmanpat-303.github.io/windcraft-plugin/share/setup/) · [Build and test the setup wizard](setup/)
+
 The static draft page and the optional Manifest V3 extension use the same generator. The browser content script is limited to the Workshop Publish page. The toolbar action opens that page in a new tab. No service credentials, external scripts, tracking or file uploads are used.
 
 ## Build from the repository root

@@ -373,7 +373,7 @@ try{
   }
   await click('#shuffle');assert((await code()).startsWith('WC2/'));
   await click('#reset');assert.equal(await code(),defaultKit.code);
-  await number('diameter',240);await number('thickness',.8);await number('wind',20);
+  await number('diameter',240);await number('thickness',.8);await number('wind',72);
   assert.match(await $('#results .state').textContent(),/Review clearance|Review stiffness/);
   await click('#export');
   assert(await $('#dialogBody .state.bad').count()>0);

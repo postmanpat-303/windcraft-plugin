@@ -1,4 +1,5 @@
 import {zipSync,strToU8} from 'fflate';
+import {metric,imperial,shownWind} from './wind.js';
 
 const enc = text => strToU8(text);
 const xml = s => s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -78,7 +79,7 @@ export function workshopNotes(k,{brim=false,stabilize=true}={}){
   const fittings=k.settings.base==='none'?'':stabilize?' Tall fittings use 4–6 mm outer brims.':' Fitting brims off.';
   return [...k.workshop,'Snapmaker U1 project · Supports off. '+rotor+fittings];
 }
-function explain(k,parts,u1) {
+function explain(k,parts,u1,unit) {
   const s=k.settings,r=k.report;
   const instructions=[
     'WindCraft   /   '+k.code,
@@ -110,9 +111,9 @@ function explain(k,parts,u1) {
     for(const p of parts)if(p.plate===i)instructions.push('   '+p.name+'   '+p.color);
   }
   if(r) {
-    instructions.push('','WIND SCREEN AT '+s.wind+' m/s   /   static estimates');
+    instructions.push('','WIND CHECK AT '+shownWind(s.wind,unit)+' '+unit+'   /   static estimates');
     for(const side of ['front','rear'])if(r[side]){
-      const a=r[side];instructions.push(side+'   '+a.rotation+'   '+a.torque_nmm.toFixed(2)+' N·mm at rest, start '+(a.start_m_s==null?'unresolved':a.start_m_s.toFixed(2)+' m/s')+', tip flex '+a.tip_mm.toFixed(2)+' mm.');
+      const a=r[side];instructions.push(side+'   '+a.rotation+'   '+a.torque_nmm.toFixed(2)+' N·mm at rest, start '+(a.start_m_s==null?'unresolved':shownWind(a.start_m_s,unit,2)+' '+unit)+', tip flex '+a.tip_mm.toFixed(2)+' mm.');
     }
     if(r.clearance_margin_mm!=null)instructions.push('Estimated rotor clearance '+r.clearance_margin_mm.toFixed(2)+' mm.');
     if(r.stock_mount_margin_mm!=null)instructions.push('Estimated stock mount clearance '+r.stock_mount_margin_mm.toFixed(2)+' mm.');
@@ -123,7 +124,7 @@ function explain(k,parts,u1) {
 }
 export function bundleKit(k,fit,preview,u1){
   const data={},parts=printParts(k);
-  data['Start here.txt']=enc(explain(k,parts,u1));
+  data['Start here.txt']=enc(explain(k,parts,u1,preview?.windUnit===imperial?imperial:metric));
   data['WindCraft.json']=enc(JSON.stringify({version:1,code:k.code,settings:k.settings,preview,u1},null,2));
   data['Wind estimates.json']=enc(JSON.stringify(k.report,null,2));
   for(let i=1;i<=k.plan.plates;i++){

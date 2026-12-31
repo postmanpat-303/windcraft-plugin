@@ -149,7 +149,85 @@ body.focus #history{display:none}
 @media(min-width:761px) and (max-width:1000px){#presets.air.bonus{grid-template-columns:repeat(4,minmax(0,1fr))}}
 #morePairs{padding:3px 8px}
 @media(max-width:520px){#presets.bonus{grid-template-columns:repeat(3,minmax(0,1fr))}}
-#results{font-size:12.5px;font-variant-numeric:tabular-nums;margin:17px 0}
+#results{font-size:12.5px;font-variant-numeric:tabular-nums;margin:10px 0 17px}
+#windPanel h2{flex:none}
+#windUnits{display:grid;grid-template-columns:1fr 1fr;position:relative;isolation:isolate;border-radius:20px;gap:0;min-height:31px;border:1px solid #d5e1db;padding:2px;background:#eef3ef;color:#466457;font-size:12px}
+#windUnits:before{content:"";position:absolute;inset:2px auto 2px 2px;width:calc(50% - 2px);background:#136351;border-radius:18px;transition:transform .16s ease;z-index:-1}
+#windUnits[aria-checked=true]:before{transform:translateX(100%)}
+#windUnits span{min-width:44px;font-weight:650}
+#windUnits[aria-checked=false] span:first-child,#windUnits[aria-checked=true] span:last-child{color:white}
+#windPanel [data-slot]{margin:12px 0 1px}
+#windPanel [type=range]{margin:13px 0 8px;cursor:pointer}
+#windPanel .num{font-weight:550;min-height:27px}
+#windPanel .num input{width:44px}
+.windHint{gap:4px;min-height:30px}
+#windAction{white-space:normal;line-height:1.28;text-align:left;color:#205d51;background:transparent;padding:6px 3px;border:0;font-size:12px;gap:7px}
+#windAction:hover{color:#13473e;text-decoration:underline;text-underline-offset:3px}
+#windIcon svg{width:14px;height:14px}
+#windPanel #info{flex:none}
+#regionalWind{background:#f3f8f5;border:1px solid #d5e5db;border-radius:12px;overflow:hidden;font-size:12px;line-height:1.45;margin:6px 0 12px}
+#regionalWind button{white-space:normal;line-height:1.35}
+#regionalWind :focus-visible{outline-offset:-3px}
+#chooseWind{width:100%;text-align:left;background:#eaf4ef;border:none;border-radius:0;color:#145b4c;padding:10px;gap:8px}
+#chooseWind:hover{background:#deeee5}
+#chooseWind svg{width:19px;height:19px}
+#chooseWind span:first-of-type{flex:1;min-width:0;overflow-wrap:anywhere}
+#chooseWind span:last-of-type{font-size:21px}
+#chooseWind b,#chooseWind small{display:block}
+#chooseWind small{font-weight:500;color:#496c5e;font-size:11.5px;margin-top:1px}
+#windPlace{padding:10px 11px 6px}
+#windPlace label{display:block;color:#42655a;font-size:11.5px;font-weight:600;margin-bottom:8px}
+#windPlace select{color:#1d433b;width:100%;display:block;margin-top:3px;padding:7px 3px;text-overflow:ellipsis}
+#monthBars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:stretch;margin-top:7px}
+#monthBars button{padding:3px 0;border:none;border-radius:5px;font-weight:500;font-size:10px;background:transparent;flex-direction:column;justify-content:flex-end;color:#46695e;gap:3px}
+#monthBars i{display:block;width:60%;max-width:14px;height:var(--height);background:#8ebbad;border-radius:3px 3px 1px 1px}
+#monthBars button[aria-pressed=true],#monthBars button:hover{background:#fff;font-weight:700;color:#0f362f}
+#monthBars button[aria-pressed=true] i,#monthBars button:hover i{background:var(--green)}
+#regionAdvice{border-top:1px solid #d7e5dc;margin-top:10px;padding-top:10px}
+#regionAdvice .recTitle{display:flex;gap:9px;align-items:center;margin-bottom:6px;overflow-wrap:anywhere}
+#regionAdvice .recTitle strong{display:block;font-size:14px}
+#regionAdvice .recTitle img{width:46px;height:46px;background:#fff;border-radius:50%}
+#regionAdvice .recTitle small{color:#46635b;font-size:11.5px}
+#regionAdvice p{margin:5px 0}
+#regionAdvice .warn{color:#82430b;font-weight:600}
+#windPlace>button{display:flex;width:100%;margin-top:7px;padding:7px 5px}
+#windPlace .climateNote{font-size:11px;color:#49665d;margin-top:12px}
+#windPlace .bare{padding:6px 1px;font-size:11.5px;color:#1b6654}
+#windSearch,#windCountry{width:100%;padding:10px;font-size:15px;margin-top:5px;border:1px solid #c7d8d0;border-radius:9px}
+#placeCount{margin-bottom:5px;font-size:12px;color:#455f53}
+#placeMatches{display:grid;max-height:36dvh;overflow-y:auto;gap:4px;padding:3px}
+#placeMatches button{justify-content:space-between;text-align:left;white-space:normal;overflow-wrap:anywhere;gap:12px;padding:9px 10px}
+#placeMatches b{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--green)}
+#placeMatches small{display:block;font-weight:500;color:var(--muted)}
+#dialogBody .windHelp{font-size:12px;line-height:1.5;margin:10px 0}
+#modal:has(#bladeList){width:min(650px,95vw)}
+#bladeList{display:grid;gap:6px;font-size:12px;font-variant-numeric:tabular-nums}
+#bladeList article{background:#f5f8f4;border-radius:9px;display:grid;align-items:center;gap:9px;grid-template-columns:44px minmax(0,1fr) auto;padding:10px}
+#bladeList h3{margin:0 0 3px;font-size:14px}
+#bladeList small{font-size:12px;color:#49635b;display:block;margin-top:3px}
+#bladeList img{width:44px;height:44px}
+#bladeList article>span{max-width:98px;text-align:right;font-size:11px;color:#78440d}
+#bladeList article.viable:first-child{box-shadow:inset 0 0 0 1px #b0d2b9;background:#e9f6ec}
+#regionalWind:has(#windPlace:not([hidden])){margin-bottom:18px}
+#windPanel:has(#windPlace:not([hidden]))+#backToWind+#results:before{content:'Current design';display:block;font-weight:650;margin-bottom:8px;font-size:13px}
+#dialogBody .windHelp a{color:var(--green);font-weight:600}
+@media(max-width:450px){
+  #windSearch,#windCountry,#windPlace select{font-size:16px}
+  #bladeList article{grid-template-columns:35px minmax(0,1fr);gap:6px}
+  #bladeList article>span,#bladeList article>button{grid-column:2;max-width:none;text-align:left;justify-self:start}
+  #bladeList img{width:33px;height:33px}
+}
+#previewWind{font-variant-numeric:tabular-nums;white-space:nowrap}
+#mobileWind,#backToWind{display:none}
+@media(max-width:760px){
+  #mobileWind{display:block;padding:11px 18px 9px;border-block:1px solid var(--line);background:#fff}
+  #backToWind{display:flex}
+  #windPanel [data-slot]{margin-top:5px}
+  #windPanel [type=range]{margin:13px 0 10px}
+  #windPanel .num input{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){#windUnits:before{transition:none}}
+@media(forced-colors:active){#windUnits[aria-checked=false] span:first-child,#windUnits[aria-checked=true] span:last-child{text-decoration:underline}}
 #results table{width:100%;border-collapse:collapse}
 th,td{text-align:right;font-weight:500;padding:7px 0;border-bottom:1px solid #edf1ed}
 th{font-size:11.5px;font-weight:650}

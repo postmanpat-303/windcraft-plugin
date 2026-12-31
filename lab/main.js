@@ -3,6 +3,8 @@ import {viewer,tile} from './render.js';
 import {airPatterns,palettes,recipes,variants,optic,rotorTitle,findPattern,interference,looks} from './catalog.js';
 import {bundleKit,shoppingList,workshopNotes,fitFile,saveBlob,printAdvice} from './print.js';
 import {patternCard} from './shadow.js';
+import {metric,imperial,maxWind,shownWind,readWind,windMotion} from './wind.js';
+import {regionalWind} from './regions.js';
 import extraPairs from '../air-presets.json' with {type:'json'};
 
 const $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)];
@@ -40,17 +42,17 @@ const sliders={
   pitch:['Fin angle from bed',50,62,1,'°'],sweep:['Curve',0,100,1,'%'],thickness:['Petal skin',.8,1.4,.1,'mm'],
   pole_mm:['Pole outside diameter',12,32,.01,'mm'],
   gap:['Hub gap',8,18,.5,'mm'],phase:['Initial angle',0,360,1,'°'],
-  wind:['Wind speed',0,20,.5,'m/s'],fit:['Bore correction',-.15,.15,.01,'mm'],
+  wind:['Wind speed',0,shownWind(maxWind,metric),.1,metric],fit:['Bore correction',-.15,.15,.01,'mm'],
   bed:['Bed width',120,500,1,'mm'],margin:['Edge margin',0,15,.5,'mm']
 };
 function paintRange(el){el.style.setProperty('--value',100*(+el.value-Number(el.min))/(Number(el.max)-Number(el.min))+'%');}
 for(const elem of $$('[data-slot]')){
   const k=elem.dataset.slot,[label,min,max,step,unit]=sliders[k];
   const attrs=' min="'+min+'" max="'+max+'" step="'+step+'" data-key="'+k+'"';
-  elem.innerHTML='<div class="row"><label for="num-'+k+'">'+label+'</label><span class="num"><input id="num-'+k+'" type="number" '+attrs+'>'+unit+'</span></div><input type="range" aria-label="'+label+'" '+attrs+'>';
+  elem.innerHTML='<div class="row"><label for="num-'+k+'">'+label+'</label><span class="num"><input id="num-'+k+'" type="number" '+attrs+'>'+(k==='wind'?'<span id="windSuffix">'+unit+'</span>':unit)+'</span></div><input type="range" aria-label="'+label+'" '+attrs+'>';
 }
 function modal(title,html){
-  $('#modalTitle').textContent=title;$('#dialogBody').innerHTML=html;$('#modal').showModal();
+  $('#modalTitle').textContent=title;$('#dialogBody').innerHTML=html;$('#modal').showModal();$('#modal').scrollTop=0;
 }
 const close=()=>$('#modal').close();
 $('#close').onclick=close;
@@ -63,6 +65,20 @@ const build=makeEngine(WINDCRAFT_BINARY);
 const air={construction:'air',pitch:52,thickness:1,bearing:false,gap:12};
 const base=build(air).settings;
 let s={...base},kit,view='rotors',plate=1,playing=false,angle=0,chosen=0,need=false;
+let windUnit=metric,backAngle=0,held=false,rates={front:0,rear:0};
+const compact=matchMedia('(max-width:760px)');
+const noMotion=matchMedia('(prefers-reduced-motion:reduce)');
+function positionWind(){
+  const el=byId('windPanel');
+  if(compact.matches)byId('mobileWind').append(el);
+  else byId('backToWind').before(el);
+}
+positionWind();
+compact.addEventListener('change',positionWind);
+byId('windJump').onclick=()=>{
+  byId('view').scrollIntoView({block:'start'});
+  $('[type=range][data-key=wind]').focus({preventScroll:true});
+};
 const airRecipes=[...recipes,...extraPairs.map(({title,params,id})=>[title,params,id])];
 const filePrefix=()=>'WindCraft-';
 let edits=[],cursor=-1,restoring=false,merge=null;
@@ -105,18 +121,59 @@ function setPanel(panel){
   $('#options').scrollTop=0;
 }
 $$('.tabs button').forEach(t=>t.onclick=()=>setPanel(t.dataset.panel));
-function pause(){
-  playing=false;$('#play').innerHTML=icon('play');$('#play').setAttribute('aria-label','Play optical preview');
+const assembled=()=>view==='rotors'||view==='assembly';
+const windText=(ms,places=1)=>ms==null?'—':shownWind(ms,windUnit,places)+' '+windUnit;
+function syncWind(){
+  const mph=windUnit===imperial,d=shownWind(s.wind,windUnit);
+  $('#windUnits').setAttribute('aria-checked',String(mph));
+  $('#windUnits').title=mph?'Switch to kilometres per hour':'Switch to miles per hour';
+  $('#windSuffix').textContent=windUnit;
+  for(const el of $$('[data-key=wind]')){
+    el.max=shownWind(maxWind,windUnit);
+    el.setAttribute('aria-label','Wind speed in '+(mph?'miles':'kilometres')+' per hour');
+    if(el.type==='range'||el!==document.activeElement)el.value=d;
+    if(el.type==='range'){el.setAttribute('aria-valuetext',windText(s.wind));paintRange(el);}
+  }
+  $('#previewWind').textContent=windText(s.wind);
 }
+function previewStatus(){
+  if(!kit)return;
+  rates=windMotion(s,kit.report,rearRate(),Number($('#speed').value));
+  const {front,rear}=rates;
+  let state;
+  if(!assembled())state='Show rotors to preview';
+  else if(!s.wind)state='Calm · raise the wind';
+  else if(!front&&!rear)state='Still · below starting speed';
+  else if(!playing)state='Play wind preview';
+  else if(front&&rear)state='Both rotors turning';
+  else state=!s.double?'Rotor turning':front?'Front turning only':'Rear turning only';
+  $('#windStatus').textContent=state;
+  const still=assembled()&&!front&&!rear;
+  $('#windIcon').innerHTML=icon(still?'breeze':playing?'pause':'play');
+  $('#windAction').title=!assembled()?'Return to the rotor view':still?'Adjust the wind speed':playing?'Pause the wind preview':'Play the wind preview';
+  $('#windAction').setAttribute('aria-label',$('#windAction').title+'. '+state);
+  $('#playLabel').textContent=playing&&(!front&&!rear)?'Still':'Preview';
+  $('#playbar').title='Illustrative motion at '+windText(s.wind)+'. Actual rotor speeds will vary.';
+}
+function playback(active,manual=false){
+  if(manual)held=!active;
+  playing=active;
+  $('#play').innerHTML=icon(playing?'pause':'play');
+  $('#play').setAttribute('aria-label',playing?'Pause optical preview':'Play optical preview');
+  previewStatus();
+}
+function pause(){playback(false);}
+noMotion.addEventListener('change',e=>{if(e.matches)pause();});
 function rearRate(){
   if(!s.double)return 0;
   const v=$('#rearSpeed').value;
   return v==='lock'?s.count/s.rear_count:Number(v);
 }
-function motion(a){
-  // Keep the unwrapped angle so a slow rear rotor never jumps on a new lap.
-  angle=a;
-  $('#time').value=angle%360;paintRange($('#time'));canvas.spin(angle,rearRate());
+function motion(a,b=a*rearRate()){
+  // Keep both phases unwrapped. A stopped rotor should resume from where it
+  // stopped, even if the other rotor made several turns in the meantime.
+  angle=a;backAngle=b;
+  $('#time').value=angle%360;paintRange($('#time'));canvas.spin(angle,backAngle);
 }
 function refreshEffect(){
   const lock=s.double&&!s.counter&&s.count!==s.rear_count;
@@ -129,7 +186,7 @@ function refreshEffect(){
   if(s.double && (s.style==='honeycomb'||s.rear_style==='honeycomb')){
     $('#beat').textContent+=' Fine ribs can reverse the main wave. Measure the pattern to check.';
   }
-  motion(angle);
+  motion(angle,backAngle);previewStatus();
 }
 $('#rearSpeed').onchange=()=>{motion(0);refreshEffect();if(edits[cursor])edits[cursor].rate=$('#rearSpeed').value;};
 $('#patternCheck').onclick=()=>{
@@ -144,7 +201,7 @@ function focusView(on){
   b.title=on?'Leave focus view (Esc)':'Focus view';
   b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',String(on));
   b.innerHTML=icon(on?'close':'focus');
-  for(const el of $$('header,#controls,#gallery,#inspector'))el.inert=on;
+  for(const el of $$('header,#controls,#gallery,#inspector,#mobileWind'))el.inert=on;
   b.focus({preventScroll:true});
 }
 $('#enlarge').onclick=()=>focusView(!document.body.classList.contains('focus'));
@@ -153,10 +210,19 @@ document.addEventListener('keydown',e=>{
   if(e.code==='Space'&&document.activeElement===$('#viewport')&&!$('#playbar').hidden){e.preventDefault();$('#play').click();}
 });
 $('#play').onclick=()=>{
-  if(playing)return pause();
-  playing=true;$('#play').innerHTML=icon('pause');$('#play').setAttribute('aria-label','Pause optical preview');
+  playback(!playing,true);
+  if(playing&&!rates.front&&!rates.rear)notify('Increase wind above the start speed to see movement.');
 };
-$('#time').oninput=e=>{pause();motion(+e.target.value);};
+$('#windAction').onclick=()=>{
+  if(!assembled())setView('rotors');
+  if(!rates.front&&!rates.rear){
+    $('[type=range][data-key=wind]').focus();
+    return;
+  }
+  $('#play').click();
+};
+$('#speed').onchange=previewStatus;
+$('#time').oninput=e=>{playback(false,true);motion(+e.target.value);};
 $('#home').onclick=()=>canvas.frame();
 $('#in').onclick=()=>canvas.zoom(1.2);$('#out').onclick=()=>canvas.zoom(1/1.2);
 function setView(next,reset=true){
@@ -180,6 +246,7 @@ function setView(next,reset=true){
     view==='exploded'?'Spacing exaggerated · drag to inspect':
     s.double?'Ø'+n(kit.report.front_mm)+' / Ø'+n(s.diameter)+' mm · '+n(s.gap)+' mm gap':'Ø'+n(s.diameter)+' mm · single';
   canvas.set(kit,view,plate,reset);
+  previewStatus();
 }
 $$('#modes button').forEach(t=>t.onclick=()=>setView(t.dataset.view));
 function u1Options(){
@@ -198,6 +265,7 @@ function updateNotes(){
 $('#rotorBrim').onchange=$('#stabilize').onchange=updateNotes;
 function inspectors(){
   const r=kit.report,a=r.front,b=r.rear,values=s.double?[a,b]:[a];
+  const speed=x=>x==null?'—':shownWind(x,windUnit,2);
   const stats=(t,fn)=>'<tr><td>'+t+'</td>'+values.map(o=>'<td>'+fn(o)+'</td>').join('')+'</tr>';
   const all=values.every(x=>x.starts), issues=kit.plan.oversize;
   const guard=(r.clearance_margin_mm!=null&&r.clearance_margin_mm<=2)||(s.base!=='none'&&r.stock_mount_margin_mm<=2);
@@ -211,7 +279,7 @@ function inspectors(){
   const dot=color=>'<i class="dot" style="background:'+color+'"></i>';
   const warn=r.warnings.filter(msg=>(s.base!=='none'||!msg.toLowerCase().includes('stock mount'))&&!msg.includes('estimated inflow'));
   $('#results').innerHTML=state+'<table><thead><tr><th>At rest</th><th>'+dot(kit.parts[0].color)+'Front</th>'+(b?'<th>'+dot(kit.parts[1].color)+'Rear</th>':'')+'</tr></thead><tbody>'+
-    stats('Direction',x=>x.rotation)+stats('Start · m/s',x=>n(x.start_m_s,2))+
+    stats('Direction',x=>x.rotation)+stats('Start · '+windUnit,x=>speed(x.start_m_s))+
     stats('Drive · N·mm',x=>n(Math.abs(x.torque_nmm),2))+stats('Drag · N·mm',x=>n(x.resistance_nmm,2))+
     stats('Tip flex · mm',x=>n(x.tip_mm,2))+stats('Solid mass · g',x=>n(x.mass_g))+stats('Blade on bed · cm²',x=>n(x.blade_foot_mm2/100))+stats('Min. slope · °',x=>n(x.minimum_fin_deg))+'</tbody></table>'+
     (b?'<div class="hint">Rear inflow <b>'+n(b.wind_factor*100,0)+'%</b> · free gap <b>'+n(r.clearance_margin_mm,2)+' mm</b>'+(b.wind_factor<.85?'<br>Reduce the front scale for more rear airflow.':'')+'</div>':'')+
@@ -219,12 +287,12 @@ function inspectors(){
     '<details><summary>Stress &amp; sensitivity</summary><table><tbody>'+
     stats('Thrust · N',x=>n(x.thrust_n,2))+stats('Bending · MPa',x=>n(x.stress_mpa,2))+stats('Peak radius · mm',x=>n(x.weak_radius_mm))+
     stats('Bore play · mm',x=>n(x.play_mm,2))+
-    stats('½ drag · m/s',x=>n(x.start_low_drag_m_s))+stats('2× drag · m/s',x=>n(x.start_high_drag_m_s))+
+    stats('½ drag · '+windUnit,x=>speed(x.start_low_drag_m_s))+stats('2× drag · '+windUnit,x=>speed(x.start_high_drag_m_s))+
     '</tbody></table><p class="sub">Shaft '+n(r.shaft_stress_mpa,2)+' MPa · '+n(r.shaft_deflection_mm,3)+' mm sag.'+
     (s.base!=='none'?' Stock mount margin '+n(r.stock_mount_margin_mm,2)+' mm.':'')+
-    (b?' Rear clears drag in '+Math.round(b.phase_start_fraction*128)+' of 128 positions. Its estimated start is '+n(b.start_clear_m_s,2)+' m/s in clear air and '+(b.start_deep_shadow_m_s==null?'unattainable in the deep wake model':n(b.start_deep_shadow_m_s,2)+' m/s in a deep wake')+'.':'')+'</p>'+
+    (b?' Rear clears drag in '+Math.round(b.phase_start_fraction*128)+' of 128 positions. Its estimated start is '+windText(b.start_clear_m_s,2)+' in clear air and '+(b.start_deep_shadow_m_s==null?'unattainable in the deep wake model':windText(b.start_deep_shadow_m_s,2)+' in a deep wake')+'.':'')+'</p>'+
     '<table><thead><tr><th>Tip flex</th><th>Front</th>'+(b?'<th>Rear</th>':'')+'</tr></thead><tbody>'+
-    a.sensitivity.map((q,i)=>stats(q.wind_m_s+' m/s',x=>n(x.sensitivity[i].tip_mm,2)+' mm')).join('')+
+    a.sensitivity.map((q,i)=>stats(windText(q.wind_m_s),x=>n(x.sensitivity[i].tip_mm,2)+' mm')).join('')+
     '</tbody></table></details><div class="hint">Static PETG estimates. The flex check uses nominal skin thickness without extra stiffness from the raised edges. Verify on a print.</div>';
   refreshEffect();
   $('#readiness').innerHTML='<h2>Separate plate files</h2><div class="row"><b>'+kit.plan.items.length+' pieces · '+kit.plan.plates+' plates</b><span>'+n(s.bed)+' mm</span></div>'+
@@ -233,6 +301,7 @@ function inspectors(){
   updateNotes();
   $('#recipe').value=kit.code;
   $('#bore').textContent=(s.bearing?'Bearing seat Ø':'Printed bore Ø')+n(r.bore_mm,3)+' mm';
+  regions.refresh();
   $('#mountcopy').textContent={pole:'The socket fits a '+n(s.pole_mm,2)+' mm pole. Supply the pole separately. See Workshop notes for fitting details.',stake:'Printed push-in stake for sheltered use. Check soil and retention before testing.',clamp:'Check the post size and required fasteners in the workshop notes.',none:'Supply an axle and mount to match the selected bore.'}[s.base];
 }
 let vaneUrl='';
@@ -267,7 +336,9 @@ function sync(){
   show('#axle608',s.bearing&&s.base!=='none');
   $('#axleHint').textContent=s.keyed?'Trial only. Test the Ø7.90 mm printed shaft in each 608 before assembly.':'Uses a steel M8 axle. Switch on to try a Ø7.90 mm printed shaft.';
   $$('#poleSizes button').forEach(button=>toggle(button,+button.value===s.pole_mm));
+  syncWind();
   $$('[data-key]').forEach(el=>{
+    if(el.dataset.key==='wind')return;
     const v=el.dataset.key==='leaf_veins'?veinsOn():s[el.dataset.key];
     if(el.type==='checkbox')el.checked=v;
     else if(document.activeElement!==el||!['number','text'].includes(el.type))el.value=v;
@@ -284,13 +355,18 @@ function sync(){
 }
 function update(next,reset=false){
   try{
+    const onlyWind=!reset&&kit&&next.wind!==kit.settings.wind&&
+      Object.keys({...kit.settings,...next}).every(k=>k==='wind'||next[k]===kit.settings[k]);
     const built=build({...next,construction:'air',layout:'assembly',plate:0,hardware:true});
     if(!built.code.startsWith('WC2/'))throw Error('Open a WindCraft recipe or convert an older recipe first.');
     kit=built;s=kit.settings;
     const wasOpen=$('#results details')?.open;
-    sync();inspectors();if(wasOpen)$('#results details').open=true;
+    if(onlyWind)syncWind();else sync();
+    inspectors();if(wasOpen)$('#results details').open=true;
     if(kit.plan.oversize.length&&view==='plates')view='rotors';
-    setView(view,reset);show('#message',false);remember();
+    // Keep the existing GPU buffers, orbit and rotor phases during a wind drag.
+    if(!onlyWind)setView(view,reset);
+    show('#message',false);remember();
     return true;
   }catch(e){fail(e);return false;}
 }
@@ -299,9 +375,28 @@ function edit(patch){
   if(!('wind'in patch||'bed'in patch||'margin'in patch))chosen=-1;
   s={...s,...patch};need=true;
 }
+$('#windUnits').onclick=()=>{
+  if(!current())return;
+  const wasOpen=$('#results details').open;
+  windUnit=windUnit===imperial?metric:imperial;
+  syncWind();inspectors();
+  $('#results details').open=wasOpen;
+};
+function changeWind(el){
+  const previous=shownWind(s.wind,windUnit);
+  const value=el.value===''?previous:Math.max(0,Math.min(+el.max,Number((+el.value).toFixed(1))));
+  el.value=value;
+  // A rounded number displayed after a unit change is not a new input.
+  if(value===previous)return;
+  const wind=readWind(value,windUnit);
+  edit({wind});syncWind();
+  if(assembled()&&!playing&&!held&&wind>0&&!noMotion.matches)playback(true);
+}
 for(const el of $$('[data-key]')){
   const k=el.dataset.key;
-  if(el.type==='number'){
+  if(k==='wind'){
+    el.addEventListener(el.type==='number'?'change':'input',()=>changeWind(el));
+  }else if(el.type==='number'){
     el.addEventListener('change',()=>{
       if(el.value===''||!Number.isFinite(+el.value)){el.value=s[k];return;}
       let val=Math.min(+el.max,Math.max(+el.min,+el.value));
@@ -389,7 +484,7 @@ $('#shuffle').onclick=()=>{
   const seed=1+Math.floor(Math.random()*999999);
   chosen=-1;need=false;update({...s,mode:'shuffle',seed});notify('Design #'+seed+' · keep editing or save this recipe');
 };
-$('#reset').onclick=()=>{loadU1();chosen=0;showPairs(false);pause();motion(0);view='rotors';plate=1;need=false;$('#rearSpeed').value='1';$('#speed').value='1';show('#toast',false);update(base,true);setPanel('rotor');};
+$('#reset').onclick=()=>{regions.reset(false);loadU1();chosen=0;showPairs(false);pause();motion(0);view='rotors';plate=1;need=false;$('#rearSpeed').value='1';$('#speed').value='1';show('#toast',false);update(base,true);setPanel('rotor');};
 function current(){
   if(need){need=false;if(!update(s))return false;}
   return kit?.settings===s;
@@ -465,7 +560,7 @@ $('#vanePack').onclick=()=>{
   }catch(e){fail(e);}
 };
 $('#recipe').onclick=ev=>ev.target.select();
-const previewSettings=()=>({rearSpeed:$('#rearSpeed').value,speed:$('#speed').value});
+const previewSettings=()=>({rearSpeed:$('#rearSpeed').value,speed:$('#speed').value,windUnit});
 $('#save').onclick=()=>{
   if(!current())return;
   saveBlob(filePrefix()+s.style+'.json',JSON.stringify({version:1,code:kit.code,settings:s,preview:previewSettings(),u1:u1Options()},null,2),'application/json');
@@ -508,6 +603,7 @@ $('#open').onclick=()=>{
         el.value=[...el.options].some(o=>o.value===val)?val:'1';
       }
       loadU1(saved?.u1);
+      if([metric,imperial].includes(saved?.preview?.windUnit))windUnit=saved.preview.windUnit;
       if(update(check.settings,true))close();
     }catch(e){$('#importError').textContent=e.message;}
   };
@@ -531,17 +627,36 @@ $('#export').onclick=()=>{
   };
   $('#getSample').onclick=()=>{close();$('#fit').click();};
 };
-$('#info').onclick=()=>modal('Reading the wind check','<p><b>What starts turning?</b> The model adds the pressure on each windward triangle and compares the twisting force at rest with assumed drag. The rear rotor receives less air. Its start estimate varies as the front moves past it.</p><p><b>What could touch?</b> A beam approximation estimates bending under wind and weight. The gap screen also allows for play in a printed bore. A real bearing, axle or pole can wobble more.</p><p><b>What is still unknown?</b> This is a static estimate for a solid PETG shape. It cannot certify speed, service life or an outdoor wind limit. Friction, infill, support scars and material direction matter. Check a printed prototype in light controlled airflow.</p><p>The animation is an optical demonstration. Its speed is independent of the wind setting.</p>');
+$('#info').onclick=()=>modal('Reading the wind check','<p><b>Try the wind slider.</b> Each rotor starts when its estimated driving force overcomes drag. Raise the wind to speed up the preview. Switch between km/h and mph without changing the wind.</p><p><b>How fast will it spin?</b> The animation shows relative motion. It slows the display so you can follow the pattern. The playback multiplier and rear speed affect only the preview. Actual RPM needs a physical test.</p><p><b>Why can one rotor stop?</b> The front rotor shields the rear from some of the air. We use its average effect to estimate when the rear will start. The results can change with alignment and friction.</p><p><b>What could touch?</b> A beam approximation estimates bending under wind and weight. The gap check allows for play in a printed bore. A real bearing, axle or pole can wobble more.</p><p>These are static estimates for solid PETG. Check a printed prototype in light controlled airflow. They do not establish an outdoor wind limit or service life.</p>');
 let last=0;
 function tick(now){
   const dt=Math.max(0,Math.min(.06,(now-last)/1000));last=now;
   if(need){need=false;update(s);}
-  // Keep the sum of the two fundamental blade-passing rates at or below
-  // two cycles per second even at the fastest available setting.
-  if(playing)motion(angle+dt*Math.min(35,360/(s.count+s.rear_count*rearRate()))*Number($('#speed').value));
+  if(playing&&(rates.front||rates.rear))motion(angle+dt*rates.front,backAngle+dt*rates.rear);
   canvas.draw();requestAnimationFrame(tick);
 }
 document.addEventListener('visibilitychange',()=>{last=0;if(document.hidden)pause();});
+const regions=regionalWind({
+  state:()=>({settings:kit.settings,report:kit.report,unit:windUnit}),current,build,
+  format:windText,modal,close,
+  selectWind(wind){
+    if(!current())return;
+    if(wind!==s.wind){
+      merge=null;
+      if(!update({...s,wind}))return;
+    }
+    if(assembled()&&!playing&&!held&&wind>0&&!noMotion.matches)playback(true);
+  },
+  selectBlades(patch,name){
+    if(!current())return;
+    chosen=-1;merge=null;
+    if(update({...s,...patch})){
+      if(!assembled())setView('rotors');
+      notify(name+' blades selected · Undo to go back');
+      if(compact.matches)$('#view').scrollIntoView({block:'start'});
+    }
+  }
+});
 populate();update(s,true);motion(0);
 // Local guide links select a built-in card. They cannot run commands, read
 // files, load external URLs or initiate downloads.

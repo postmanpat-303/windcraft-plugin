@@ -5,6 +5,19 @@ its brand artwork and slicer are installed separately. The U1 projects include
 settings derived from the local Snapmaker Orca 2.4.3 PETG preset. WindCraft's
 panels, rotors, mount geometry and illustrations were authored for this project.
 
+Studio's regional winds are area averages calculated by WindCraft from
+NASA POWER's MERRA-2 wind speed at 10 m (2001–2020). The POWER Project
+at NASA Langley Research Center receives support from the NASA Earth
+Science Division. The dataset is available under CC BY 4.0.
+https://power.larc.nasa.gov/docs/referencing/
+https://registry.opendata.aws/nasa-power/
+https://creativecommons.org/licenses/by/4.0/
+
+Made with Natural Earth. The country and subdivision boundaries used for
+these calculations are in the public domain. The grouping rules, sources
+and method are in tools/wind-atlas/README.md.
+https://www.naturalearthdata.com/
+
 The craft:plugin@0.2.0 WIT definitions in wit/plugin.wit come from
 tangency-labs/solidcraft, revision befd8e293d5fa33bc3bbe750afac18ffc6a46610.
 https://github.com/tangency-labs/solidcraft/blob/befd8e293d5fa33bc3bbe750afac18ffc6a46610/wit/plugin.wit

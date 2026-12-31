@@ -25,6 +25,22 @@ The command checks both components, runs the plugin tests in a private profile a
 
 The browser tests use the installed Edge browser and intercept external requests. The resulting self-contained HTML can be opened locally. The Studio can save a design JSON, a U1 3MF or a ZIP of the printable parts.
 
+## Wind by region and the browser setup guide
+
+The latest Studio is published separately from the pinned 2.6.0 plugin and kit. To test its wind controls and build the web and offline editions, continue in **lab** with Node 24 and the Studio core built above.
+
+    node test-blade-advice.mjs
+    node test-wind-ui.mjs
+    node test-wind-ui.mjs --cpu
+    node test-regions.mjs
+    node test-regions.mjs --cpu
+    node package-studio.mjs
+    cd ..
+
+The two HTML copies under **dist/studio** and inside **WindCraft-Studio.zip** have identical bytes. Serve the contents of that folder under **studio/**. The [regional data and build notes](tools/wind-atlas/) explain the averages. A local Studio session uses the bundled data without connecting to a weather service.
+
+The [Windows setup build and illustrated guide tests](tools/workshop-drafts/setup/) use the same published 1.1.0 browser extension. They are separate from the SolidCraft plugin build.
+
 ## Community vanes
 
 Generate the seven thumbnail tiles with the native catalogue tool if the vane shapes change. Rebuild and review both archives after changing any tiles. To test the released builds, use their exact hashes below. These tests run in a private profile.

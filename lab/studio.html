@@ -137,12 +137,13 @@
       </div>
       <div class="playbar" id="playbar">
         <button id="play" class="primary" aria-label="Play optical preview"><i data-icon="play"></i></button>
-        <div class="scrub"><div class="row"><strong>Motion study</strong><span>Illustrative</span></div><input id="time" type="range" min="0" max="360" step="0.1" value="0" aria-label="Rotate the windmill"></div>
+        <div class="scrub"><div class="row"><strong id="playLabel">Preview</strong><span id="previewWind"></span></div><input id="time" type="range" min="0" max="360" step="0.1" value="0" aria-label="Rotate the windmill"></div>
         <select id="speed" aria-label="Preview speed"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
       </div>
       <div id="platebar" hidden></div>
       <div id="message" role="alert" hidden></div>
     </div>
+    <div id="mobileWind"></div>
     <div id="gallery">
       <div class="row"><h2 id="shelfTitle">Try a design</h2><button class="light" id="morePairs" aria-controls="presets" title="Keeps your size, mount and axle">5 more pairs →</button></div>
       <div id="presets"></div>
@@ -155,8 +156,34 @@
     <label class="switch line" for="stabilize">Stabilise tall fittings (4–6 mm)<input type="checkbox" id="stabilize" checked><span></span></label>
     <p class="sub">Open the 3MF as a project in Snapmaker Orca. Includes fit samples and spare mount keys. Supports are off.</p>
     <hr>
-    <div class="row"><h2><i data-icon="breeze"></i>Wind check</h2><button id="info" class="bare" aria-label="How the estimates work" title="How the estimates work"><i data-icon="info"></i></button></div>
-    <div data-slot="wind"></div>
+    <div id="windPanel">
+      <div class="row"><h2><i data-icon="breeze"></i>Wind check</h2>
+        <button id="windUnits" role="switch" aria-label="Use miles per hour" aria-checked="false" aria-controls="num-wind results"><span>km/h</span><span>mph</span></button>
+      </div>
+      <div data-slot="wind"></div>
+      <div class="row windHint">
+        <button type="button" id="windAction" aria-controls="playbar"><span id="windIcon"></span><span id="windStatus"></span></button>
+        <button id="info" class="bare" aria-label="How wind and motion work" title="How wind and motion work"><i data-icon="info"></i></button>
+      </div>
+      <section id="regionalWind" aria-label="Regional wind and blade suggestions">
+        <button id="chooseWind" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 5-6 10-8 12C10 20 4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span><b id="regionTitle">Wind by region</b><small id="regionPrompt">Find average winds and compare blades</small></span><span aria-hidden="true">›</span>
+        </button>
+        <div id="windPlace" hidden>
+          <label id="windRegionLabel">Region · annual mean<select id="windRegion"></select></label>
+          <label>Average wind<select id="windMonth"></select></label>
+          <div id="monthBars" role="group" aria-label="Monthly average wind speeds"></div>
+          <button type="button" class="light" id="useRegional" hidden></button>
+          <div id="regionAdvice" role="status" aria-live="polite"></div>
+          <button type="button" class="primary" id="tryBlades" hidden></button>
+          <button type="button" class="light" id="compareBlades" aria-haspopup="dialog" hidden>Compare 9 blade patterns</button>
+          <p class="climateNote">NASA POWER · <span id="period"></span> · 10 m above ground. Buildings and hedges can slow the wind. Averages hide gusts.</p>
+          <div class="row"><button id="windSource" class="bare" aria-haspopup="dialog">About the data</button><button id="clearWind" class="bare">Clear place</button></div>
+        </div>
+      </section>
+    </div>
+    <div id="backToWind" class="row"><h2>Wind estimates</h2><button class="light" id="windJump">Adjust wind ↑</button></div>
     <div id="results"></div>
     <hr>
     <div id="illusion"></div>
@@ -172,7 +199,7 @@
         <p id="beat" class="hint"></p>
         <button id="patternCheck" class="full"><i data-icon="eye"></i>Measure the pattern</button>
       </div>
-      <p class="hint">Effects change the design. Rear speed only changes the preview. Wind and friction set the real speeds.</p>
+      <p class="hint">Wind controls the preview. Rear speed sets the ratio when both rotors turn. Real speeds will vary with friction and airflow.</p>
     </details>
     <hr>
     <div class="row"><h2>What to buy</h2><button id="copyList" class="light" title="Copy purchases and workshop notes"><i data-icon="copy"></i>Copy</button></div>

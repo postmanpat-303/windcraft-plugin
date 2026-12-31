@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>WindCraft Workshop drafts · Setup and examples</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="wrap bar">
+ <a class="brand" href="#start"><svg aria-hidden="true" viewBox="-20 -20 40 40"><g fill="#ffbf4a"><ellipse cy="-11" ry="8" rx="4"/><ellipse cy="11" ry="8" rx="4"/><ellipse cx="-11" rx="8" ry="4"/><ellipse cx="11" rx="8" ry="4"/><g transform="rotate(45)"><ellipse cy="-11" ry="8" rx="4"/><ellipse cy="11" ry="8" rx="4"/><ellipse cx="-11" rx="8" ry="4"/><ellipse cx="11" rx="8" ry="4"/></g></g><circle r="6" fill="#103a34"/><circle r="3" fill="white"/></svg> WindCraft</a>
+ <nav aria-label="On this page"><a href="#install">Install</a><a href="#use">How it works</a><a href="#help">Help</a></nav>
+</div></header>
+<main id="start">
+<section class="hero wrap">
+ <div class="lead">
+  <p class="eyebrow">Workshop drafts <span>1.1.0</span></p>
+  <h1>Turn a tail vane into a Workshop post.</h1>
+  <p>Sharing a WindCraft design? This optional browser extension adds a button to SolidCraft Workshop. It fills in the <b>name, summary, description and tags</b> from your vane pack.</p>
+  <p>You attach the files, review your rights and decide when to publish.</p>
+  <div class="actions">
+   <a class="cta" id="download" href="@@EXE@@" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download Windows setup</a>
+   <a class="alt" href="#install">See the steps ↓</a>
+  </div>
+  <p class="fine">Windows 10 or 11 · Brave, Chrome or Edge · @@SIZE@@ KB<br>Unsigned installer. You approve the folder in your browser.</p>
+  <p class="noinstall"><b>Prefer to skip installation?</b> <a href="@@DRAFT@@">Open the draft page</a> and copy the four fields.</p>
+ </div>
+ <div class="demo">
+  <div class="demoHead"><img src="@@TILE@@" width="64" height="64" alt="Acid Smiley vane"><div><span class="over">Try a sample</span><strong>Acid Smiley</strong></div><b class="chip">Offline demo</b></div>
+  <div class="example" aria-label="Draft example">
+   <div><b>Name</b><div id="sample-name" class="input"></div></div>
+   <div><b>Summary</b><div id="sample-summary" class="input"></div></div>
+   <div><b>Description</b><div id="sample-description" class="input"></div></div>
+   <div><b>Tags</b><div id="sample-tags" class="input"></div></div>
+   <button id="sample" class="cta" aria-pressed="false">Fill the example</button>
+   <p role="status" id="sample-status">Try the button here. Nothing is sent to Workshop.</p>
+  </div>
+ </div>
+</section>
+<div class="band">
+ <section id="install" class="wrap block">
+  <p class="eyebrow">One-time setup</p>
+  <h2>Choose your browser.</h2>
+  <p class="intro">Run the Windows setup file on the same computer you use for Workshop. Setup verifies four files and puts them in a permanent folder. You finish in your browser.</p>
+  <div id="browsers" role="group" aria-label="Which browser do you use?">
+   <button aria-pressed="true" type="button">Brave</button><button aria-pressed="false" type="button">Chrome</button><button aria-pressed="false" type="button">Edge</button>
+  </div>
+  <div class="walk">
+   <div>
+    <div class="steps" id="installSteps" role="group" aria-label="Setup illustrations">
+     <button aria-pressed="true"><span>1</span><span><b>Prepare the folder</b><small>In the installer, select <strong class="browser">Brave</strong> and click <strong>Prepare folder</strong>. If you see <strong>Use existing folder</strong>, your files are ready.</small></span></button>
+     <button aria-pressed="false"><span>2</span><span><b>Open Extensions</b><small>In <strong class="browser">Brave</strong>, paste <code class="address">brave://extensions/</code> in the address bar. Press Enter. Turn on <strong>Developer mode</strong> and leave that tab open.</small></span></button>
+     <button aria-pressed="false"><span>3</span><span><b>Load the folder</b><small>In setup, click <strong>Copy folder path</strong>. In Extensions, click <strong>Load unpacked</strong>. Press Ctrl+L in the folder picker, paste the path and press Enter. Choose <strong>Select Folder</strong>.</small></span></button>
+     <button aria-pressed="false"><span>4</span><span><b>Check the button</b><small>Look for <strong>WindCraft Workshop drafts 1.1.0</strong> in Extensions. Open Workshop in a fresh tab, sign in and choose <strong>Upload a model</strong>.</small></span></button>
+    </div>
+    <div class="copyline"><code class="address">brave://extensions/</code><button id="copy">Copy address</button></div>
+    <span role="status" id="copyStatus"></span>
+   </div>
+   <figure>
+    <button class="screen" aria-label="Enlarge setup illustration"><img id="installImage" alt="Windows setup with Brave selected" width="750" height="640"></button>
+    <figcaption class="pager"><button aria-label="Previous setup step">←</button><span aria-live="polite"></span><button aria-label="Next setup step">→</button></figcaption>
+   </figure>
+  </div>
+  <div class="tip"><b>Already using 1.0?</b> Save any draft and switch off the old copy before loading 1.1.0. Keep the new folder in place. Setup leaves your browser settings and old files alone.</div>
+ </section>
+</div>
+<section id="use" class="wrap block">
+ <p class="eyebrow">Each time you share</p>
+ <h2>From your vane to a draft.</h2>
+ <p class="intro">In SolidCraft, choose <b>Model → Share to community → Prepare files</b>. In WindCraft Studio, choose <b>Workshop vane pack</b>. Keep the ZIP or the <b>Workshop.txt</b> file.</p>
+ <div class="walk">
+  <div>
+   <div class="steps" id="useSteps" role="group" aria-label="Workshop example">
+    <button aria-pressed="true"><span>1</span><span><b>Find the new button</b><small>On <strong>Upload a model</strong>, click <strong>Share a WindCraft vane</strong> just above Name.</small></span></button>
+    <button aria-pressed="false"><span>2</span><span><b>Review your post</b><small>Choose the vane pack ZIP or <strong>Workshop.txt</strong>. Check the name, add credit and print notes, then select <strong>Fill Workshop draft</strong>.</small></span></button>
+    <button aria-pressed="false"><span>3</span><span><b>Check all four fields</b><small>Edit the text on Workshop. To revert an untouched draft, choose <strong>Review WindCraft draft → Undo fill</strong>. If you have existing edits, use individual Copy buttons.</small></span></button>
+   </div>
+   <div class="actions"><a href="https://workshop.solidcraft.io/publish" class="alt" target="_blank" rel="noopener noreferrer">Open Workshop ↗</a></div>
+  </div>
+  <figure>
+   <button class="screen" aria-label="Enlarge Workshop example"><img id="useImage" alt="Upload a model, with the new button above Name" width="1100" height="870"></button>
+   <figcaption class="pager"><button aria-label="Previous example">←</button><span aria-live="polite"></span><button aria-label="Next example">→</button></figcaption>
+  </figure>
+ </div>
+ <h3>Finish on Workshop</h3>
+ <p>Extract your vane ZIP if needed. Attach the three files yourself. Keep <b>Workshop.txt</b> for drafting.</p>
+ <div class="files"><div><code>.sc</code>SolidCraft design</div><div><code>.3mf</code>3D previews</div><div><code>.png</code>Pictures</div></div>
+ <p>Check the design, credits, category and licence. Keep <code>windcraft-vane</code> in the tags. Only confirm rights you hold. You choose <b>Publish model</b>.</p>
+</section>
+<div class="band"><section class="wrap block" id="help">
+ <h2>Help &amp; other options</h2>
+ <details><summary>Do I need this to use WindCraft?</summary><p>No. It saves typing when you share a tail vane on Workshop. The extension runs on the Workshop Publish page. It reads your chosen draft locally. It cannot attach files, accept terms or publish the model for you.</p></details>
+ <details><summary>I don’t see Share a WindCraft vane.</summary><p>Save your draft text first. Make sure the extension is enabled in the same browser profile. Open <a href="https://workshop.solidcraft.io/publish" target="_blank" rel="noopener noreferrer">Publish</a> directly in a new tab and choose <b>Upload a model</b>. If a managed browser prevents local extensions or the form changes, <a href="@@DRAFT@@">copy your text from the draft page</a>.</p></details>
+ <details><summary>Windows warns me about the download.</summary><p>This community setup file is unsigned. If you have doubts or your computer blocks it, stop and use the <a href="@@DRAFT@@">draft page</a>. It works without Developer mode. You can also <a href="https://github.com/postmanpat-303/windcraft-plugin/tree/main/tools/workshop-drafts/setup">read the setup source</a>.</p><p><b>Windows setup SHA-256</b> <code class="digest">@@HASH@@</code></p></details>
+ <details id="manual"><summary>Can I use a ZIP or another operating system?</summary><p>On a desktop browser that allows trusted unpacked extensions, <a href="@@ARCHIVE@@" download>download the 1.1.0 extension ZIP</a>. Extract it to a permanent folder. The folder should contain <code>manifest.json</code>, <code>open.js</code>, <code>windcraft.js</code> and <code>LICENSE</code>. In Extensions, turn on Developer mode, choose <b>Load unpacked</b> and select that folder. Browser updates and policies can restrict this option.</p><p>For more detail, see the <a href="https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked">Chrome</a> and <a href="https://learn.microsoft.com/en-us/microsoft-edge/extensions/getting-started/extension-sideloading">Edge</a> instructions. To avoid Developer mode, use the <a href="@@DRAFT@@">draft page</a>.</p><p><b>Extension ZIP SHA-256</b> <code class="digest">@@ZIPHASH@@</code></p></details>
+ <details><summary>How do I remove it?</summary><p>Open the Extensions page for <span class="browser">Brave</span> at <code class="address">brave://extensions/</code>. Select <b>Remove</b> on WindCraft Workshop drafts. Once it’s removed from every browser that uses it, you can delete the dedicated <code>WindCraft\Workshop drafts\1.1.0</code> folder in your local app data. Leave your WindCraft designs and the SolidCraft plugin in place.</p></details>
+ <p class="fine">The pictured walkthrough uses the real extension with an offline example of the Workshop form. Browser labels and layout can vary. Choose any screenshot to enlarge it.</p>
+</section></div>
+</main>
+<footer class="wrap"><a href="https://workshop.solidcraft.io/plugin/mrgreen/windcraft">WindCraft on Workshop ↗</a><a href="https://github.com/postmanpat-303/windcraft-plugin/blob/main/docs/SHARING.md">Full sharing guide ↗</a></footer>
+<dialog id="zoom"><button id="dismiss" autofocus>Close ×</button><img alt=""></dialog>
+<script>/*CODE*/</script></body></html>
