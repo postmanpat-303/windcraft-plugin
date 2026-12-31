@@ -1,6 +1,6 @@
 [package]
 name = "windcraft"
-version = "2.4.2"
+version = "2.5.0"
 edition = "2021"
 publish = false
 
@@ -13,6 +13,7 @@ plugin = ["dep:wit-bindgen"]
 save-as = ["dep:wit-bindgen"]
 
 [dependencies]
+earcutr = "=0.5.0"
 miniz_oxide = "=0.8.9"
 crc32fast = "1.5"
 serde = {version = "1", features = ["derive"]}

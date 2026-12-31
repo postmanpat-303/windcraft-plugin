@@ -75,7 +75,7 @@ impl Placement {
     pub fn transform(&self, p: Point) -> Point {
         std::array::from_fn(|i| dot(p, self.basis[i]) + self.offset[i])
     }
-    fn of(p: &Part) -> Self {
+    pub(crate) fn of(p: &Part) -> Self {
         let up = unit(p.print);
         let x = unit(cross(
             if up[1].abs() > 0.9 {

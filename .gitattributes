@@ -9,3 +9,5 @@
 *.zip binary
 *.sc binary
 *.3mf binary
+examples/vanes/*/Workshop.txt whitespace=cr-at-eol
+src/vanes/*.json whitespace=cr-at-eol

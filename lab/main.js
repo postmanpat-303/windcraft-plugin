@@ -89,7 +89,7 @@ function restore(step){
 }
 $('#undo').onclick=()=>restore(-1);$('#redo').onclick=()=>restore(1);
 document.addEventListener('keydown',e=>{
-  if(!(e.ctrlKey||e.metaKey)||e.altKey||$('#modal').open||e.target.matches('input[type=number],textarea'))return;
+  if(!(e.ctrlKey||e.metaKey)||e.altKey||$('#modal').open||e.target.matches('input[type=number],input[type=text],#vaneImport,textarea'))return;
   const k=e.key.toLowerCase();
   if(k!=='z'&&k!=='y')return;
   e.preventDefault();restore(e.shiftKey||k==='y'?1:-1);
@@ -235,6 +235,21 @@ function inspectors(){
   $('#bore').textContent=(s.bearing?'Bearing seat Ø':'Printed bore Ø')+n(r.bore_mm,3)+' mm';
   $('#mountcopy').textContent={pole:'The socket fits a '+n(s.pole_mm,2)+' mm pole. Supply the pole separately. See Workshop notes for fitting details.',stake:'Printed push-in stake for sheltered use. Check soil and retention before testing.',clamp:'Check the post size and required fasteners in the workshop notes.',none:'Supply an axle and mount to match the selected bore.'}[s.base];
 }
+let vaneUrl='';
+function syncVane(){
+  const active=!!kit.vaneCode;
+  show('#vaneTools',active);
+  show('#vaneGallery',active&&s.tail==='community');
+  show('#vaneDesign',active&&s.tail==='custom');
+  show('#vaneError',false);
+  if(!active||$('#vaneCode').value===kit.vaneCode)return;
+  const url=URL.createObjectURL(new Blob([build.vaneImage(kit.vaneCode)],{type:'image/png'}));
+  if(vaneUrl)URL.revokeObjectURL(vaneUrl);
+  vaneUrl=url;
+  $('#vaneThumb').src=url;
+  $('#vaneThumb').alt='WindCraft tail vane '+kit.vaneCode;
+  $('#vaneCode').value=kit.vaneCode;
+}
 function sync(){
   const lace=['web','snowflake'].some(id=>s.style===id||(s.double&&s.rear_style===id));
   $('#buildHint').textContent=lace?'Angle is measured from the bed. Spiderweb and Snowflake carry fins along the spokes. Check the fine branches in your slicer.':'Angle is measured from the bed. The web prints flat and the fins rise toward the wind.';
@@ -245,10 +260,11 @@ function sync(){
   $$('[data-key]').forEach(el=>{
     const v=s[el.dataset.key];
     if(el.type==='checkbox')el.checked=v;
-    else if(document.activeElement!==el||el.type!=='number')el.value=v;
+    else if(document.activeElement!==el||!['number','text'].includes(el.type))el.value=v;
     if(el.type==='range')paintRange(el);
   });
   show('.twin',s.double);show('.mount',s.base!=='none');
+  syncVane();
   $('#description').textContent=s.style==='fan'?'Wide swept fins. Try different front and rear counts to vary the waves.':findPattern(s.style)[4];
   $('#palette-name').textContent=palettes.find(q=>q[0]===s.palette)[1];
   $$('[data-axle]').forEach(b=>toggle(b,(b.dataset.axle==='608')===s.bearing));
@@ -284,7 +300,13 @@ for(const el of $$('[data-key]')){
       el.value=val;edit({[k]:val});
     });
   }else el.addEventListener('input',()=>{
+    if(k==='vane_text'){
+      const clean=el.value.replace(/[^A-Za-z0-9 ]/g,'');
+      if(clean!==el.value)notify('Use letters A–Z, digits or spaces.');
+      el.value=clean.toUpperCase();
+    }
     const v=el.type==='checkbox'?el.checked:el.type==='range'?+el.value:el.value;
+    if(k==='tail'&&['custom','community'].includes(v)&&view==='rotors')view='assembly';
     if(k==='rear_style'&&v!=='match')edit({rear_count:findPattern(v)[2]});
     edit({[k]:v});
   });
@@ -406,6 +428,32 @@ async function copyCode(){
   catch{byId('recipe').select();notify('Press Ctrl+C or ⌘C to copy');}
 }
 $('#copy').onclick=copyCode;
+$('#vanePaste').onsubmit=event=>{
+  event.preventDefault();
+  if(!current())return;
+  const code=$('#vaneImport').value.trim();
+  try{
+    const tested=build({...kit.settings,tail:'community',community_vane:'code',vane_code:code});
+    if(view==='rotors')view='assembly';
+    if(update(tested.settings)){
+      $('#vaneImport').value='';
+      notify('Vane applied. Rotors and mount unchanged.');
+    }
+  }catch(error){$('#vaneError').textContent=error.message;show('#vaneError',true);}
+};
+$('#vaneCode').onclick=e=>e.target.select();
+$('#copyVane').onclick=async()=>{
+  if(!current()||!kit.vaneCode)return;
+  try{await navigator.clipboard.writeText(kit.vaneCode);notify('Vane code copied');}
+  catch{$('#vaneCode').select();notify('Press Ctrl+C or ⌘C to copy');}
+};
+$('#vanePack').onclick=()=>{
+  if(!current()||!kit.vaneCode)return;
+  try{
+    saveBlob('WindCraft-'+kit.vaneCode+'.zip',build.vanePack(kit.settings),'application/zip');
+    notify('Unzip the vane pack and open Workshop.txt. Nothing was uploaded.');
+  }catch(e){fail(e);}
+};
 $('#recipe').onclick=ev=>ev.target.select();
 const previewSettings=()=>({rearSpeed:$('#rearSpeed').value,speed:$('#speed').value});
 $('#save').onclick=()=>{

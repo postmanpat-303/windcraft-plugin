@@ -110,7 +110,7 @@ fn png(pixels: &[Pixel], size: usize) -> Vec<u8> {
     }
     encode(&raw, size)
 }
-fn encode(raw: &[u8], size: usize) -> Vec<u8> {
+pub(super) fn encode(raw: &[u8], size: usize) -> Vec<u8> {
     let mut out = b"\x89PNG\r\n\x1a\n".to_vec();
     let mut header = [0u8; 13];
     let edge = (size as u32).to_be_bytes();

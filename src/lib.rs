@@ -16,7 +16,10 @@ pub mod settings;
     not(any(feature = "plugin", feature = "save-as"))
 ))]
 mod studio;
+pub mod tail;
 pub mod u1;
+mod vane_native;
+pub mod vanes;
 pub mod workshop;
 pub use parts::{Mesh, Part, Point, PrintPlan};
 use serde::Serialize;
@@ -119,7 +122,7 @@ pub fn build(s: Settings, preview: bool) -> Result<Kit, String> {
                 gap: s.gap,
                 base: s.base.clone(),
                 diameter: s.diameter,
-                tail: s.tail.clone(),
+                tail: s.tail_token(),
             };
             parts.extend(if s.air() {
                 mount::build_air_pole(&m, s.pole_mm)?
@@ -184,6 +187,7 @@ pub fn build(s: Settings, preview: bool) -> Result<Kit, String> {
 impl Kit {
     pub fn summary(&self) -> Value {
         json!({"settings":self.settings,"code":self.code,"report":self.report,"hardware":self.hardware,
+               "vane_code":self.settings.vane().ok().flatten().filter(|_| self.settings.base != "none").map(|d| d.code()),
                "plate_count":self.plan.plates,"plate_names":self.plan.labels,"oversize":self.plan.oversize,
                "parts":self.parts.iter().map(|p|&p.name).collect::<Vec<_>>(),
                "shopping":workshop::shopping(&self.settings),"workshop":workshop::notes(&self.settings),

@@ -149,7 +149,8 @@ fn profile(beds: &[Bed], colors: &[&str; 4]) -> Result<Vec<u8>, String> {
 
 pub(super) fn serialize(s: &Settings, name: &str, beds: &[Bed]) -> Result<Vec<u8>, String> {
     let (front, rear) = s.colors();
-    let colors = [front, rear, "#67AE91", "#154C4A"];
+    let vane = s.vane()?.map_or("#67AE91", |d| d.hex());
+    let colors = [front, rear, vane, "#154C4A"];
     let inks = colors.map(|color| {
         let c = u32::from_str_radix(&color[1..], 16).unwrap_or(0x447766);
         [(c >> 16) as u8, (c >> 8) as u8, c as u8]

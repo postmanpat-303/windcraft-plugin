@@ -3,7 +3,7 @@
 use miniz_oxide::deflate::compress_to_vec;
 
 #[derive(Default)]
-pub(super) struct Zip {
+pub(crate) struct Zip {
     data: Vec<u8>,
     central: Vec<u8>,
     count: u16,
@@ -16,7 +16,7 @@ fn long(out: &mut Vec<u8>, n: u32) {
 }
 
 impl Zip {
-    pub(super) fn put(&mut self, path: &str, data: &[u8]) {
+    pub(crate) fn put(&mut self, path: &str, data: &[u8]) {
         let start = self.data.len() as u32;
         let crc = crc32fast::hash(data);
         let packed;
@@ -47,7 +47,7 @@ impl Zip {
         self.central.extend(path.as_bytes());
         self.count += 1;
     }
-    pub(super) fn finish(mut self) -> Vec<u8> {
+    pub(crate) fn finish(mut self) -> Vec<u8> {
         let offset = self.data.len() as u32;
         let size = self.central.len() as u32;
         self.data.extend(self.central);

@@ -58,6 +58,9 @@ pub fn notes(s: &Settings) -> Vec<String> {
     if s.base == "pole" {
         out.push("Remove any burrs. Align the pole hole with the socket slots. Press the matching socket key through until both tips open.".into());
     }
+    if let Ok(Some(v)) = s.vane() {
+        out.push(format!("{} vane · {}. Print flat at 100%. Reuse both tail keys. WindCraft report includes the vane code for sharing.",v.title(),v.code()));
+    }
     out.push("Fit the tail in the yoke with the two tail keys. Fit the yoke on the mast spindle with the swivel key. Check that the head turns freely.".into());
     if s.bearing {
         if s.keyed {
@@ -170,7 +173,10 @@ pub fn portable_sheet(
             "Check the front-left exclusion on the Bambu Lab build plate before printing.".into(),
         );
     }
-    if !matches!(o.scope, Scope::Fit | Scope::Mount | Scope::Axle) {
+    if !matches!(
+        o.scope,
+        Scope::Fit | Scope::Mount | Scope::Axle | Scope::Share | Scope::Vane
+    ) {
         lines.push(if o.brim {
             "The layout leaves room for a 2 mm outer rotor brim. Add it in the slicer only if the tips lift."
         }else{

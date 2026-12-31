@@ -1,6 +1,6 @@
 """Exercise WindCraft 2.4 axle choices and real 2.3 documents in disposable CLI profiles.
 
-Run python -B tests/axle_defaults.py --reviewed <reviewed-2.4.2-zip-sha256>.
+Run python -B tests/axle_defaults.py --reviewed <reviewed-2.5.0-zip-sha256>.
 Both release ZIPs default to dist/. No installed plugins or user designs are needed.
 """
 import argparse
@@ -174,12 +174,12 @@ def reopen(h, path, axle, gap, *exports):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--reviewed', required=True, help='Reviewed 2.4.2 primary ZIP SHA-256')
+    parser.add_argument('--reviewed', required=True, help='Reviewed 2.5.0 primary ZIP SHA-256')
     parser.add_argument('--legacy-archive', type=Path, default=ROOT / 'dist/WindCraft-2.3.0.zip')
     args = parser.parse_args()
     if not __debug__:
         parser.error('Run with assertions enabled.')
-    h = install(ROOT / 'dist/WindCraft-2.4.2.zip', args.reviewed.lower(), '2.4.2')
+    h = install(ROOT / 'dist/WindCraft-2.5.0.zip', args.reviewed.lower(), '2.5.0')
     print('Private test folder', h.home, flush=True)
     old = install(args.legacy_archive, OLD_SHA, '2.3.0')
     original = build(old, 'original-608', {}, STEEL, 10)

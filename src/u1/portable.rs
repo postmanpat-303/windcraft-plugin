@@ -253,12 +253,19 @@ pub fn export(
         .iter()
         .map(|b| arrange(b, bed))
         .collect::<Result<Vec<_>, _>>()?;
-    let description = format!(
-        "For {target}. {} × {} mm bed. Keep at 100%. WindCraft recipe {}",
-        bed[0],
-        bed[1],
-        s.encode()
-    );
+    let description = if o.scope == super::Scope::Share {
+        format!(
+            "WindCraft tail vane {}. Print flat at 100% in mm. Reuse the two tail keys.",
+            s.tail_token()
+        )
+    } else {
+        format!(
+            "For {target}. {} × {} mm bed. Keep at 100%. WindCraft recipe {}",
+            bed[0],
+            bed[1],
+            s.encode()
+        )
+    };
     let mut plates = Vec::new();
     for (group, layouts) in groups.iter().zip(layouts) {
         let label = group

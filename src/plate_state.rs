@@ -60,7 +60,8 @@ fn plan(s: &Settings, o: &u1::Options) -> String {
         Mount => mount,
         Rotors => rotors,
         Axle if !s.printed_axle() => return "No printed axle".into(),
-        Front | Rear | Fit | Axle => 1,
+        Vane | Share if mount == 0 => return "No mount".into(),
+        Front | Rear | Fit | Axle | Vane | Share => 1,
     };
     format!("{beds} {}", if beds == 1 { "plate" } else { "plates" })
 }
@@ -104,6 +105,31 @@ pub fn hints(model: Result<&Value, String>, v: &Value, choose: bool) -> Value {
         mount(&s)
     );
     hints["current"] = json!({"default":style,"hint":current});
+    if matches!(o.scope, u1::Scope::Vane | u1::Scope::Share) {
+        let vane = s.vane().ok().flatten();
+        let design = vane.as_ref().map(|d| d.title()).unwrap_or_else(|| {
+            if s.tail == "arrow" {
+                "Arrow".into()
+            } else {
+                "Leaf".into()
+            }
+        });
+        hints["current"] =
+            json!({"default":design,"hint":"Uses your existing yoke and two tail keys."});
+        if s.base == "none" {
+            hints["summary"] = json!({"default":"No mount","hint":"Choose a mount in WindCraft and build the windmill first."});
+            return hints;
+        }
+        if o.scope == u1::Scope::Share {
+            hints["name"] = json!({"hint":format!("{name} · Folder name only. The shared files contain just the vane.")});
+            if let Some(d) = vane {
+                hints["summary"] = json!({"default":"4 local files","hint":format!("{} · Editable .sc, print .3mf, picture and Workshop.txt. Review them and upload at workshop.solidcraft.io/publish.",d.code())});
+            } else {
+                hints["summary"] = json!({"default":"Choose a vane","hint":u1::share::CHOOSE});
+            }
+            return hints;
+        }
+    }
     let target = match u1::output::Target::from_values(v) {
         Ok(t) => t,
         Err(msg) => {
@@ -121,7 +147,10 @@ pub fn hints(model: Result<&Value, String>, v: &Value, choose: bool) -> Value {
     hints["name"] = json!({"hint":format!("{name} · {suffix}")});
     if target.native() {
         let rim = match o.scope {
-            u1::Scope::Fit | u1::Scope::Mount | u1::Scope::Axle => "No rotors selected.",
+            u1::Scope::Vane => "One vane, flat at 100%. Reuse your two tail keys.",
+            u1::Scope::Fit | u1::Scope::Mount | u1::Scope::Axle | u1::Scope::Share => {
+                "No rotors selected."
+            }
             _ if o.brim => "2 mm outer rotor brims selected.",
             _ => "Rotor brims off. Try 2 mm only if the tips lift.",
         };

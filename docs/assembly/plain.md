@@ -4,7 +4,7 @@
 
 [![All printed · No bearings · Open the interactive player](../../gallery/guide-plain.webp)](https://postmanpat-303.github.io/windcraft-plugin/#plain)
 
-**Double sunflower** · 13 steps · 1:03 · [Download MP4](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/printed-axle.mp4) · [All four guides](../../ASSEMBLY.md)
+**Double sunflower** · 13 steps · 1:03 · [Download MP4](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.5.0/printed-axle.mp4) · [All four guides](../../ASSEMBLY.md)
 
 Print the 8 mm axle, matching plain hubs, sleeves, cap and key. Supply a round pole. Leave **Use 608 bearings** off.
 
@@ -28,6 +28,6 @@ Select a step to open the model at that point. Press **Play** to watch it once. 
 | [12 · Check the full stack](https://postmanpat-303.github.io/windcraft-plugin/#plain/12/study) | Turn each rotor by hand. Both should move freely without the petals touching. |
 | [13 · Check both directions](https://postmanpat-303.github.io/windcraft-plugin/#plain/13/study) | Viewed from the nose, the front turns anticlockwise and the rear turns clockwise. Test by hand first. |
 
-**Next** · [D · Tail, swivel and pole](mount.md) · [Six example plates for Snapmaker U1](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/printed-axle-u1.3mf)
+**Next** · [D · Tail, swivel and pole](mount.md) · [Six example plates for Snapmaker U1](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.5.0/printed-axle-u1.3mf)
 
 [Hardware checklist](../../examples/hardware.pdf) · [WindCraft on Workshop](https://workshop.solidcraft.io/plugin/mrgreen/windcraft)

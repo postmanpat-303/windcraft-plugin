@@ -1,0 +1,19 @@
+WindCraft · Pennant GO tail vane
+
+DESCRIPTION FOR WORKSHOP
+A swappable Pennant GO tail vane for WindCraft garden windmills. Fits the standard two-key swivel yoke.
+Vane code    WV1-PENNANT-INK-GO
+In WindCraft 2.5 or later, choose Tail → Community vanes → Paste a vane code. Paste this code and build to change just the vane.
+Print the 3MF flat at 100% in millimetres. Start with PETG, 0.20 mm layers and supports off. Reuse the two tail keys. Check that the keys seat and the head turns freely.
+Made with the WindCraft keyed vane template by mrgreen.
+https://workshop.solidcraft.io/plugin/mrgreen/windcraft
+
+SUGGESTED SEARCH TERMS
+WindCraft, tail vane, windmill, garden, two-key mount
+
+BEFORE YOU SHARE
+1. Open the .sc and check the shape. Preview the 3MF in your slicer and test the fit.
+2. Open the .sc in a new tab. Edit the outline or add a new sketch on the broad face and cut through. Leave the mounting tab and key slots unchanged. The mounting end is 2.8 mm thick. The two 2.9 × 4.9 mm openings are 17 mm apart, centre to centre.
+3. If you edit the model outside WindCraft, export a fresh flat 3MF and picture. Remove the vane code from the description or label it as the starting design.
+4. Visit https://workshop.solidcraft.io/publish and choose Upload a model. Add the .sc, the 3MF preview and the PNG picture. Paste the title and description above. Add your own credit, test notes and licence.
+5. Review the files and credits. Publish only artwork you have permission to share. Nothing was uploaded by WindCraft.

@@ -3,10 +3,10 @@
   "id": "windcraft",
   "name": "WindCraft",
   "kind": "plugin",
-  "version": "2.4.2",
+  "version": "2.5.0",
   "licence": "MIT",
   "min_app_version": "0.78.0",
-  "summary": "Design 3D-printable windmills with counter-rotating blades, a printed axle or 608 bearings, custom pole mounts and ready-to-slice 3MF plates.",
+  "summary": "Design printable windmills with counter-rotating blades, a printed axle or 608 bearings. Create and share tail vanes or export 3MF plates.",
   "description": "WORKSHOP.md",
   "category": "generators",
   "tags": [
@@ -30,7 +30,7 @@
   ],
   "files": [
     {
-      "asset": "windcraft-2.4.2.zip",
+      "asset": "windcraft-2.5.0.zip",
       "role": "package"
     },
     {
@@ -63,6 +63,10 @@
     },
     {
       "path": "gallery/guide-mount.webp",
+      "role": "image"
+    },
+    {
+      "path": "gallery/community-vanes.png",
       "role": "image"
     },
     {
@@ -99,10 +103,6 @@
     },
     {
       "path": "gallery/lagoon-loops.webp",
-      "role": "image"
-    },
-    {
-      "path": "gallery/winter-lattice.webp",
       "role": "image"
     },
     {

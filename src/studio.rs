@@ -31,6 +31,7 @@ fn compute(dst: &mut Vec<u8>) -> Result<(), String> {
     write_header(
         dst,
         json!({"settings":kit.settings,"code":kit.code,"plan":kit.plan,
+        "vaneCode":kit.settings.vane()?.filter(|_|kit.settings.base!="none").map(|d| d.code()),
         "report":kit.report,"hardware":kit.hardware,
         "shopping":crate::workshop::shopping(&kit.settings),"workshop":crate::workshop::notes(&kit.settings),
         "parts":kit.parts.iter().map(|p|json!({
@@ -60,6 +61,36 @@ pub extern "C" fn generate() -> *const u8 {
 #[no_mangle]
 pub extern "C" fn length() -> usize {
     IO.with_borrow(|b| b.len())
+}
+
+#[no_mangle]
+pub extern "C" fn vane_preview() -> *const u8 {
+    IO.with_borrow_mut(|b| {
+        let render = || {
+            let code: String = serde_json::from_slice(b).map_err(|e| e.to_string())?;
+            let d = crate::tail::Design::parse(&code)?;
+            crate::u1::vane_art::render(&d.loops()?, d.hex(), 320)
+        };
+        *b = render().unwrap_or_else(|e| json!({"error":e}).to_string().into_bytes());
+        b.as_ptr()
+    })
+}
+
+#[no_mangle]
+pub extern "C" fn save_vane() -> *const u8 {
+    IO.with_borrow_mut(|b| {
+        let pack = || -> Result<Vec<u8>, String> {
+            let s = Settings::from_json(serde_json::from_slice(b).map_err(|e| e.to_string())?)?;
+            let o = crate::u1::Options {
+                scope: crate::u1::Scope::Share,
+                ..Default::default()
+            };
+            let target = crate::u1::output::Target::from_values(&json!({"scope":"share"}))?;
+            Ok(crate::u1::output::prepare(&s, &o, &target, true, None)?.zip())
+        };
+        *b = pack().unwrap_or_else(|e| json!({"error":e}).to_string().into_bytes());
+        b.as_ptr()
+    })
 }
 
 #[no_mangle]

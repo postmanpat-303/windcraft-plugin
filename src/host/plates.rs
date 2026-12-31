@@ -166,7 +166,18 @@ pub(super) fn save(d: &Value, v: Value) -> Reply<String> {
         return Err(PluginError::Cancelled);
     }
     let profile = u1::output::Target::from_values(&v).map_err(bad)?;
-    control::progress(0.1, &format!("Preparing {} plates", profile.label));
+    let sharing = o.scope == u1::Scope::Share;
+    control::progress(
+        0.1,
+        &format!(
+            "Preparing {}",
+            if sharing {
+                "Workshop vane pack"
+            } else {
+                profile.label
+            }
+        ),
+    );
     let serial = user_storage::get(COUNTER)?
         .as_deref()
         .unwrap_or("0")
@@ -217,7 +228,9 @@ pub(super) fn save(d: &Value, v: Value) -> Reply<String> {
             p.plates.len()
         ),
     );
-    let message = if profile.native() {
+    let message = if sharing {
+        format!("Saved the vane pack to {saved}. Open Workshop.txt to review and publish it. Nothing was uploaded.")
+    } else if profile.native() {
         format!("Saved to {saved}. Open the 3MF as a project in Snapmaker Orca.")
     } else {
         format!(

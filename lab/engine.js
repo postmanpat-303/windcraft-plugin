@@ -33,6 +33,16 @@ export function makeEngine(base64) {
     }
     return bytes;
   };
+  build.vaneImage=code=>{
+    const bytes=new Uint8Array(invoke(code,wasm.vane_preview));
+    if(bytes[0]!==137)throw Error(JSON.parse(decoder.decode(bytes)).error||'Could not preview the vane.');
+    return bytes;
+  };
+  build.vanePack=settings=>{
+    const bytes=new Uint8Array(invoke(settings,wasm.save_vane));
+    if(bytes[0]!==80||bytes[1]!==75)throw Error(JSON.parse(decoder.decode(bytes)).error||'Could not create the Workshop vane pack.');
+    return bytes;
+  };
   return build;
 }
 

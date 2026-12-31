@@ -64,6 +64,11 @@ pub struct Settings {
     /// Actual measured outside diameter of the user's round pole in mm.
     pub pole_mm: f64,
     pub tail: String,
+    pub community_vane: String,
+    pub vane_shape: String,
+    pub vane_text: String,
+    pub vane_colour: String,
+    pub vane_code: String,
     pub palette: String,
     pub layout: String,
     pub hardware: bool,
@@ -99,6 +104,11 @@ impl Default for Settings {
             base: "pole".into(),
             pole_mm: 20.,
             tail: "leaf".into(),
+            community_vane: "smiley".into(),
+            vane_shape: "round".into(),
+            vane_text: String::new(),
+            vane_colour: "gold".into(),
+            vane_code: String::new(),
             palette: "sunrise".into(),
             layout: "assembly".into(),
             hardware: true,
@@ -193,6 +203,11 @@ impl Settings {
                     base: p.base,
                     pole_mm: p.pole_mm,
                     tail: p.tail,
+                    community_vane: p.community_vane,
+                    vane_shape: p.vane_shape,
+                    vane_text: p.vane_text,
+                    vane_colour: p.vane_colour,
+                    vane_code: p.vane_code,
                     fit: p.fit,
                     hardware: p.hardware,
                     layout: p.layout,
@@ -252,6 +267,7 @@ impl Settings {
         }
         p.mode = "design".into();
         p.code.clear();
+        p.resolve_tail()?;
         if !p.bearing || p.base == "none" {
             p.keyed = false;
         }
@@ -300,7 +316,9 @@ impl Settings {
         if (self.pole_mm * 100. - (self.pole_mm * 100.).round()).abs() > 1e-6 {
             return Err("Enter the outside diameter in mm to two decimal places.".into());
         }
-        choice("tail", &self.tail, &["arrow", "leaf"])?;
+        if self.vane()?.is_some() && !self.air() {
+            return Err("Use the current WindCraft designer for community vanes.".into());
+        }
         choice(
             "output",
             &self.layout,
@@ -388,7 +406,7 @@ impl Settings {
             self.gap,
             self.fit,
             self.base,
-            self.tail,
+            self.tail_token(),
             self.palette
         );
         if self.air() && self.base == "pole" && self.pole_mm != 20. {
@@ -412,7 +430,7 @@ impl Settings {
             return Err(bad());
         }
         let f = |i: usize| a[i].parse::<f64>().map_err(|_| bad());
-        let p = Self {
+        let mut p = Self {
             construction: if a[0] == "WC2" { "air" } else { "classic" }.into(),
             style: a[1].into(),
             rear_style: a[2].into(),
@@ -437,6 +455,12 @@ impl Settings {
             palette: a[16].into(),
             ..Self::default()
         };
+        if !matches!(a[15], "leaf" | "arrow") {
+            if a[0] != "WC2" {
+                return Err(bad());
+            }
+            crate::tail::Design::parse(a[15])?.apply(&mut p);
+        }
         p.validate()?;
         Ok(p)
     }

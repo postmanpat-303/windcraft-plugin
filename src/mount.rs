@@ -13,6 +13,9 @@ use crate::{Mesh, Part};
 use drive::Fastener;
 use skin::{map_mesh, P};
 
+pub(crate) const TAIL_KEY_CENTRES: [f64; 2] = carriage::KEY_Y;
+pub(crate) const TAIL_KEY_HALF_SIZE: [f64; 2] = [key::HALF_DEPTH, key::HALF_WIDTH];
+
 const FOREST: &str = "#154C4A";
 const MINT: &str = "#67AE91";
 const GOLD: &str = "#F3AF33";
@@ -168,11 +171,6 @@ fn assemble(m: &Mount, air: bool, pole_mm: f64) -> Result<Vec<Part>, String> {
     if !(8.0..=18.0).contains(&m.gap) || !(120.0..=240.0).contains(&m.diameter) {
         return Err("Use an 8 to 18 mm gap and 120 to 240 mm rotor diameter.".into());
     }
-    let (fin_label, leaf) = match m.tail.as_str() {
-        "leaf" => ("Leaf tail", true),
-        "arrow" => ("Arrow tail", false),
-        _ => return Err("Choose a leaf or arrow tail.".into()),
-    };
     let pole_mm = if m.base == "pole" { pole_mm } else { 20.0 };
     if !(12.0..=32.0).contains(&pole_mm) {
         return Err("Use a pole outside diameter from 12 to 32 mm.".into());
@@ -181,7 +179,7 @@ fn assemble(m: &Mount, air: bool, pole_mm: f64) -> Result<Vec<Part>, String> {
     let mut pieces = Pieces::default();
     pieces.drive(m, air)?;
     pieces.print("Swivel yoke", carriage::yoke(air)?, FOREST, Y);
-    pieces.print(fin_label, carriage::fin(m.diameter, leaf)?, MINT, X);
+    pieces.0.push(tail_part(&m.tail, m.diameter, air)?);
     for (name, h) in ["Lower tail key", "Upper tail key"]
         .into_iter()
         .zip(carriage::KEY_Y)
@@ -214,4 +212,24 @@ fn assemble(m: &Mount, air: bool, pole_mm: f64) -> Result<Vec<Part>, String> {
         _ => return Err("Choose a pole, stake or clamp mount.".into()),
     }
     Ok(pieces.0)
+}
+
+/// One source for the fitted part, single-vane reprints and Workshop models.
+pub(crate) fn tail_part(token: &str, diameter: f64, air: bool) -> Result<Part, String> {
+    let (name, mesh, colour) = match token {
+        "leaf" => ("Leaf tail".into(), carriage::fin(diameter, true)?, MINT),
+        "arrow" => ("Arrow tail".into(), carriage::fin(diameter, false)?, MINT),
+        _ if air => {
+            let d = crate::tail::Design::parse(token)?;
+            (d.body(), crate::vanes::mesh(&d.loops()?)?, d.hex())
+        }
+        _ => return Err("Choose a leaf or arrow tail.".into()),
+    };
+    Ok(Part {
+        name,
+        mesh,
+        color: colour.into(),
+        print: X,
+        hardware: false,
+    })
 }

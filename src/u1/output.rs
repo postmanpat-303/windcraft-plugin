@@ -25,6 +25,15 @@ pub struct Target {
 
 impl Target {
     pub fn from_values(v: &Value) -> Result<Self, String> {
+        if v["scope"] == "share" {
+            return Ok(Self {
+                id: "share",
+                label: "Workshop",
+                app: "SolidCraft",
+                printer: "",
+                bed: [200., 200.],
+            });
+        }
         let catalog: Vec<Family<'static>> = serde_json::from_str(include_str!("slicers.json"))
             .map_err(|_| "Cannot read the WindCraft printer list.")?;
         let key = v.get("slicer").map_or(Some("u1"), Value::as_str);
@@ -85,7 +94,7 @@ impl Target {
     /// Instant guidance only. The encoder checks the actual oriented mesh bounds.
     pub fn fit_hint(&self, s: &Settings, o: &Options) -> Option<String> {
         let d = match o.scope {
-            Scope::Mount | Scope::Axle | Scope::Fit => return None,
+            Scope::Mount | Scope::Axle | Scope::Fit | Scope::Vane | Scope::Share => return None,
             Scope::Rear if !s.double => return None,
             Scope::Front => s.front_diameter(),
             _ => s.diameter,
@@ -121,7 +130,7 @@ impl Delivery {
     }
 }
 /// Relative names are computed only from validated input and internal labels.
-fn base(index: Option<u64>, name: &str, crc: u32) -> String {
+pub(super) fn base(index: Option<u64>, name: &str, crc: u32) -> String {
     let number = index.map(|i| format!("{i:04} - ")).unwrap_or_default();
     format!("WindCraft - {number}{name} - {crc:08X}")
 }
@@ -151,6 +160,9 @@ pub fn prepare(
     notes: bool,
     index: Option<u64>,
 ) -> Result<Delivery, String> {
+    if o.scope == Scope::Share {
+        return super::share::pack(s, o, index);
+    }
     if t.native() {
         let project = super::export(s, o)?;
         let stem = base(index, &project.name, crc32fast::hash(&project.bytes));

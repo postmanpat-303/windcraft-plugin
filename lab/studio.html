@@ -74,7 +74,25 @@
           <div id="poleSizes" role="group" aria-label="Common pole diameters in millimetres"></div>
           <p id="poleHelp" class="sub">Measure across the outside of the pole. Enter 12 to 32 mm or pick a size above.</p>
         </div>
-        <label class="field mount">Tail vane<select data-key="tail"><option value="leaf">Leaf</option><option value="arrow">Arrow</option></select></label>
+        <label class="field mount">Tail<select data-key="tail"><option value="leaf">Leaf</option><option value="arrow">Arrow</option><option value="community">Community vanes</option><option value="custom">Create your own</option></select></label>
+        <div id="vaneTools" hidden>
+          <div id="vaneGallery" hidden>
+            <label class="field">Design<select data-key="community_vane"><option value="smiley">Acid Smiley</option><option value="shamrock">Shamrock</option></select></label>
+            <p class="sub">Both vanes by mrgreen. Have a code from Workshop?</p>
+            <form id="vanePaste"><input aria-label="Vane code from Workshop" id="vaneImport" maxlength="48" placeholder="WV1-…" autocomplete="off" spellcheck="false"><button type="submit">Apply</button></form>
+            <p class="sub" id="vaneError" role="alert" hidden></p>
+          </div>
+          <div id="vaneDesign" hidden>
+            <label class="field">Template<select data-key="vane_shape"><option value="round">Round badge</option><option value="shield">Shield</option><option value="pennant">Pennant</option></select></label>
+            <label class="field">Cutout text<input type="text" data-key="vane_text" maxlength="4" placeholder="AB12" autocomplete="off" spellcheck="false" aria-describedby="vaneHelp"></label>
+            <p id="vaneHelp" class="sub">Up to four letters A–Z, digits or spaces. Leave blank for a plain template. The mount stays fixed.</p>
+            <label class="field">Vane colour<select data-key="vane_colour"><option value="gold">Sunflower yellow</option><option value="green">Shamrock green</option><option value="blue">Lagoon blue</option><option value="coral">Coral</option><option value="ivory">Ivory</option><option value="ink">Midnight blue</option></select></label>
+          </div>
+          <img id="vaneThumb" alt="Tail vane preview" width="320" height="320">
+          <div id="vaneCopyRow"><input id="vaneCode" aria-label="Current vane code" readonly><button id="copyVane" title="Copy vane code" aria-label="Copy vane code"><i data-icon="copy"></i></button></div>
+          <button class="full primary" id="vanePack"><i data-icon="download"></i>Workshop vane pack</button>
+          <p class="sub">Get the editable .sc, flat 3MF, picture and listing text. Edit the artwork in SolidCraft or review and <a href="https://workshop.solidcraft.io/publish" target="_blank" rel="noopener noreferrer">upload a model</a> yourself.</p>
+        </div>
         <div class="sub" id="mountcopy"></div>
         <button id="workshopList" class="full"><i data-icon="layers"></i>Hardware &amp; assembly notes</button>
         <hr>

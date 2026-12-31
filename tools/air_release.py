@@ -7,7 +7,7 @@ from manifest import ROOT, PACKAGE, make, eq, no, all_of, STYLES
 WORK=ROOT/'work'
 TARGET=WORK/'u1-release'/'windcraft'
 ART=WORK/'air-art'
-VERSION='2.4.2'
+VERSION='2.5.0'
 SLICERS=json.loads((ROOT/'src/u1/slicers.json').read_text(encoding='utf-8'))
 OUT=ROOT/'dist'/f'WindCraft-{VERSION}.zip'
 SAVE_AS=ROOT/'dist'/f'WindCraft-Save-As-{VERSION}.zip'
@@ -57,7 +57,8 @@ def save_entry(choose=False):
       'scope':dict(type='string',title='Parts',default='all',oneOf=[
           dict(const=key,title=label) for key,label in [
             ('all','Complete kit'),('rotors','Rotors only'),('front','Front rotor'),
-            ('rear','Rear rotor'),('mount','Mount and fittings'),('axle','Printed axle and key'),('fit','Fit samples only')]]),
+            ('rear','Rear rotor'),('mount','Mount and fittings'),('vane','Tail vane only'),
+            ('share','Workshop vane pack'),('axle','Printed axle and key'),('fit','Fit samples only')]]),
       'fits':{'type':'boolean','title':'Include fit samples','default':True,VISIBLE:eq('scope','all')},
       'spares':{'type':'boolean','title':'Include spare keys','default':True,VISIBLE:{'field':'scope','in':['all','mount','axle']}},
       'brim':{'type':'boolean','title':'2 mm rotor brims','default':False,
@@ -69,12 +70,18 @@ def save_entry(choose=False):
       'stabilize':{'type':'boolean','title':'4–6 mm fitting brims','default':True,
               'description':'Adds grip to tall or narrow parts such as the mast and yoke. Turn off to omit fitting brims.',
               VISIBLE:all_of(native,{'field':'scope','in':['all','mount']})},
-      'notes':dict(type='boolean',title='Save workshop list',default=True,
-                   description='Write a matching text file with hardware quantities, pole dimensions, plate names and assembly order.'),
+      'notes':{'type':'boolean','title':'Save workshop list','default':True,VISIBLE:no(eq('scope','share')),
+                   'description':'Write a matching text file with hardware quantities, pole dimensions, plate names and assembly order.'},
       'name':dict(type='string',title='Project name',default='',maxLength=56,
                   description='Optional. Leave blank for the current model name. Each export is numbered.'),
       'summary':information('Print plan'),
     }
+    # Sharing creates a standalone model with no machine-specific settings.
+    for key in slicer_fields():
+        field=fields[key]
+        show=no(eq('scope','share'))
+        field[VISIBLE]=all_of(show,field[VISIBLE]) if VISIBLE in field else show
+    fields={'scope':fields.pop('scope'),**fields}
     schema={'type':'object','title':'WindCraft · Export plates','x-solidcraft-icon':'windcraft.svg',
             'x-solidcraft-submit-label':'Save plates','x-solidcraft-field-order':'declared',
             'x-solidcraft-preview':False,'additionalProperties':False,'properties':fields}
@@ -94,7 +101,7 @@ def save_entry(choose=False):
 
 def save_as_manifest():
     return dict(id='windcraft-save-as',name='WindCraft file export',version=VERSION,min_host_version='0.78.0',
-        description='File → Export. Choose a folder or ZIP for WindCraft plates and the workshop list.',
+        description='File → Export. Save WindCraft plates or a Workshop vane pack to a folder or ZIP.',
         capabilities=['formats@0.2','dialog@0.1'],
         runtime=dict(module='windcraft.wasm',commands=['document.inspect'],
                      limits=dict(fuel=10_000_000_000,memory_mib=64,host_calls=24,deadline_ms=5000),
@@ -110,7 +117,7 @@ def folder_entry():
 def manifest():
     m=make(True)
     m.update(version=VERSION,min_host_version='0.78.0',updates={'github':'postmanpat-303/windcraft-plugin'},
-             description='Design thin self-supporting windmills. Export a Snapmaker U1 project or 3MF plates for Bambu Lab, Creality, Anycubic, OrcaSlicer and other slicers.')
+             description='Design support-free windmills. Pick a community tail vane or create your own. Export printable plates or share an editable vane on Workshop.')
     m['capabilities'].append('user-storage@0.1')
     air,report=m['runtime']['entries']
     m['runtime']['entries']=[air,save_entry(),report,folder_entry()]
@@ -125,6 +132,8 @@ def manifest():
     details=report['input_schema']['properties']
     details.update(drive=information('Axle hardware'),mounting=information('Mount hardware'),
                    fitting=information('Workshop'))
+    details['vane_code']=dict(type='string',title='Vane code',default='',maxLength=48,
+        description='Copy just the vane to use it with another windmill. Changes here are ignored.')
     details['recipe']=details.pop('recipe')
     fields=air['input_schema']['properties']
     fields['bearing'].update(default=False,description='Off uses a printed 8 mm axle with plain hubs. Turn on for 608 bearings and choose a steel or printed shaft.')
@@ -141,6 +150,26 @@ def manifest():
                 'description':'Trial for light airflow. Keep the 608 bearings and replace the bolt, washer and nut with a 7.90 mm shaft and key.',
                 VISIBLE:all_of(no(eq('mode','code')),eq('bearing',True),no(eq('base','none')))}
         if k=='base':ordered['pole_mm']=pole
+        if k=='tail':
+            v.update(title='Tail',description='Swap the vane without changing the mount or the two tail keys.')
+            v['oneOf'].extend([dict(const='community',title='Community vanes'),dict(const='custom',title='Create your own')])
+            gallery=all_of(v[VISIBLE],eq('tail','community'))
+            custom=all_of(v[VISIBLE],eq('tail','custom'))
+            def shapes(label,items,visible):
+                return {'type':'string','title':label,'default':items[0][0],VISIBLE:visible,
+                        'oneOf':[{'const':key,'title':title,IMAGE:'tiles/vane-'+key+'.png'} for key,title in items]}
+            ordered['community_vane']=shapes('Community design',
+                [('smiley','Acid Smiley'),('shamrock','Shamrock'),('code','Paste a vane code')],gallery)
+            ordered['vane_code']={'type':'string','title':'Vane code','default':'','maxLength':48,
+                'description':'Paste the WV1 code from a Workshop listing. Only the tail changes.',
+                VISIBLE:all_of(gallery,eq('community_vane','code'))}
+            ordered['vane_shape']=shapes('Template',
+                [('round','Round badge'),('shield','Shield'),('pennant','Pennant')],custom)
+            ordered['vane_text']={'type':'string','title':'Cutout text','default':'','maxLength':4,VISIBLE:custom,
+                'description':'Up to four letters A–Z, digits or spaces. Leave blank for a plain template.'}
+            ordered['vane_colour']={'type':'string','title':'Vane colour','default':'gold',VISIBLE:custom,
+                'oneOf':[dict(const=key,title=label) for key,label in [('gold','Sunflower yellow'),('green','Shamrock green'),
+                    ('blue','Lagoon blue'),('coral','Coral'),('ivory','Ivory'),('ink','Midnight blue')]]}
     fields=air['input_schema']['properties']=ordered
     fields['mode']['oneOf'][-1]['title']='Load recipe'
     fields['code']['description']='Load a WC2 design or convert a WC1 design to a 1 mm skin and 52° fin.'
@@ -181,6 +210,19 @@ def cases(folder, m):
     keyed=code.replace('/11/180','/27/180')
     case('default',{},15,{'code':plain,'settings':{'construction':'air','bearing':False,'keyed':False,'gap':12.}})
     case('print',{'layout':'print'},14)
+    for id in ['smiley','shamrock']:
+        case('gallery-'+id,{'tail':'community','community_vane':id},15,{'code':plain.replace('/leaf/','/WV1-'+id.upper()+'/')})
+    for id in ['round','shield','pennant']:
+        case('custom-'+id,{'tail':'custom','vane_shape':id,'vane_text':'Go7','vane_colour':'blue'},15,
+             {'code':plain.replace('/leaf/','/WV1-'+id.upper()+'-BLUE-GO7/')})
+    case('custom-blank',{'tail':'custom','vane_shape':'shield'},15,{'code':plain.replace('/leaf/','/WV1-SHIELD-GOLD/')})
+    case('shared',{'tail':'community','community_vane':'code','vane_code':'wv1-pennant-coral-hi'},15,
+         {'code':plain.replace('/leaf/','/WV1-PENNANT-CORAL-HI/')})
+    case('bad-vane',{'tail':'community','community_vane':'code','vane_code':'WV1-X'},fail='Paste a vane code')
+    case('bad-text',{'tail':'custom','vane_text':'A/B'},fail='four letters')
+    case('shamrock-recipe',{'mode':'code','code':plain.replace('/leaf/','/WV1-SHAMROCK/')},15,{'code':plain.replace('/leaf/','/WV1-SHAMROCK/')})
+    case('preset-vane',{'mode':'preset','preset':'sun-garden','tail':'custom','vane_shape':'shield','vane_text':'Hi'},15,
+         {'settings':{'construction':'air','tail':'custom','vane_shape':'shield','vane_text':'HI'}})
     case('steel',{'bearing':True,'gap':10.},18,{'code':code})
     case('keyed',{'bearing':True,'keyed':True,'gap':10.},17,{'code':keyed})
     case('keyed-recipe',{'mode':'code','code':keyed},17,{'code':keyed})

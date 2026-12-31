@@ -24,7 +24,9 @@ def inspect_manifest():
     assert keys==['u1','bambu','creality','anycubic','orca','generic']
     for entry in [main,extra]:
         fields=entry['input_schema']['properties']
-        assert list(fields)[0]=='slicer'
+        assert list(fields)[:2]==['scope','slicer']
+        assert fields['slicer']['x-solidcraft-visible-when']=={'not':{'field':'scope','eq':'share'}}
+        assert {o['const'] for o in fields['scope']['oneOf']} >= {'all','vane','share'}
         assert [x['const'] for x in fields['slicer']['oneOf']]==keys
         assert fields['slicer']['default']=='u1'
         assert not fields['brim']['default'] and not fields['reserve']['default']

@@ -1,10 +1,10 @@
-# Building and testing WindCraft 2.4.2
+# Building and testing WindCraft 2.5.0
 
 [Return to WindCraft](README.md)
 
 ## Release layout
 
-Use the repository root as the working directory. The main release has one plugin ZIP, named `windcraft-2.4.2.zip`, so SolidCraft can resolve both Install from URL and updates. The build writes `WindCraft-2.4.2.zip`. Use the same bytes with the lowercase name on GitHub. Keep the optional exporter and the complete kit on the separate `kit-2.4.2` release. Only the main release is marked latest.
+Use the repository root as the working directory. The main release has one plugin ZIP, named `windcraft-2.5.0.zip`, so SolidCraft can resolve both Install from URL and updates. The build writes `WindCraft-2.5.0.zip`. Use the same bytes with the lowercase name on GitHub. Keep the optional exporter and the complete kit on the separate `kit-2.5.0` release. Only the main release is marked latest.
 
 The Workshop manifest names the main ZIP and nineteen images. Keep the default branch and release tag in sync. The first image is the AI artwork. The animations show the model geometry.
 
@@ -14,7 +14,7 @@ The verification machine used Rust 1.99.1, the wasm32-unknown-unknown target, wa
 
     python tools/build_air.py --verify
 
-The command checks both components, runs the plugin tests in a private profile and compares the ZIPs with tools/windcraft-2.4.2.sha256. It does not install a live plugin. Keep work/air-art and windcraft/tiles to reproduce the artwork. Any new build needs its own review. The internal air entry name and the construction field preserve older editable designs.
+The command checks both components, runs the plugin tests in a private profile and compares the ZIPs with tools/windcraft-2.5.0.sha256. It does not install a live plugin. Keep work/air-art and windcraft/tiles to reproduce the artwork. Any new build needs its own review. The internal air entry name and the construction field preserve older editable designs.
 
     npm ci --prefix lab
     python tools/build_air.py --studio --verify
@@ -24,6 +24,19 @@ The command checks both components, runs the plugin tests in a private profile a
     node test-air.mjs
 
 The browser tests use the installed Edge browser and intercept external requests. The resulting self-contained HTML can be opened locally. The Studio can save a design JSON, a U1 3MF or a ZIP of the printable parts.
+
+## Community vanes
+
+Generate the six thumbnail tiles with the native catalogue tool if the vane shapes change. Rebuild and review both archives after changing any tiles. To test the released builds, use their exact hashes below. These tests run in a private profile.
+
+    cargo build --locked --release --bins
+    python tests/vane_workshop.py --reviewed f86c68d42eb4d2f3ebe971e4a69ff8543be3cc9f9135142faf45c6cb7521e81d --companion 2408b41064a84666a8cb3731a76fffe52ff5412a07b20295c8d961cb00122153 --output work/vane-packs
+    cd lab
+    node test-vanes.mjs --cpu
+    node test-vanes.mjs
+    cd ..
+
+The test creates five packs, compares the ZIP and folder outputs, rebuilds the native sketches and tests all six slicer choices. The two example vanes come from WindCraft's own source sketches. The export path writes only the selected vane, preview, flat plate and listing notes.
 
 ## Checking first saves in SolidCraft
 
@@ -44,6 +57,9 @@ The offline player uses actual parts from the 24.3 mm example. From the project 
     python film/full.py $env:FFMPEG
     python film/short.py $env:FFMPEG
     node film/hero.cjs
+    node film/tutorial-cards.cjs
+    node film/credit-cards.cjs
+    node film/vane-cards.cjs
 
 To rebuild the cutaways from scratch after building mill and installing the optional Python requirements, run the following first on Windows.
 
@@ -54,7 +70,7 @@ To rebuild the cutaways from scratch after building mill and installing the opti
 
 To verify defaults and backward compatibility in a private SolidCraft profile, supply an original reviewed WindCraft 2.3 archive if you have one. This optional migration test is for maintainers with that historical archive.
 
-    python tests/axle_defaults.py --reviewed 227ab03dc3d5509b7dd5776f93a801eb6b625d27e29457c98cbbd3ad0ce72499 --legacy-archive <path-to-WindCraft-2.3.0.zip>
+    python tests/axle_defaults.py --reviewed f86c68d42eb4d2f3ebe971e4a69ff8543be3cc9f9135142faf45c6cb7521e81d --legacy-archive <path-to-WindCraft-2.3.0.zip>
 
 ## Tests
 
@@ -69,10 +85,10 @@ From the repository root, install the optional Python test dependencies and run 
 
 Set WINDCRAFT_U1_MATRIX=1 for the expanded native export suite. tests/u1_desktop.py uses a private SolidCraft profile and requires a reviewed ZIP digest. The optional --designs folder accepts the original three saved design filenames.
 
-    python tests/u1_desktop.py --reviewed 227ab03dc3d5509b7dd5776f93a801eb6b625d27e29457c98cbbd3ad0ce72499
-    python tests/u1_locations.py --reviewed 227ab03dc3d5509b7dd5776f93a801eb6b625d27e29457c98cbbd3ad0ce72499 --companion 91a5d8e00673391fd1f4ada14cc370bceecd4925939bd67b69bb5b61ea2473bd
+    python tests/u1_desktop.py --reviewed f86c68d42eb4d2f3ebe971e4a69ff8543be3cc9f9135142faf45c6cb7521e81d
+    python tests/u1_locations.py --reviewed f86c68d42eb4d2f3ebe971e4a69ff8543be3cc9f9135142faf45c6cb7521e81d --companion 2408b41064a84666a8cb3731a76fffe52ff5412a07b20295c8d961cb00122153
 
-    python tests/export_targets.py --reviewed 227ab03dc3d5509b7dd5776f93a801eb6b625d27e29457c98cbbd3ad0ce72499 --companion 91a5d8e00673391fd1f4ada14cc370bceecd4925939bd67b69bb5b61ea2473bd
+    python tests/export_targets.py --reviewed f86c68d42eb4d2f3ebe971e4a69ff8543be3cc9f9135142faf45c6cb7521e81d --companion 2408b41064a84666a8cb3731a76fffe52ff5412a07b20295c8d961cb00122153
 
 To check portable files using separately installed slicers, run `python tests/slicer_imports.py <folder>`. For process tests, `tests/portable_slices.py` expects six 608 sunflower plates under each of bambu, orca and anycubic. The separate `tests/creality_slice.py <folder> --exe <CrealityPrint.exe>` checks the same example against Creality Print 7.3.3 and K1 PETG. The scripts use private profiles and save local test artifacts only.
 

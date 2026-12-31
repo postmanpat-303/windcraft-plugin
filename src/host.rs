@@ -53,6 +53,7 @@ fn report_dialog(d: &Value) -> Value {
     let r = &d["report"];
     let mut hints = json!({});
     if d.is_null() {
+        hints["vane_code"] = json!({"visible":false});
         hints["status"] = json!({"default":"No windmill yet","hint":"Build a design with WindCraft first. This report follows the saved design."});
         return hints;
     }
@@ -166,9 +167,15 @@ fn report_dialog(d: &Value) -> Value {
     if let Some(code) = d["code"].as_str() {
         hints["recipe"] = field(code.into());
     }
+    hints["vane_code"] = json!({"visible":false});
     if let Ok(s) = Settings::from_json(d["settings"].clone()) {
         if s.air() {
             plates::report(&s, &mut hints);
+            if let Ok(Some(vane)) = s.vane() {
+                if s.base != "none" {
+                    hints["vane_code"] = json!({"default":vane.code(),"hint":format!("{} · Copy this code to share just the vane. For the editable model choose Export plates → Workshop vane pack.",vane.title())});
+                }
+            }
         }
     }
     hints
@@ -228,6 +235,14 @@ impl exports::craft::plugin::dialog_provider::Guest for Plugin {
             _=>"Build updates your kit in one undo step. Then choose Export plates and select your slicer.",
         };
         fields["mode"] = json!({"hint":text});
+        // On 0.78 the hook may receive the schema baseline for an untouched
+        // saved control. Do not label another vane with that default's name.
+        fields["community_vane"]["hint"] = json!("Originals by mrgreen. Reuse the two tail keys. Build, then choose Export plates → Tail vane only.");
+        fields["vane_colour"]["hint"] = json!("To draw your own artwork, build and choose Export plates → Workshop vane pack. Edit the included .sc in a new tab.");
+        fields["vane_code"]["hint"] = match current["vane_code"].as_str().and_then(|code|crate::tail::Design::parse(code).ok()){
+            Some(d)=> json!(format!("{} · Build to use this vane. Your rotors and mount stay the same.",d.title())),
+            None=>json!("Paste a WV1 code from Workshop or WindCraft report. Your rotors and mount stay the same."),
+        };
         if let Ok(s) = inputs(&entry, current.clone()) {
             if s.base == "pole" && mode != "code" {
                 fields["pole_mm"]["hint"]=json!(format!("Measure outside across the pole. Common sizes include 16, 19.05, 20, 22, 25, 25.4 and 32 mm. This makes a {} mm socket and {} mm key.",crate::workshop::dim(s.pole_mm+0.6),crate::workshop::dim(s.pole_mm+15.)));
@@ -296,6 +311,30 @@ impl exports::craft::plugin::dialog_provider::Guest for Plugin {
                 } else {
                     fields["bearing"]["hint"]=json!("Printed 8 mm axle and short key included. Use the matching plain hubs. No axle hardware to buy.");
                 }
+            }
+        }
+        // The same hook behaviour affects untouched numeric inputs on reopen.
+        // Only quote dimensions that are known to be the displayed values.
+        if !d.is_null() && mode == "design" {
+            let saved = &d["settings"];
+            let changed = |keys: &[&str]| keys.iter().any(|k| current[*k] != saved[*k]);
+            if changed(&["diameter", "double", "ratio"]) {
+                fields["diameter"]["hint"]=json!("This sets the largest rotor. With two rotors, Front scale sets the smaller one. The minimum diameter is 120 mm.");
+            }
+            if changed(&["base", "pole_mm"]) {
+                fields["pole_mm"]["hint"]=json!("Measure the outside diameter in mm. The socket adds 0.6 mm clearance. See WindCraft report for the matching key.");
+            }
+            if changed(&["thickness", "diameter"]) {
+                fields["thickness"]["hint"]=json!("The flat web prints first. At 0.20 mm, each millimetre gives five layers. Reinforced roots are thicker.");
+            }
+            if changed(&["diameter", "bed", "margin"]) {
+                fields["bed"]["hint"]=json!("Leave room for the largest rotor and both edge margins. Check Print plan after building.");
+            }
+            if changed(&["double", "bearing", "keyed", "base"]) {
+                fields["bearing"]["hint"] = json!(
+                    "Off uses plain hubs and a printed axle. On uses one 608 bearing per rotor."
+                );
+                fields["keyed"]["hint"]=json!("Off uses an M8 bolt, washer and locknut. The double uses 100 mm and the single 70 mm. On uses a trial 7.90 mm printed shaft with a short key.");
             }
         }
         Ok(fields.to_string())
@@ -371,8 +410,6 @@ impl exports::craft::plugin::entry::Guest for Plugin {
             if let Ok(previous) = Settings::from_json(d["settings"].clone()) {
                 let prev = serde_json::to_value(previous).map_err(|e| bad(e.to_string()))?;
                 let twin = input["double"].as_bool().unwrap_or(prev["double"] == true);
-                let no_base =
-                    input["base"].as_str().or_else(|| prev["base"].as_str()) == Some("none");
                 if let Some(fields) = input.as_object_mut() {
                     // A partial edit from another client must not silently
                     // convert an existing 608 project to the new default.
@@ -393,8 +430,21 @@ impl exports::craft::plugin::entry::Guest for Plugin {
                             fields.entry(k).or_insert_with(|| prev[k].clone());
                         }
                     }
-                    if no_base {
-                        fields.entry("tail").or_insert_with(|| prev["tail"].clone());
+                    // Clearing an optional text box omits its key from the
+                    // desktop submission. A visible empty field means blank.
+                    if fields.get("tail").and_then(Value::as_str) == Some("custom")
+                        && (fields.contains_key("vane_shape") || fields.contains_key("vane_colour"))
+                    {
+                        fields.entry("vane_text").or_insert(json!(""));
+                    }
+                    for key in [
+                        "tail",
+                        "community_vane",
+                        "vane_shape",
+                        "vane_text",
+                        "vane_colour",
+                    ] {
+                        fields.entry(key).or_insert_with(|| prev[key].clone());
                     }
                     fields
                         .entry("pole_mm")
@@ -402,7 +452,15 @@ impl exports::craft::plugin::entry::Guest for Plugin {
                 }
             }
         }
-        let settings = inputs(&entry, input).map_err(bad)?;
+        let settings = inputs(&entry, input).map_err(|reason| {
+            if reason.starts_with("Paste a vane code") {
+                invalid("vane_code", reason)
+            } else if reason.starts_with("Use up to four letters") {
+                invalid("vane_text", reason)
+            } else {
+                bad(reason)
+            }
+        })?;
         let old = old_features(&d)?;
         let upright = matches!(settings.layout.as_str(), "assembly" | "rotors");
         // The dialog already owns a disposable preview session. CLI callers
