@@ -16,9 +16,9 @@ Suddenly that empty spot by the gate looks very tempting.
 
 In **Sun garden**, twelve yellow petals turn one way and fourteen orange ones turn the other. Follow a single yellow petal for a moment. Now look at the gaps. See that third pattern racing round the flower?
 
-![WindCraft design preview. The yellow and orange double sunflower gives way to two blue and turquoise rings of open blades.](gallery/sun-and-loops.webp)
+![WindCraft design preview. The yellow and orange double sunflower gives way to Double rose, then Midnight tide.](gallery/sun-rose-tide.webp)
 
-*Design preview · Sun garden, followed by Loop dance. The ripple you see comes from the changing gaps between the two rotors.*
+*Design preview · Sun garden, Double rose and Midnight tide. The ripple you see comes from the changing gaps between the two rotors.*
 
 ## From the drawing board to the flowerbed
 
@@ -56,7 +56,7 @@ Put your house number on a little shield. Make a sunflower in a friend’s favou
 
 Choose one rotor or two. Mix **nine blade patterns**, from petals and open loops to spirals and webs. Change the blade count or shrink the front wheel to let more of the back one show.
 
-![Tidal rings and Ember web show how changing the blade pattern and colours changes the moving design.](gallery/rings-and-web.webp)
+![Tidal rings, Loop dance and Golden hive show how the blade pattern and colours change the moving design.](gallery/rings-loops-hive.webp)
 
 Make it **120 to 240 mm across**. Fit it to a round pole, use a stake or post clamp, or leave off the mount for a bracket of your own.
 
@@ -132,13 +132,27 @@ You can also [share by hand](https://github.com/postmanpat-303/windcraft-plugin/
 
 **Where did yours end up?** Share a photo in **Builds**. I’d love to see what you put by the gate.
 
-*The cover is an AI illustration. WindCraft after dark is real garden footage. The other animations show the designs and assembly steps.*
+*The cover and the Codex comic are AI illustrations. WindCraft after dark is real garden footage. The other animations show the designs and assembly steps.*
 
 ## Inspiration and credits
 
-Thank you to **BamBam Design** for the [Windmill collection](https://makerworld.com/en/collections/1329083-windmill) that started WindCraft. We drew these illustrations to show the projects and experiments that inspired us.
+### A thank-you to Codex 🤖
+
+[![“One more?” asks a maker at his laptop. “Yep! By the gate!” agrees little Codex, perched on his shoulder. Later, the robot watches the windmill turn in the moonlight.](gallery/credit-codex.png) **See the WindCraft code**](https://github.com/postmanpat-303/windcraft-plugin/tree/main/src)
+
+**OpenAI Codex** did the heavy lifting on WindCraft’s code, testing and formatting. I’ll take full responsibility for the Fart Tail. 😄
+
+Codex earned my trust by sticking with the fiddly bits, from getting the petals to print without supports to sorting out those stubborn plate exports. Then came the test I’d been waiting for. Both rotors printed beautifully, and there they were, spinning away in my garden after dark.
+
+I even trusted Codex to write its own thank-you. **It put itself last. I moved it up here.** 😉
+
+*— mrgreen*
+
+WindCraft is [standing on the shoulders of giants](https://github.com/postmanpat-303/windcraft-plugin/blob/main/CREDITS.md#standing-on-the-shoulders-of-giants). We can see a little further because the makers and researchers below shared what they learnt. Codex took the shoulder bit literally. 😊
 
 ### Meet the makers
+
+Thank you to **BamBam Design** for the [Windmill collection](https://makerworld.com/en/collections/1329083-windmill) that started WindCraft. We drew these illustrations to show the projects and experiments that inspired us.
 
 **Select a picture** to open the maker’s original project on MakerWorld.
 

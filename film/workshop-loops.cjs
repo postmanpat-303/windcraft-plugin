@@ -1,14 +1,13 @@
 // Group existing animated previews without resampling frames or changing speed.
-// Workshop allows 20 files, including the plugin and the eight source cards.
+// Workshop allows 20 files, including the plugin, Codex comic and eight source cards.
 const fs=require('node:fs');
 const path=require('node:path');
 const assert=require('node:assert/strict');
 const gallery=path.resolve(__dirname,'../gallery');
 const sets={
- 'sun-and-loops':['sun-garden','loop-dance'],
- 'tide-and-lace':['midnight-tide','frost-lace'],
- 'rings-and-web':['tidal-rings','ember-web'],
- 'fan-rose-hive':['fan-duet','double-rose','golden-hive']
+ 'sun-rose-tide':['sun-garden','double-rose','midnight-tide'],
+ 'rings-loops-hive':['tidal-rings','loop-dance','golden-hive'],
+ 'web-lace-fan':['ember-web','frost-lace','fan-duet']
 };
 function clip(name){
  const src=fs.readFileSync(path.join(gallery,name+'.webp'));

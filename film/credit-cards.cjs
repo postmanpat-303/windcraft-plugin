@@ -28,7 +28,20 @@ function card([tag,who,what,detail,img,accent,dark,href],lab){
  (lab?'<small':'<b aria-hidden="true"')+' style="background:'+accent+';color:'+dark+'">'+tag+(lab?'</small>':'</b>'+heading)+
  '<span aria-hidden="true" class="arrow">↗</span></div><div class="visual">'+art[img]()+'<div>'+(lab?heading:'')+'<h3>'+what+'</h3><p>'+detail+'</p></div></div></a>';
 }
+// The illustrated page and the GitHub guide share the maker's words.
+const guide=fs.readFileSync(path.resolve(__dirname,'../CREDITS.md'),'utf8').replace(/\r/g,'');
+const credit=guide.match(/^## (A thank-you to Codex[^\n]+)\n\n\[!\[([^\]]+)\]\(gallery\/credit-codex\.png\)\]\(src\/\)\n\n([\s\S]+?)\n\n\*AI illustration/m);
+assert(credit,'Missing illustrated Codex credit');
+const safe=s=>escape(s).replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const words=credit[3].split('\n\n').map(p=>'<p>'+safe(p).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/^\*(.+)\*$/,'<em>$1</em>')+'</p>').join('');
+const shoulder=guide.match(/^## Standing on the shoulders of giants\n\n([^\n]+)/m);
+assert(shoulder,'Missing acknowledgements');
+const project='https://github.com/postmanpat-303/windcraft-plugin';
+const intro='<section class="intro online" aria-labelledby="codex"><header><h1 id="codex">'+safe(credit[1])+'</h1></header>'+
+ '<div class="note"><a class="comic" href="'+project+'/tree/main/src"><img src="credit-codex.png" width="1961" height="802" alt="'+safe(credit[2])+'"><span>See the WindCraft code ↗</span></a>'+
+ '<div class="letter">'+words+'</div></div><p class="recognition">WindCraft is <a href="'+project+'/blob/main/CREDITS.md#standing-on-the-shoulders-of-giants">standing on the shoulders of giants</a>. '+safe(shoulder[1])+'</p></section>';
 const css=[
+ '.intro{margin-bottom:34px}.note{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:26px;padding:22px;border-radius:22px;background:#fffefa;border:1px solid #d6e0d9}.intro a{color:#145c50;font-weight:650;text-underline-offset:3px}.comic{display:block;min-width:0;border-radius:14px}.comic img{display:block;width:100%;height:auto;border-radius:14px}.comic span{display:inline-block;margin-top:12px;text-decoration:underline}.intro a:focus-visible{outline:3px solid #39796f;outline-offset:3px}.intro a:hover{color:#944616}.intro p{font-size:clamp(16px,1.45vw,18px);line-height:1.48;color:#254d47}.letter p+p{margin-top:12px}.letter strong{color:#123d38}.recognition{margin:18px 4px 0}.board .intro{display:none}@media(max-width:1020px){.note{grid-template-columns:1fr;gap:15px}}@media(max-width:500px){.note{padding:14px;border-radius:17px}.intro .comic img{border-radius:10px}.intro{margin-bottom:24px}}',
  '*{margin:0;box-sizing:border-box}body{background:#edf1eb;color:#113e39;font-family:"Segoe UI",sans-serif}main{max-width:1180px;padding:34px 32px 28px;margin:auto}header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:12px}header.lab{margin-top:36px}header h1{font-size:clamp(28px,3vw,38px);line-height:1.13;font-weight:750;letter-spacing:-.9px}header p{font-size:19px;font-weight:600;letter-spacing:0;color:#40615d}',
  '.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{border-radius:22px;background:#fffefa;border:1px solid #d6e0d9;padding:20px;min-width:0;color:inherit;text-decoration:none}.card:hover,.card:focus-visible{outline:3px solid #39796f;outline-offset:1px}.card:hover h3{text-decoration:underline;text-underline-offset:4px}.arrow{margin-left:auto;font-size:23px;color:#367263}.topline,.visual{display:flex;align-items:center;gap:15px}.visual{margin-top:15px;gap:18px}.art{display:block;width:40%;height:auto;border-radius:14px;flex-shrink:0}b{font:800 19px "Segoe UI",sans-serif;height:42px;width:42px;display:grid;place-items:center;border-radius:50%;flex:none}',
  'h2{font-size:26px;font-weight:720;letter-spacing:-.65px;line-height:1.12}h3{font-size:22px;font-weight:700;letter-spacing:-.4px;line-height:1.16}p{font-size:19px;color:#425a57;line-height:1.26}h3+p{margin-top:7px}small{padding:5px 13px;font-size:18px;line-height:1.22;border-radius:9px;font-weight:750}#science .art{width:32%}#science h2{font-size:24px}#science h3{margin-top:6px;font-size:20px;color:#185751}#science p{margin-top:5px;font-size:18px}footer{margin-top:20px;font-size:16px;color:#425a57;line-height:1.4}footer a{color:#145c50;font-weight:600}.only-board{display:none}',
@@ -36,12 +49,12 @@ const css=[
  '@media(max-width:500px){main{padding:20px 12px}.card{padding:15px;border-radius:17px}.grid{gap:12px}.topline,.visual{gap:10px}.art{border-radius:9px}h2{font-size:20px}h3{font-size:17px;overflow-wrap:anywhere}p,header p{font-size:15px}#science h2{font-size:17px}#science h3{font-size:16px}#science p{font-size:15px}b{font-size:16px;width:36px;height:36px}small{font-size:15px}.arrow{font-size:19px}footer{font-size:14px}}',
  '.board main{width:1560px;max-width:none;padding:48px 46px 32px}.board header{margin-bottom:26px}.board header.lab{margin-top:50px}.board header h1{font-size:51px;letter-spacing:-1.6px}.board header p{font-size:29px;font-weight:600}.board .grid{gap:22px}.board .card{border-radius:29px;border:2px solid #d6e0d9;padding:27px 30px 32px}.board .topline{gap:24px}.board .visual{margin-top:22px;gap:25px}.board .art{border-radius:19px;width:240px}.board b{font-size:30px;width:62px;height:62px}.board h2{font-size:42px;letter-spacing:-1px}.board h3{font-size:34px;letter-spacing:-.8px}.board .card p{font-size:30px}.board h3+p{margin-top:10px}.board small{padding:7px 20px;font-size:28px;border-radius:12px}.board #science .visual{margin-top:18px}.board #science .art{width:182px}.board #science h2{font-size:36px}.board #science h3{margin-top:8px;font-size:31px;color:#185751}.board #science p{margin-top:6px;font-size:29px}.board footer{margin-top:26px;font-size:27px}.board .arrow,.board .online{display:none}.board .only-board{display:block}'
 ].join('\n');
-const html='<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'"><title>WindCraft · Inspiration and credits</title><style>'+css+'</style></head>'+
- '<body><main><header><h1>Thank you to the makers</h1><p class="only-board">Original projects on MakerWorld</p><p class="online">Select a card to see the original work.</p></header>'+
+const html='<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src \'self\'; style-src \'unsafe-inline\'; base-uri \'none\'"><title>WindCraft · Inspiration and credits</title><style>'+css+'</style></head>'+
+ '<body><main>'+intro+'<header><h1>Thank you to the makers</h1><p class="only-board">Original projects on MakerWorld</p><p class="online">Select a card to see the original work.</p></header>'+
  '<div class="grid" id="makers">'+makers.map(x=>card(x,false)).join('')+'</div>'+
  '<header class="lab"><h1>The science behind the spin</h1><p>Wind, motion and optical illusions</p></header>'+
  '<div class="grid" id="science">'+articles.map(x=>card(x,true)).join('')+'</div>'+
- '<footer>Illustrations by WindCraft. Each shows the credited project or experiment.<span class="online"> See the <a href="https://github.com/postmanpat-303/windcraft-plugin/blob/main/CREDITS.md">full credits and research notes</a>.</span></footer></main></body></html>';
+ '<footer>The eight WindCraft cards illustrate the original projects and experiments.<span class="online"> The Codex comic is an AI illustration. See the <a href="https://github.com/postmanpat-303/windcraft-plugin/blob/main/CREDITS.md">full credits and research notes</a>.</span></footer></main></body></html>';
 // Keep paired illustrations for existing guides. Workshop needs one file
 // per target so either picture in a row can be selected independently.
 const creditNames={
@@ -144,9 +157,16 @@ async function renderPairs(browser,errors){
   fs.mkdirSync(output,{recursive:true});
   const pg=await browser.newPage({viewport:{width:1560,height:940},offline:true});
   const errors=[];pg.on('pageerror',e=>errors.push(String(e)));
-  await pg.route(/^https?:/,r=>r.abort());await pg.setContent(html);
+  fs.copyFileSync(path.join(gallery,'credit-codex.png'),path.join(output,'credit-codex.png'));
+  const file=path.join(output,'WindCraft Credits.html');
+  fs.writeFileSync(file,html);
+  await pg.route(/^https?:/,r=>r.abort());
+  await pg.goto(require('node:url').pathToFileURL(file).href);
+  await pg.locator('.comic img').evaluate(img=>img.decode());
+  assert.equal(await pg.locator('h1').first().textContent(),credit[1]);
+  assert.equal(await pg.locator('.comic').getAttribute('href'),project+'/tree/main/src');
   const links=await pg.locator('.card').evaluateAll(cards=>cards.map(c=>c.href));
-  const sources=fs.readFileSync(path.resolve(__dirname,'../CREDITS.md'),'utf8');
+  const sources=guide;
   assert.equal(links.length,8);assert.equal(new Set(links).size,8);
   assert(links.every(link=>sources.includes(link)));
   for(const w of [1560,1200,901,740,390,320]){
@@ -163,6 +183,5 @@ async function renderPairs(browser,errors){
   await pg.close();
   await renderPairs(browser,errors);
   assert.deepEqual(errors,[]);
-  fs.writeFileSync(path.join(output,'WindCraft Credits.html'),html);
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});

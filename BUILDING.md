@@ -6,7 +6,7 @@
 
 Use the repository root as the working directory. The main release has one plugin ZIP, named `windcraft-2.7.0.zip`, so SolidCraft can resolve both Install from URL and updates. The build writes `WindCraft-2.7.0.zip`. Use the same bytes with the lowercase name on GitHub. Keep the optional exporter and the complete kit on the separate `kit-2.7.0` release. Only the main release is marked latest.
 
-The Workshop manifest names the main ZIP and nineteen images. The first image is the AI artwork. The second is the real garden test. Four loops group nine rotor previews without changing their frames. The four assembly guides and eight separate credit pictures keep their own slots. Keep the release ZIP and permissions fixed when refreshing the listing for an existing version.
+The Workshop manifest names the main ZIP and nineteen images. The cover and Codex comic are AI illustrations. The second picture is the real garden test. Three loops group nine rotor previews without changing their frames or timing. The four assembly guides, community vanes and eight original credit cards keep their own slots. Keep the release ZIP and permissions fixed when refreshing the listing for an existing version.
 
 ## Rebuild
 

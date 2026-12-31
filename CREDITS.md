@@ -1,6 +1,26 @@
 # WindCraft · Inspiration and credits
 
-WindCraft started with a question. Could someone choose two different flowers, print them flat and watch a third pattern appear as they turn? Thank you to the makers who shared their work and the people who taught us how to look at wind and motion.
+WindCraft started with a question. Could someone choose two different flowers, print them flat and watch a third pattern appear as they turn?
+
+## A thank-you to Codex 🤖
+
+[![“One more?” asks a maker at his laptop. “Yep! By the gate!” agrees little Codex, perched on his shoulder. Later, the robot watches the windmill turn in the moonlight.](gallery/credit-codex.png)](src/)
+
+**OpenAI Codex** did the heavy lifting on WindCraft’s code, testing and formatting. I’ll take full responsibility for the Fart Tail. 😄
+
+Codex earned my trust by sticking with the fiddly bits, from getting the petals to print without supports to sorting out those stubborn plate exports. Then came the test I’d been waiting for. Both rotors printed beautifully, and there they were, spinning away in my garden after dark.
+
+I even trusted Codex to write its own thank-you. **It put itself last. I moved it up here.** 😉
+
+*— mrgreen*
+
+*AI illustration · [See the WindCraft code](src/)*
+
+## Standing on the shoulders of giants
+
+We can see a little further because the makers and researchers below shared what they learnt. Codex took the shoulder bit literally. 😊
+
+The idea goes back at least to the 12th century. [John of Salisbury credited Bernard of Chartres](https://plato.stanford.edu/entries/john-salisbury/) with the image of a smaller person seeing further from a giant’s shoulders. Centuries later, [Isaac Newton used it in a letter to Robert Hooke](https://newtonproject.ox.ac.uk/view/texts/normalized/OTHE00101), acknowledging work by Descartes and Hooke.
 
 [**Open all eight project cards**](https://postmanpat-303.github.io/windcraft-plugin/credits/). Choose any card to see the original work on its creator’s site.
 
