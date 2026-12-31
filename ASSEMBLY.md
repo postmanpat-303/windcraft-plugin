@@ -20,8 +20,7 @@ All three examples use a **24.3 mm round pole**. A new plugin design starts with
 
 [![All printed · No bearings preview](gallery/guide-plain.webp)](https://postmanpat-303.github.io/windcraft-plugin/#plain)
 
-**[Open tutorial A](https://postmanpat-303.github.io/windcraft-plugin/#plain)** · [Pause after every step](https://postmanpat-303.github.io/windcraft-plugin/#plain/1/study) · [Original looping preview](gallery/printed-axle.webp)
-
+**[Open tutorial A](https://postmanpat-303.github.io/windcraft-plugin/#plain)** · [Pause after every step](https://postmanpat-303.github.io/windcraft-plugin/#plain/1/study) · [Choose one of 13 steps](docs/assembly/plain.md)
 
 [Plain-hub example](examples/printed-axle) · [Fit test first](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/printed-axle-fit-check-u1.3mf) · [Video](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/printed-axle.mp4)
 
@@ -31,8 +30,7 @@ Start with the shaft head. Fit the plain nose cap, front rotor, middle thrust sl
 
 [![Printed shaft + two 608 bearings preview](gallery/guide-keyed.webp)](https://postmanpat-303.github.io/windcraft-plugin/#keyed)
 
-**[Open tutorial B](https://postmanpat-303.github.io/windcraft-plugin/#keyed)** · [Pause after every step](https://postmanpat-303.github.io/windcraft-plugin/#keyed/1/study) · [Original looping preview](gallery/printed-608-shaft.webp)
-
+**[Open tutorial B](https://postmanpat-303.github.io/windcraft-plugin/#keyed)** · [Pause after every step](https://postmanpat-303.github.io/windcraft-plugin/#keyed/1/study) · [Choose one of 14 steps](docs/assembly/keyed.md)
 
 [Printed 608 example](examples/printed-608-shaft) · [Shaft and key test](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/printed-608-shaft-test-u1.3mf) · [Video](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/printed-608-shaft.mp4)
 
@@ -42,8 +40,7 @@ Select **Use 608 bearings** and **Print 608 axle**. Try both bearings on the ful
 
 [![M8 × 100 mm steel bolt + two 608 bearings preview](gallery/guide-steel.webp)](https://postmanpat-303.github.io/windcraft-plugin/#steel)
 
-**[Open tutorial C](https://postmanpat-303.github.io/windcraft-plugin/#steel)** · [Pause after every step](https://postmanpat-303.github.io/windcraft-plugin/#steel/1/study) · [Original looping preview](gallery/steel-bolt.webp)
-
+**[Open tutorial C](https://postmanpat-303.github.io/windcraft-plugin/#steel)** · [Pause after every step](https://postmanpat-303.github.io/windcraft-plugin/#steel/1/study) · [Choose one of 13 steps](docs/assembly/steel.md)
 
 [Steel axle example](examples/steel-bolt) · [Video](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/steel-bolt.mp4)
 
@@ -53,8 +50,7 @@ Select **Use 608 bearings** and leave **Print 608 axle** clear. Use two sealed 6
 
 [![Tail, swivel and pole · All three builds preview](gallery/guide-mount.webp)](https://postmanpat-303.github.io/windcraft-plugin/#mount)
 
-**[Open tutorial D](https://postmanpat-303.github.io/windcraft-plugin/#mount)** · [Pause after every step](https://postmanpat-303.github.io/windcraft-plugin/#mount/1/study) · [Original looping preview](gallery/tail-and-pole.webp)
-
+**[Open tutorial D](https://postmanpat-303.github.io/windcraft-plugin/#mount)** · [Pause after every step](https://postmanpat-303.github.io/windcraft-plugin/#mount/1/study) · [Choose one of 11 steps](docs/assembly/mount.md)
 
 [Video](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/tail-and-pole.mp4)
 
@@ -72,7 +68,6 @@ Each project includes six plates. These estimates include the samples, tall-fitt
 | C · 608 steel bolt | 10:06:00 | 203.82 g |
 
 [Per-plate times and weights](examples/Print%20times.txt) · [Small fit projects](examples/fit-tests)
-
 
 **Snapmaker U1** creates one multicolour project for Snapmaker Orca. Open it as a project at 100% scale and check the four PETG slots. The examples use a 0.4 mm nozzle and 0.20 mm layers. Keep the webs flat. Face the bearing pockets up on 608 hubs.
 

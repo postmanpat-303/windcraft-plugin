@@ -2,7 +2,7 @@
 
 Design a single windmill or two rotors that spin in opposite directions. Mix nine blade patterns and eight colour palettes. Set each rotor’s blade count, diameter and gap, then choose a pole, stake, post clamp or no mount.
 
-[**Choose your assembly tutorial**](https://postmanpat-303.github.io/windcraft-plugin/) · [All printed](https://postmanpat-303.github.io/windcraft-plugin/#plain) · [Printed shaft with bearings](https://postmanpat-303.github.io/windcraft-plugin/#keyed) · [Steel bolt with bearings](https://postmanpat-303.github.io/windcraft-plugin/#steel) · [Tail and pole](https://postmanpat-303.github.io/windcraft-plugin/#mount)
+[**Interactive assembly guides**](https://github.com/postmanpat-303/windcraft-plugin/blob/main/ASSEMBLY.md) · Choose your shaft below to see a preview, play each step or download the video.
 
 The cover is an AI illustration. The gallery animations show the generated geometry. They illustrate the motion, and actual speed depends on wind and friction.
 
@@ -15,17 +15,17 @@ The cover is an AI illustration. The gallery animations show the generated geome
 3. In **My design**, enter your pole’s actual outside diameter, from 12 to 32 mm. New designs start with 20 mm. The downloadable examples use 24.3 mm.
 4. Choose **Build or update**, then **Model → Export plates**. Pick your slicer and select **Save plates**. Keep **Save workshop list** on for the hardware and assembly steps. Print the fit samples first.
 
-**Where are my files?** Give `plates` write access to a dedicated folder during installation. **Approved folder** saves there immediately. Choose **Subfolder** and type a name like `Garden/Blue` to organise your projects. Correcting a blank or invalid name lets you retry in the same form. If your setup already shows a full path, **Browse** still works.
+**Where are my files?** Give **plates** write access to a dedicated folder during installation. **Approved folder** saves there immediately. Choose **Subfolder** and type a name like **Garden/Blue** to organise your projects. Correcting a blank or invalid name lets you retry in the same form. If your setup already shows a full path, **Browse** still works.
 
 ## Watch the assembly
 
-**[Open the interactive assembly player](https://postmanpat-303.github.io/windcraft-plugin/)** · Choose your hardware below. Press **Play** or **Pause**, slow the motion to ¼ speed or turn on **Pause after each step**. **Replay step** shows one operation again. Drag the model to look behind a part.
+Choose the card that matches your hardware. Follow its **3D guide** link and select **Open player**. Pause at any point, replay one step or drag the model to see behind a part. The MP4 downloads work offline.
 
 ### A · All printed · No bearings
 
 ![All printed · No bearings · animated cutaway preview](gallery/guide-plain.webp)
 
-**[Open tutorial A with Play and Pause](https://postmanpat-303.github.io/windcraft-plugin/#plain)** · [Download MP4](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/printed-axle.mp4)
+[**3D guide A · 13 steps**](https://github.com/postmanpat-303/windcraft-plugin/blob/main/docs/assembly/plain.md) · [Download MP4](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/printed-axle.mp4)
 
 The 8 mm axle, plain hubs, sleeves and key are printed. Supply your own pole. Leave **Use 608 bearings** off.
 
@@ -33,7 +33,7 @@ The 8 mm axle, plain hubs, sleeves and key are printed. Supply your own pole. Le
 
 ![Printed shaft + two 608 bearings · animated cutaway preview](gallery/guide-keyed.webp)
 
-**[Open tutorial B with Play and Pause](https://postmanpat-303.github.io/windcraft-plugin/#keyed)** · [Download MP4](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/printed-608-shaft.mp4)
+[**3D guide B · 14 steps**](https://github.com/postmanpat-303/windcraft-plugin/blob/main/docs/assembly/keyed.md) · [Download MP4](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/printed-608-shaft.mp4)
 
 Use two sealed 608 bearings with the printed 7.90 mm shaft and short key. Turn on **Use 608 bearings** and **Print 608 axle**. Check the fit first. This option is for gentle, supervised airflow.
 
@@ -41,7 +41,7 @@ Use two sealed 608 bearings with the printed 7.90 mm shaft and short key. Turn o
 
 ![M8 × 100 mm steel bolt + two 608 bearings · animated cutaway preview](gallery/guide-steel.webp)
 
-**[Open tutorial C with Play and Pause](https://postmanpat-303.github.io/windcraft-plugin/#steel)** · [Download MP4](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/steel-bolt.mp4)
+[**3D guide C · 13 steps**](https://github.com/postmanpat-303/windcraft-plugin/blob/main/docs/assembly/steel.md) · [Download MP4](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/steel-bolt.mp4)
 
 Use a partly threaded bolt, an M8 washer and a nylon locknut. Turn on **Use 608 bearings** and leave **Print 608 axle** off.
 
@@ -49,7 +49,7 @@ Use a partly threaded bolt, an M8 washer and a nylon locknut. Turn on **Use 608 
 
 ![Tail, swivel and pole · All three builds · animated cutaway preview](gallery/guide-mount.webp)
 
-**[Open tutorial D with Play and Pause](https://postmanpat-303.github.io/windcraft-plugin/#mount)** · [Download MP4](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/tail-and-pole.mp4)
+[**3D guide D · 11 steps**](https://github.com/postmanpat-303/windcraft-plugin/blob/main/docs/assembly/mount.md) · [Download MP4](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.4.2/tail-and-pole.mp4)
 
 Finish any of the three versions with the same yoke, tail keys and swivel. Measure your own pole. The tutorial uses 24.3 mm.
 
