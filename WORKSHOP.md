@@ -173,3 +173,9 @@ Thank you to **BamBam Design** for the [Windmill collection](https://makerworld.
 NASA’s work helped us compare drag and explore the gap between rotors. MIT Lincoln Laboratory showed how the blades can join into loops. Boston University’s Project LITE explains why you see moving patterns between the petals.
 
 [More original diagrams, projects and research](https://github.com/postmanpat-303/windcraft-plugin/blob/main/CREDITS.md)
+
+---
+
+With a nod to *The Matrix* (1999)
+
+**What you do from here is up to you.**

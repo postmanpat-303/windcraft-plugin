@@ -106,3 +106,9 @@ Thank you to **Tom Benson** and the [NASA Glenn Research Center team behind the 
 WindCraft’s models, code and plate layouts were created independently. These acknowledgements recognise inspiration and learning. No endorsement is implied. See [Third-party notices](THIRD-PARTY-NOTICES.txt) for software and asset credits.
 
 [Back to WindCraft](README.md)
+
+---
+
+With a nod to *The Matrix* (1999)
+
+**What you do from here is up to you.**

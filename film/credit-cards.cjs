@@ -46,7 +46,11 @@ const intro='<section class="intro online" aria-labelledby="codex"><header><h1 i
  '<div class="note"><a class="comic giant" href="'+giant[2]+'"><img src="shoulders-of-giants.png" width="1672" height="941" alt="'+safe(giant[1])+'"><span>BamBam Design’s original Sunflower Windmill ↗</span></a>'+
  '<div class="letter"><p>'+safe(shoulder[1])+'</p><p>Look at the giant’s hat. The two rows of open petals are a nod to the sunflower that started WindCraft.</p>'+
  '<p class="recognition"><a href="'+project+'/blob/main/CREDITS.md#standing-on-the-shoulders-of-giants">The story behind the saying ↗</a></p></div></div></section>';
+const ending=guide.trim().match(/With a nod to \*The Matrix\* \(1999\)\n\n\*\*([^*]+)\*\*$/);
+assert(ending,'Credit page needs the closing line from the guide');
+const closing='<div class="lastword online"><p>With a nod to <cite>The Matrix</cite> (1999)</p><strong>'+safe(ending[1])+'</strong></div>';
 const css=[
+ '.lastword{margin:32px auto 10px;padding:27px 12px 0;border-top:1px solid #c5d5cd;text-align:center}.lastword strong{display:block;font-size:clamp(21px,2.4vw,27px);line-height:1.35;font-weight:650;text-wrap:balance;letter-spacing:-.02em;color:#113e39}.lastword p{font-size:16px;line-height:1.5;margin-bottom:8px;color:#425a57}',
  '.intro{margin-bottom:34px}.note{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:26px;padding:22px;border-radius:22px;background:#fffefa;border:1px solid #d6e0d9}.intro a{color:#145c50;font-weight:650;text-underline-offset:3px}.comic{display:block;min-width:0;border-radius:14px}.comic img{display:block;width:100%;height:auto;border-radius:14px}.comic span{display:inline-block;margin-top:12px;text-decoration:underline}.intro a:focus-visible{outline:3px solid #39796f;outline-offset:3px}.intro a:hover{color:#944616}.intro p{font-size:clamp(16px,1.45vw,18px);line-height:1.48;color:#254d47}.letter p+p{margin-top:12px}.letter strong{color:#123d38}.recognition{margin:18px 4px 0}.board .intro{display:none}@media(max-width:1020px){.note{grid-template-columns:1fr;gap:15px}}@media(max-width:500px){.note{padding:14px;border-radius:17px}.intro .comic img{border-radius:10px}.intro{margin-bottom:24px}}',
  '*{margin:0;box-sizing:border-box}body{background:#edf1eb;color:#113e39;font-family:"Segoe UI",sans-serif}main{max-width:1180px;padding:34px 32px 28px;margin:auto}header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:12px}header.lab{margin-top:36px}header h1{font-size:clamp(28px,3vw,38px);line-height:1.13;font-weight:750;letter-spacing:-.9px}header p{font-size:19px;font-weight:600;letter-spacing:0;color:#40615d}',
  '.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{border-radius:22px;background:#fffefa;border:1px solid #d6e0d9;padding:20px;min-width:0;color:inherit;text-decoration:none}.card:hover,.card:focus-visible{outline:3px solid #39796f;outline-offset:1px}.card:hover h3{text-decoration:underline;text-underline-offset:4px}.arrow{margin-left:auto;font-size:23px;color:#367263}.topline,.visual{display:flex;align-items:center;gap:15px}.visual{margin-top:15px;gap:18px}.art{display:block;width:40%;height:auto;border-radius:14px;flex-shrink:0}b{font:800 19px "Segoe UI",sans-serif;height:42px;width:42px;display:grid;place-items:center;border-radius:50%;flex:none}',
@@ -60,7 +64,7 @@ const html='<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta nam
  '<div class="grid" id="makers">'+makers.map(x=>card(x,false)).join('')+'</div>'+
  '<header class="lab"><h1>The science behind the spin</h1><p>Wind, motion and optical illusions</p></header>'+
  '<div class="grid" id="science">'+articles.map(x=>card(x,true)).join('')+'</div>'+
- '<footer>The eight WindCraft cards illustrate the original projects and experiments.<span class="online"> The Codex comic and garden giant are AI illustrations. See the <a href="https://github.com/postmanpat-303/windcraft-plugin/blob/main/CREDITS.md">full credits and research notes</a>.</span></footer></main></body></html>';
+ '<footer>The eight WindCraft cards illustrate the original projects and experiments.<span class="online"> The Codex comic and garden giant are AI illustrations. See the <a href="https://github.com/postmanpat-303/windcraft-plugin/blob/main/CREDITS.md">full credits and research notes</a>.</span></footer>'+closing+'</main></body></html>';
 // Keep paired illustrations for existing guides. Workshop needs one file
 // per target so either picture in a row can be selected independently.
 const creditNames={
@@ -171,6 +175,7 @@ async function renderPairs(browser,errors){
   await pg.goto(require('node:url').pathToFileURL(file).href);
   await pg.locator('.comic img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
   assert.equal(await pg.locator('h1').first().textContent(),credit[1]);
+  assert.equal(await pg.locator('main > :last-child strong').textContent(),ending[1]);
   assert.deepEqual(await pg.locator('.comic').evaluateAll(links=>links.map(a=>a.href)),[project+'/tree/main/src',giant[2]]);
   const links=await pg.locator('.card').evaluateAll(cards=>cards.map(c=>c.href));
   const sources=guide;
