@@ -1,0 +1,2 @@
+1296aa7e57556ef88184d8e500928e04e2379db44af3cb86c60aa848c24e9e85  index.html
+7dacb16baebb03950d887da907a47552d1ab2c37098b8a188e917a4baab8b483  WindCraft-Workshop-drafts-1.0.0.zip
