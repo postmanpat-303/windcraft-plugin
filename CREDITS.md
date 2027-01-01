@@ -14,21 +14,22 @@ Codex earned my trust by sticking with the fiddly bits, from getting the petals 
 
 *AI illustration · [See the WindCraft code](src/)*
 
-## Standing on the shoulders of giants
+## BamBam Design: where WindCraft started
 
-We can see a little further because the makers and researchers below shared what they learnt. Codex took the shoulder bit literally. 😊
+[**BamBam Design**](https://makerworld.com/en/@BamBamDesign) shared the [Sunflower Windmill](https://makerworld.com/en/models/425419-sunflower-windmill-customizable-system), which got us thinking about mixing and matching two flower rotors and watching the patterns between them. The original designs are available in BamBam’s [Windmill collection](https://makerworld.com/en/collections/1329083-windmill).
 
-[![A maker stands on a friendly wooden giant’s shoulder. The giant wears BamBam Design’s open-petal sunflower on his hat. Little Codex points from the maker’s shoulder and says “Yep! I can see the gate!”](gallery/shoulders-of-giants.png)](https://makerworld.com/en/models/425419-sunflower-windmill-customizable-system)
+- [Sunflower Windmill](https://makerworld.com/en/models/425419-sunflower-windmill-customizable-system): the open-petal design that inspired WindCraft.
+- [Sunflower Windmill 608 bearing mod](https://makerworld.com/en/models/2588455-sunflower-windmill-608-bearing-mod): another way to build the hub.
+- [Toroidal Windmill](https://makerworld.com/en/models/235261-toroidal-windmill-customizable-system): curved blades that loop back towards the hub.
+- [Optical Illusion Wind Spinner](https://makerworld.com/en/models/2776438-optical-illusion-wind-spinner-self-adjusting): moving patterns between the blades.
 
-*A garden giant inspired by [BamBam Design’s Sunflower Windmill](https://makerworld.com/en/models/425419-sunflower-windmill-customizable-system). AI illustration.*
-
-The idea goes back at least to the 12th century. [John of Salisbury credited Bernard of Chartres](https://plato.stanford.edu/entries/john-salisbury/) with the image of a smaller person seeing further from a giant’s shoulders. Centuries later, [Isaac Newton used it in a letter to Robert Hooke](https://newtonproject.ox.ac.uk/view/texts/normalized/OTHE00101), acknowledging work by Descartes and Hooke.
+WindCraft is our own independent design, inspired by what other makers have shared. We make the [source code](https://github.com/postmanpat-303/windcraft-plugin/tree/main/src), [WindCraft Studio](https://postmanpat-303.github.io/windcraft-plugin/studio/), [printable plates](https://github.com/postmanpat-303/windcraft-plugin/releases/download/kit-2.7.0/WindCraft-Complete-Kit-2.7.0.zip), design recipes and [assembly instructions](https://github.com/postmanpat-303/windcraft-plugin/blob/main/ASSEMBLY.md) available because we want people to try things, learn, improve them and share what they discover. That's the reason we keep it open. Please visit the original projects, credit their creators and respect each project's licence.
 
 [**Open all eight project cards**](https://postmanpat-303.github.io/windcraft-plugin/credits/). Choose any card to see the original work on its creator’s site.
 
 *WindCraft drew these illustrations to show the projects and experiments named on the cards. The linked pages contain the original photos, diagrams and demonstrations.*
 
-## See the original illustrations
+## See the original photos and diagrams
 
 | What to look for | Reference |
 | --- | --- |
@@ -42,13 +43,6 @@ The idea goes back at least to the 12th century. [John of Salisbury credited Ber
 | [![BamBam Design · Sunflower Windmill](gallery/credit-bambam.png)](https://makerworld.com/en/models/425419-sunflower-windmill-customizable-system) | [![HenryTheMaker · Nine-blade fan](gallery/credit-henry.png)](https://makerworld.com/en/models/627135-9-blade-fan-blades) |
 | :---: | :---: |
 | [![LCC · Toroidal Garden Spinner](gallery/credit-lcc.png)](https://makerworld.com/en/models/531413-toroidal-garden-spinner-with-bearings-mountable) | [![Brent Peterson · Toroidal Propeller Lab](gallery/credit-peterson.png)](https://makerworld.com/en/models/1033053-toroidal-propeller-lab-customizable-rings) |
-
-[**BamBam Design**](https://makerworld.com/en/@BamBamDesign) brought the original inspiration together in the [Windmill collection](https://makerworld.com/en/collections/1329083-windmill). Four designs in particular shaped the questions we explored.
-
-- [Sunflower Windmill](https://makerworld.com/en/models/425419-sunflower-windmill-customizable-system) inspired the idea of mixing and matching flower rotors.
-- [Sunflower Windmill 608 bearing mod](https://makerworld.com/en/models/2588455-sunflower-windmill-608-bearing-mod) showed how an optional bearing hub could give makers a second way to build.
-- [Toroidal Windmill](https://makerworld.com/en/models/235261-toroidal-windmill-customizable-system) prompted us to explore curved blades that loop back towards the hub.
-- [Optical Illusion Wind Spinner](https://makerworld.com/en/models/2776438-optical-illusion-wind-spinner-self-adjusting) encouraged us to think about the moving spaces between the blades.
 
 [**HenryTheMaker**](https://makerworld.com/en/@henry140) designed [9-blade fan blades](https://makerworld.com/en/models/627135-9-blade-fan-blades) for a miniature electric motor. The original shows the curved rotor beside the motor. That blade count inspired the front rotor of **Fan duet**.
 
