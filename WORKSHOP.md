@@ -132,7 +132,7 @@ You can also [share by hand](https://github.com/postmanpat-303/windcraft-plugin/
 
 **Where did yours end up?** Share a photo in **Builds**. I’d love to see what you put by the gate.
 
-*The cover and the garden giant are AI illustrations. WindCraft after dark is real garden footage. The other animations show the designs and assembly steps.*
+*The cover and the garden giant are AI illustrations. WindCraft after dark is real garden footage. The animations illustrate the designs, assembly steps and science.*
 
 ## Inspiration and credits
 
@@ -150,13 +150,11 @@ We can see a little further because the makers and researchers below shared what
 
 [![A maker stands on a friendly wooden giant’s shoulder. The giant wears BamBam Design’s open-petal sunflower on his hat. Little Codex points from the maker’s shoulder and says “Yep! I can see the gate!”](gallery/shoulders-of-giants.png) **BamBam Design’s original Sunflower Windmill**](https://makerworld.com/en/models/425419-sunflower-windmill-customizable-system)
 
-[The story behind the saying](https://github.com/postmanpat-303/windcraft-plugin/blob/main/CREDITS.md#standing-on-the-shoulders-of-giants)
+[BamBam Design’s original windmills](https://github.com/postmanpat-303/windcraft-plugin/blob/main/CREDITS.md#bambam-design-where-windcraft-started)
 
 ### Meet the makers
 
 Thank you to **BamBam Design** for the [Windmill collection](https://makerworld.com/en/collections/1329083-windmill) that started WindCraft. We drew these illustrations to show the projects and experiments that inspired us.
-
-**Select a picture** to open the maker’s original project on MakerWorld.
 
 | [![BamBam Design · Sunflower Windmill with two rows of petals](gallery/credit-bambam.png)](https://makerworld.com/en/models/425419-sunflower-windmill-customizable-system) | [![HenryTheMaker · Nine-blade fan for a miniature motor](gallery/credit-henry.png)](https://makerworld.com/en/models/627135-9-blade-fan-blades) |
 | :---: | :---: |
@@ -164,15 +162,19 @@ Thank you to **BamBam Design** for the [Windmill collection](https://makerworld.
 
 ### The science behind the spin
 
-**Select a picture** to open its research note on GitHub. Select the picture there to read the original study or try the demonstration.
+**Why three blades on a wind turbine and 26 petals on my sunflower?**
 
-| [![NASA Glenn · Tom Benson and team · How shape affects drag](gallery/credit-nasa-glenn.png)](https://github.com/postmanpat-303/windcraft-plugin/blob/main/CREDITS.md#nasa-glenn) | [![NASA Lewis · James H. Dittmar · F7–A7 wind tunnel study](gallery/credit-nasa-lewis.png)](https://github.com/postmanpat-303/windcraft-plugin/blob/main/CREDITS.md#nasa-lewis) |
+Each turbine blade works like a wing. Lift turns the rotor, which drives a generator. Three blades run smoothly. A fourth costs more, sweeps the same circle and adds little power.
+
+**In my garden, I’m after a light show.** The breeze gives each tilted petal a sideways push. I tilted 12 one way and 14 the other so the two flowers spin in opposite directions. As successive gaps line up, a ripple of daylight races ahead of the petals. That’s the **moiré effect**.
+
+| [![NASA Glenn · Tom Benson and team. A flat plate leaves a wider wake than a streamlined shape.](gallery/spin-drag.webp)](https://github.com/postmanpat-303/windcraft-plugin/blob/main/CREDITS.md#nasa-glenn) | [![NASA Lewis · James H. Dittmar. The rear propeller meets the wake of the front one in the F7–A7 spacing study.](gallery/spin-wake.webp)](https://github.com/postmanpat-303/windcraft-plugin/blob/main/CREDITS.md#nasa-lewis) |
 | :---: | :---: |
-| [![MIT Lincoln Laboratory · Tom Sebastian and team · Toroidal propeller](gallery/credit-mit.png)](https://github.com/postmanpat-303/windcraft-plugin/blob/main/CREDITS.md#mit-lincoln-laboratory) | [![Boston University · Kenneth Brecher and Yann-Bor Lin · Project LITE](gallery/credit-lite.png)](https://github.com/postmanpat-303/windcraft-plugin/blob/main/CREDITS.md#boston-university) |
+| [![MIT Lincoln Laboratory · Tom Sebastian and team. One blade tip curves back into its neighbour to form a closed loop.](gallery/spin-loop.webp)](https://github.com/postmanpat-303/windcraft-plugin/blob/main/CREDITS.md#mit-lincoln-laboratory) | [![Boston University · Kenneth Brecher and Yann-Bor Lin. WindCraft’s 12 and 14 petals demonstrate the moving moiré patterns explored in Project LITE.](gallery/spin-moire.webp)](https://github.com/postmanpat-303/windcraft-plugin/blob/main/CREDITS.md#boston-university) |
 
-NASA’s work helped us compare drag and explore the gap between rotors. MIT Lincoln Laboratory showed how the blades can join into loops. Boston University’s Project LITE explains why you see moving patterns between the petals.
+**NASA Glenn** showed us how shape changes drag. **NASA Lewis** got us thinking about the wake reaching the rear blades. **MIT Lincoln Laboratory** inspired our loops. **Boston University’s Project LITE** helped explain the ripple.
 
-[More original diagrams, projects and research](https://github.com/postmanpat-303/windcraft-plugin/blob/main/CREDITS.md)
+[WindCraft research notes and original studies](https://github.com/postmanpat-303/windcraft-plugin/blob/main/CREDITS.md#why-three-blades)
 
 ---
 
