@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A real garden test and two WindCraft Studio previews. Would you put the pale or the dark rotor first? Pick A or B in Workshop Comments.">
+  <meta name="theme-color" content="#082e2b">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; media-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta property="og:title" content="Did I get the colours backwards? · WindCraft">
+  <meta property="og:description" content="Compare the same windmill with the light and dark rotors swapped. Which would you print?">
+  <meta property="og:image" content="https://postmanpat-303.github.io/windcraft-plugin/vote/light-or-dark.png">
+  <meta property="og:image:alt" content="A light rotor out front in A, a dark rotor out front in B">
+  <meta property="og:type" content="video.other">
+  <link rel="canonical" href="https://postmanpat-303.github.io/windcraft-plugin/vote/">
+  <title>Light or dark? · WindCraft</title>
+  <link rel="stylesheet" href="vote.css">
+  <script defer src="vote.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="https://github.com/postmanpat-303/windcraft-plugin" aria-label="WindCraft on GitHub">
+      <svg width="35" height="35" viewBox="-20 -20 40 40" aria-hidden="true">
+        <defs><path id="petal" d="M-1 -5C-7 -9 -6 -16 0 -19C5 -16 6 -9 1 -5Z"/></defs>
+        <g fill="#ffc352"><use href="#petal"/><use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(270)"/></g>
+        <g fill="#eb852b"><use href="#petal" transform="rotate(45)"/><use href="#petal" transform="rotate(135)"/><use href="#petal" transform="rotate(225)"/><use href="#petal" transform="rotate(315)"/></g>
+        <circle r="5" fill="#103e3a"/><circle r="2.8" fill="#fff3cd"/>
+      </svg>WindCraft
+    </a>
+    <nav aria-label="WindCraft">
+      <a href="../garden/">Garden film</a>
+      <a href="../studio/#pair=tidal-rings">Studio <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <p class="eyebrow">From my garden <span aria-hidden="true">/</span> 15 seconds</p>
+      <h1>Did I get the colours<br><em>backwards?</em></h1>
+      <p>Both rotors printed beautifully. I put the pale one out front. Watch my garden test, then see what happens when I swap the colours in Studio.</p>
+    </div>
+    <figure>
+      <video id="film" width="1080" height="1920" controls muted loop playsinline preload="metadata" aria-label="WindCraft garden test and Studio colour comparison" aria-describedby="summary" src="light-or-dark.mp4">
+        <a href="light-or-dark.mp4">Open the 15-second MP4</a>
+      </video>
+      <figcaption>
+        <div class="jump" role="group" aria-label="Jump to a scene" hidden>
+          <button type="button" data-time="0">Garden</button>
+          <button type="button" data-time="3.42" aria-label="A, light in front">A</button>
+          <button type="button" data-time="6.42" aria-label="B, dark in front">B</button>
+          <button type="button" data-time="9.42">Side by side</button>
+        </div>
+        <div class="film-meta"><span>Silent · 0:15</span><a href="light-or-dark.mp4" download>Save MP4 ↓</a></div>
+      </figcaption>
+    </figure>
+    <div class="choice">
+      <a class="poster" href="light-or-dark.png" aria-label="Enlarge the comparison picture">
+        <img src="light-or-dark.png" width="1080" height="1350" alt="A has the light rotor in front. B has the dark rotor in front.">
+      </a>
+      <div class="action">
+        <p id="summary"><b>A</b> Light in front<br><b>B</b> Dark in front</p>
+        <h2>What catches your eye as they turn?</h2>
+        <a class="cta" href="https://workshop.solidcraft.io/plugin/mrgreen/windcraft?tab=comments">Vote in Comments <span aria-hidden="true">↗</span></a>
+        <p class="tip">Reply A or B on Workshop. Got another colour pair in mind? I’d love to hear it.</p>
+      </div>
+    </div>
+    <aside aria-labelledby="try">
+      <h2 id="try"><a href="../studio/#pair=tidal-rings">Try the swap in Studio <span aria-hidden="true">↗</span></a></h2>
+      <p>Choose <strong>Eclipse</strong>, the third colour pair, and press <strong>Play</strong>. Open <strong>Custom colours</strong> and use the swap arrows.</p>
+      <details>
+        <summary>What’s in the film?</summary>
+        <p>It starts with my 3D print turning in the garden. From 0:03, Studio shows the same 170 mm Tidal rings design in cream and navy, then navy and cream. At 0:09 the two versions spin side by side. The last shot shows the Peacock palette.</p>
+      </details>
+    </aside>
+  </main>
+  <footer>
+    <a href="../why-three/">Why three blades and 26 petals?</a>
+    <a href="https://github.com/postmanpat-303/windcraft-plugin/blob/main/VOTE.md">Film notes</a>
+  </footer>
+</body>
+</html>
