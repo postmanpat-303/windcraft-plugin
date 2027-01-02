@@ -184,7 +184,7 @@ Thank you to **BamBam Design** for the [Windmill collection](https://makerworld.
 
 **NASA Glenn** showed us how shape changes drag. **NASA Lewis** got us thinking about the wake reaching the rear blades. **MIT Lincoln Laboratory** inspired our loops. **Boston University’s Project LITE** helped explain the ripple.
 
-[Green power or green money?](https://github.com/postmanpat-303/windcraft-plugin/blob/main/CREDITS.md#green-power-or-green-money)
+[What makes a wind farm a good neighbour?](https://github.com/postmanpat-303/windcraft-plugin/blob/main/CREDITS.md#what-makes-a-wind-farm-a-good-neighbour)
 
 ---
 

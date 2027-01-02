@@ -72,9 +72,7 @@ Imagine following the tip of one turbine blade. It’s a long, narrow wing. As a
 
 My sunflower earns its keep when the kettle’s boiling. The 12 petals in front and 14 behind make [a third pattern out of the daylight between them](#boston-university).
 
-### Green power or green money?
-
-With a name like **mrgreen**, I should probably declare an interest. 😉
+### What makes a wind farm a good neighbour?
 
 **Why promote wind?** When a turbine supplies electricity that a gas plant would otherwise have generated, we burn less gas. That saves fuel and cuts emissions. Building the turbine takes materials and energy. The people living nearby also have a stake in the view, noise, wildlife and where the grid connection goes. [The benefits and local trade-offs](https://www.energy.gov/cmei/systems/advantages-and-challenges-wind-energy) vary by site.
 
@@ -88,7 +86,7 @@ Ireland’s [Renewable Electricity Support Scheme](https://assets.gov.ie/static/
 | €80 | Neither side pays a difference. |
 | €100 | The project returns €20 through the scheme for electricity customers. |
 
-These are round numbers to show the mechanism. The €80 is revenue before costs. Your electricity bill also covers other charges. **[Move the market price and watch the money change hands](https://postmanpat-303.github.io/windcraft-plugin/why-three/#money).**
+These are round numbers to show the mechanism. The €80 is revenue before costs. Your electricity bill also covers other charges. **[Try a different market price and see who pays the difference](https://postmanpat-303.github.io/windcraft-plugin/why-three/#neighbours).**
 
 There’s a separate local pot, too. [SEAI sets out the community contribution](https://www.seai.ie/grants/community-grants/community-benefit-funds) of €2 per MWh for supported projects. At 50,000 eligible MWh a year, that’s **€100,000** for the community.
 
