@@ -148,7 +148,9 @@ Codex earned my trust by sticking with the fiddly bits, from getting the petals 
 
 We can see a little further because the makers and researchers below shared what they learnt. Codex took the shoulder bit literally. 😊
 
-[![A maker stands on a friendly wooden giant’s shoulder. The giant wears BamBam Design’s open-petal sunflower on his hat. Little Codex points from the maker’s shoulder and says “Yep! I can see the gate!”](gallery/shoulders-of-giants.png) **BamBam Design’s original Sunflower Windmill**](https://makerworld.com/en/models/425419-sunflower-windmill-customizable-system)
+![Codex points at the garden windmills. “They’re all spinning!” Then “Die spinnen doch alle!” The wooden giant, BamBam Design, winks. Codex looks startled, catches on and bursts out laughing.](gallery/shoulders-of-giants.webp)
+
+[**BamBam Design’s original Sunflower Windmill**](https://makerworld.com/en/models/425419-sunflower-windmill-customizable-system)
 
 [BamBam Design’s original windmills](https://github.com/postmanpat-303/windcraft-plugin/blob/main/CREDITS.md#bambam-design-where-windcraft-started)
 

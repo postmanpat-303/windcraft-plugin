@@ -16,6 +16,8 @@ Codex earned my trust by sticking with the fiddly bits, from getting the petals 
 
 ## BamBam Design: where WindCraft started
 
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="gallery/shoulders-of-giants.png"><img src="gallery/shoulders-of-giants.webp" alt="Codex points at the garden windmills. “They’re all spinning!” Then “Die spinnen doch alle!” The wooden giant, BamBam Design, winks. Codex looks startled, catches on and bursts out laughing."></picture>
+
 [**BamBam Design**](https://makerworld.com/en/@BamBamDesign) shared the [Sunflower Windmill](https://makerworld.com/en/models/425419-sunflower-windmill-customizable-system), which got us thinking about mixing and matching two flower rotors and watching the patterns between them. The original designs are available in BamBam’s [Windmill collection](https://makerworld.com/en/collections/1329083-windmill).
 
 - [Sunflower Windmill](https://makerworld.com/en/models/425419-sunflower-windmill-customizable-system): the open-petal design that inspired WindCraft.
