@@ -148,7 +148,7 @@ Codex earned my trust by sticking with the fiddly bits, from getting the petals 
 
 We can see a little further because the makers and researchers below shared what they learnt. Codex took the shoulder bit literally. 😊
 
-![Codex points at the garden windmills. “They’re all spinning!” Then “Die spinnen doch alle!” The wooden giant, BamBam Design, winks. Codex looks startled, catches on and bursts out laughing.](gallery/shoulders-of-giants.webp)
+![Five garden windmills spin along with the sunflower on BamBam’s hat. Codex says “They’re all spinning!” then “Die spinnen doch alle!” BamBam winks. Codex looks startled, catches on and bursts out laughing.](gallery/shoulders-of-giants.webp)
 
 [**BamBam Design’s original Sunflower Windmill**](https://makerworld.com/en/models/425419-sunflower-windmill-customizable-system)
 
