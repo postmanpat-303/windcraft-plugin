@@ -56,7 +56,7 @@ Put your house number on a little shield. Make a sunflower in a friend’s favou
 
 Choose one rotor or two. Mix **nine blade patterns**, from petals and open loops to spirals and webs. Change the blade count or shrink the front wheel to let more of the back one show.
 
-![Tidal rings, Loop dance and Golden hive show how the blade pattern and colours change the moving design.](gallery/rings-loops-hive.webp)
+![Six WindCraft designs spin in turn. Tidal rings, Loop dance, Golden hive, Ember web, Frost lace and Fan duet.](gallery/six-rotors.webp)
 
 Make it **120 to 240 mm across**. Fit it to a round pole, use a stake or post clamp, or leave off the mount for a bracket of your own.
 
@@ -163,6 +163,10 @@ Thank you to **BamBam Design** for the [Windmill collection](https://makerworld.
 ### The science behind the spin
 
 **Why three blades on a wind turbine and 26 petals on my sunflower?**
+
+![A white wind turbine turns three blades together. Beside it, Sun Garden’s 12 yellow petals turn anticlockwise while the 14 orange ones turn clockwise.](gallery/three-and-26.webp)
+
+*Yellow turns anticlockwise. Orange turns clockwise. Sizes and speeds are illustrative.*
 
 Each turbine blade works like a wing. Lift turns the rotor, which drives a generator. Three blades run smoothly. A fourth costs more, sweeps the same circle and adds little power.
 

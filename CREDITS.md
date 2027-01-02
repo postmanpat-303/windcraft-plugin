@@ -52,6 +52,10 @@ WindCraft is our own independent design, inspired by what other makers have shar
 
 ## Why three blades?
 
+![A commercial wind turbine with one three-blade rotor and the two independently turning rows of 12 and 14 petals on WindCraft’s Sun Garden.](gallery/three-and-26.webp)
+
+*WindCraft animation · The sunflower uses the 180 mm Sun Garden model. The two designs are shown at different scales and the speeds are illustrative.*
+
 Wind farm blades are long, slim wings. Air flowing over them produces lift. Part of that force pulls the blades round and the rotor drives a generator. The [U.S. Department of Energy’s guide to wind turbines](https://www.energy.gov/cmei/systems/how-do-wind-turbines-work) explains how the motion becomes electricity.
 
 Two blades can do the job. Three, spaced 120° apart, give a smoother ride as the turbine turns to face the wind. A fourth blade of the same length adds weight and cost without sweeping a bigger circle. [TÜV NORD’s explanation of blade count](https://www.tuev-nord.de/en/knowledge/explore/why-do-wind-turbines-have-only-three-blades/) helped us understand why the extra power rarely justifies it.
