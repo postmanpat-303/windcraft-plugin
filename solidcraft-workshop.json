@@ -40,6 +40,14 @@
       "role": "image"
     },
     {
+      "path": "gallery/light-or-dark.webp",
+      "role": "image"
+    },
+    {
+      "path": "gallery/light-or-dark.png",
+      "role": "image"
+    },
+    {
       "path": "gallery/windcraft-after-dark.webp",
       "role": "image"
     },
@@ -61,14 +69,6 @@
     },
     {
       "path": "gallery/guide-steel.webp",
-      "role": "image"
-    },
-    {
-      "path": "gallery/guide-mount.webp",
-      "role": "image"
-    },
-    {
-      "path": "gallery/community-vanes.png",
       "role": "image"
     },
     {

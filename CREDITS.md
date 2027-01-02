@@ -54,15 +54,45 @@ WindCraft is our own independent design, inspired by what other makers have shar
 
 ## Why three blades?
 
-![A commercial wind turbine with one three-blade rotor and the two independently turning rows of 12 and 14 petals on WindCraft’s Sun Garden.](gallery/three-and-26.webp)
+I gave my sunflower 26 petals. The people selling electricity seem happy with three blades. What do they know that I don’t? 😄
 
-*WindCraft animation · The sunflower uses the 180 mm Sun Garden model. The two designs are shown at different scales and the speeds are illustrative.*
+[![One three-blade turbine beside WindCraft’s Sun Garden. Twelve yellow petals turn one way and fourteen orange ones turn the other.](gallery/three-and-26.webp)](https://postmanpat-303.github.io/windcraft-plugin/why-three/)
 
-Wind farm blades are long, slim wings. Air flowing over them produces lift. Part of that force pulls the blades round and the rotor drives a generator. The [U.S. Department of Energy’s guide to wind turbines](https://www.energy.gov/cmei/systems/how-do-wind-turbines-work) explains how the motion becomes electricity.
+*The windmill is the 180 mm Sun Garden. The scales and speeds are illustrative.*
 
-Two blades can do the job. Three, spaced 120° apart, give a smoother ride as the turbine turns to face the wind. A fourth blade of the same length adds weight and cost without sweeping a bigger circle. [TÜV NORD’s explanation of blade count](https://www.tuev-nord.de/en/knowledge/explore/why-do-wind-turbines-have-only-three-blades/) helped us understand why the extra power rarely justifies it.
+**[Try a fourth blade, then make the blades longer](https://postmanpat-303.github.io/windcraft-plugin/why-three/)**
 
-My sunflower has a different job. Its 12 front petals and 14 rear petals make [a third pattern out of the daylight between them](#boston-university).
+### What gets it moving?
+
+Imagine following the tip of one turbine blade. It’s a long, narrow wing. As air flows past, the blade generates lift. Part of that force pulls it round the hub. The spinning shaft drives a generator, either directly or through gears. The [U.S. Department of Energy illustrates how that motion becomes electricity](https://www.energy.gov/cmei/systems/how-do-wind-turbines-work).
+
+**Why stop at three?** Two can work. With two, one blade reaches the top just as the other passes the tower, where the airflow can be quite different. Three blades spaced 120° apart spread the load more evenly as they turn. A fourth adds weight and cost. On a typical large turbine, the extra electricity rarely pays for it. [TÜV NORD explains the trade-off](https://www.tuev-nord.de/en/knowledge/explore/why-do-wind-turbines-have-only-three-blades/).
+
+**Here’s the bit that surprised me.** Draw a circle with the blade tips. A 50 m radius gives about **7,854 m²** of sky, with three blades or four. Stretch the radius to 55 m and the circle grows to **9,503 m²**. That’s 21% more area for 10% more reach. How much electricity you get still depends on the wind, the blade design and the generator.
+
+My sunflower earns its keep when the kettle’s boiling. The 12 petals in front and 14 behind make [a third pattern out of the daylight between them](#boston-university).
+
+### Green power or green money?
+
+With a name like **mrgreen**, I should probably declare an interest. 😉
+
+**Why promote wind?** When a turbine supplies electricity that a gas plant would otherwise have generated, we burn less gas. That saves fuel and cuts emissions. Building the turbine takes materials and energy. The people living nearby also have a stake in the view, noise, wildlife and where the grid connection goes. [The benefits and local trade-offs](https://www.energy.gov/cmei/systems/advantages-and-challenges-wind-energy) vary by site.
+
+**Who gets paid?** The owner sells the electricity and has to cover construction, financing and upkeep before making a profit. A farmer may [earn rent for hosting a turbine](https://www.energy.gov/cmei/systems/windexchange/land-based-economic-development-guide). The neighbour across the hedge can have much the same view. What’s in it for them?
+
+Ireland’s [Renewable Electricity Support Scheme](https://assets.gov.ie/static/documents/irelands-integrated-national-energy-and-climate-plan-2021-2030.pdf#page=172) gives one answer. A qualifying project agrees a price through an auction. The support works both ways. Imagine **one megawatt-hour** of eligible electricity at an agreed **€80**.
+
+| Market reference price | Who pays the difference? |
+| --- | --- |
+| €60 | The consumer-funded scheme pays the project €20. |
+| €80 | Neither side pays a difference. |
+| €100 | The project returns €20 through the scheme for electricity customers. |
+
+These are round numbers to show the mechanism. The €80 is revenue before costs. Your electricity bill also covers other charges. **[Move the market price and watch the money change hands](https://postmanpat-303.github.io/windcraft-plugin/why-three/#money).**
+
+There’s a separate local pot, too. [SEAI sets out the community contribution](https://www.seai.ie/grants/community-grants/community-benefit-funds) of €2 per MWh for supported projects. At 50,000 eligible MWh a year, that’s **€100,000** for the community.
+
+**[If those turbines were outside your kitchen window, what would make it a fair deal for your community?](https://workshop.solidcraft.io/plugin/mrgreen/windcraft?tab=comments)**
 
 ## What NASA taught us about wind
 

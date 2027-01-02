@@ -10,6 +10,19 @@ Design a printable windmill with one rotor or two layers that turn in opposite d
 
 *AI-generated cover illustration. The garden clip shows a real print. The design previews use WindCraft’s 3D geometry.*
 
+## Did I get the colours backwards?
+
+I printed the light rotor out front. Watch my garden test, then see what happens when I swap the colours in Studio.
+
+<p align="center">
+  <a href="https://postmanpat-303.github.io/windcraft-plugin/vote/"><img src="gallery/light-or-dark.webp" alt="Garden test and animated comparison of light and dark front rotors" width="324"></a><br>
+  <a href="https://workshop.solidcraft.io/plugin/mrgreen/windcraft?tab=comments"><img src="gallery/light-or-dark.png" alt="Which would you print? A has the light rotor in front. B has the dark one in front." width="324"></a>
+</p>
+
+**[Vote A or B in Workshop Comments](https://workshop.solidcraft.io/plugin/mrgreen/windcraft?tab=comments)** · [Play the 15-second film](https://postmanpat-303.github.io/windcraft-plugin/vote/) · [Try both colours](VOTE.md)
+
+What catches your eye as they turn?
+
 ## WindCraft after dark
 
 Watch the spaces between the blades as the wind picks up. Select the picture to pause, slow down or watch full screen.
@@ -20,6 +33,8 @@ Watch the spaces between the blades as the wind picks up. Select the picture to 
 </p>
 
 ## Start without a bolt
+
+[**Why three blades on a turbine and 26 petals on a sunflower?**](CREDITS.md#why-three-blades) · [Try the blade experiment](https://postmanpat-303.github.io/windcraft-plugin/why-three/)
 
 The **double sunflower** has a 12-petal front rotor and a 14-petal rear rotor. Watch the gaps between them as they pass. The travelling pattern appears even though each flower turns at a steady speed.
 

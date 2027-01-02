@@ -22,31 +22,37 @@ In **Sun garden**, twelve yellow petals turn one way and fourteen orange ones tu
 
 ## From the drawing board to the flowerbed
 
-The first petals were too thick. I liked the idea of printing a sunflower. Picking support material out from under every petal was less appealing. So I redesigned the rotors to sit flat on the print bed, with the blades rising from a thin base.
+The first petals were too thick. I didn’t fancy picking supports out of every petal, so I redesigned the rotors to print flat with the blades rising from a thin base.
 
-Next came a question you might ask yourself halfway through a build. **Have I actually got a 100 mm bolt?** Now you can print the axle too. For the simplest sunflower, the only thing you need to add is a pole.
+Then I wondered, **have I actually got a 100 mm bolt?** Now you can print the axle too. For the simplest sunflower, the only thing you need to add is a pole.
+
+## Did I get the colours backwards?
+
+Both rotors printed beautifully. I put the pale one out front. Watch my garden test, then compare both colour orders in Studio.
+
+[![Garden test, then A and B in Studio.](gallery/light-or-dark.webp) **▶ Play with controls · 0:15**](https://github.com/postmanpat-303/windcraft-plugin/blob/main/VOTE.md)
+
+[![A · Light in front. B · Dark in front.](gallery/light-or-dark.png) **Vote A or B in Comments**](https://workshop.solidcraft.io/plugin/mrgreen/windcraft?tab=comments)
+
+What catches your eye as they turn?
 
 ### WindCraft after dark
 
-This is a real print in my garden. For this test I swapped the petals for wavy blades, with a pale rotor in front and a dark one behind. At **0:21**, watch the little green tail swing the windmill round to catch the breeze.
+At **0:21**, watch the little green tail swing my windmill round to catch the breeze.
 
-[![WindCraft after dark. Watch the real printed windmill turn in the garden.](gallery/windcraft-after-dark.webp) **▶ Watch with playback controls · 0:38**](https://github.com/postmanpat-303/windcraft-plugin/blob/main/GARDEN.md)
-
-Select **Play the video** on GitHub to pause, slow down or watch full screen.
-
-Both rotors printed beautifully! Next time I’ll put the darker one in front to see if the ripple stands out more.
+[![The full garden test.](gallery/windcraft-after-dark.webp) **▶ Watch with playback controls · 0:38**](https://github.com/postmanpat-303/windcraft-plugin/blob/main/GARDEN.md)
 
 **Fancy making one?** [Follow the sunflower guide and see what you’ll need](https://github.com/postmanpat-303/windcraft-plugin/blob/main/ASSEMBLY.md) or [browse 15 moving designs](https://github.com/postmanpat-303/windcraft-plugin/tree/main/gallery).
 
 ## How a leaf became a shamrock
 
-The leaf at the back is the **tail vane**. Its job is to turn the windmill into the breeze. But who says it has to be a leaf?
+The **tail vane** turns the windmill into the breeze. Who says it has to be a leaf?
 
 - **WindCraft 2.5** brought community vanes. First a smiley and a shamrock. Then, inevitably, the Fart Tail.
 - **2.6** lets you draw a vane in SolidCraft, add leaf veins and share your design on Workshop.
 - **2.7** brings your colours along too. Pick a colour for each rotor in your browser with **WindCraft Studio**. Copy one code to bring them both into SolidCraft.
 
-![Acid Smiley, Shamrock and Fart Tail by mrgreen, alongside a custom WIND shield. Each tail uses the same two key slots.](gallery/community-vanes.png)
+![Acid Smiley, Shamrock and Fart Tail by mrgreen, alongside a custom WIND shield. Each tail uses the same two key slots.](https://workshop.solidcraft.io/api/files/c6af8a2a-07e4-4aa3-9210-3b66e43c1328)
 
 [**Browse community vanes**](https://workshop.solidcraft.io/search?q=windcraft-vane&kind=model&sort=new) · [Get six editable examples](https://github.com/postmanpat-303/windcraft-plugin/tree/main/examples/vanes)
 
@@ -78,7 +84,7 @@ Try it in [WindCraft Studio](https://github.com/postmanpat-303/windcraft-plugin#
 
 ## Pick your assembly guide
 
-Choose **A**, **B** or **C** for your axle, then finish with **D**. Select a picture and choose **Open player** to pause at any step, rotate the model or see inside.
+Choose **A**, **B** or **C** for your axle, then finish with **D**. Open the player to pause, rotate the model or see inside.
 
 ### A · Printed axle, no bearings
 
@@ -100,7 +106,7 @@ Use a partly threaded bolt, an M8 washer and a nylon locknut. Turn on **Use 608 
 
 ### D · Tail, swivel and pole for all three builds
 
-[![Tail, swivel and pole · All three builds · animated cutaway preview](gallery/guide-mount.webp) **3D guide D · 11 steps**](https://github.com/postmanpat-303/windcraft-plugin/blob/main/docs/assembly/mount.md) · [Download MP4](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.7.0/tail-and-pole.mp4)
+[![Tail, swivel and pole · All three builds · animated cutaway preview](https://workshop.solidcraft.io/api/files/3f7f322e-f7fa-4cbc-8cba-b3c6b3559c10) **3D guide D · 11 steps**](https://github.com/postmanpat-303/windcraft-plugin/blob/main/docs/assembly/mount.md) · [Download MP4](https://github.com/postmanpat-303/windcraft-plugin/releases/download/v2.7.0/tail-and-pole.mp4)
 
 Finish with the yoke, tail keys and swivel. Check that the windmill turns freely on the pole.
 
@@ -132,7 +138,7 @@ You can also [share by hand](https://github.com/postmanpat-303/windcraft-plugin/
 
 **Where did yours end up?** Share a photo in **Builds**. I’d love to see what you put by the gate.
 
-*The cover and the garden giant are AI illustrations. WindCraft after dark is real garden footage. The animations illustrate the designs, assembly steps and science.*
+*The cover and the garden giant are AI illustrations. WindCraft after dark is real garden footage. The colour comparison uses Studio previews.*
 
 ## Inspiration and credits
 
@@ -164,15 +170,13 @@ Thank you to **BamBam Design** for the [Windmill collection](https://makerworld.
 
 ### The science behind the spin
 
-**Why three blades on a wind turbine and 26 petals on my sunflower?**
+[**Why three blades on a wind turbine and 26 petals on my sunflower?**](https://github.com/postmanpat-303/windcraft-plugin/blob/main/CREDITS.md#why-three-blades)
 
-![A white wind turbine turns three blades together. Beside it, Sun Garden’s 12 yellow petals turn anticlockwise while the 14 orange ones turn clockwise.](gallery/three-and-26.webp)
+[![Three turbine blades beside 12 yellow and 14 orange petals turning in opposite directions.](gallery/three-and-26.webp)](https://github.com/postmanpat-303/windcraft-plugin/blob/main/CREDITS.md#why-three-blades)
 
-*Yellow turns anticlockwise. Orange turns clockwise. Sizes and speeds are illustrative.*
+*Sizes and speeds are illustrative.*
 
-Each turbine blade works like a wing. Lift turns the rotor, which drives a generator. Three blades run smoothly. A fourth costs more, sweeps the same circle and adds little power.
-
-**In my garden, I’m after a light show.** The breeze gives each tilted petal a sideways push. I tilted 12 one way and 14 the other so the two flowers spin in opposite directions. As successive gaps line up, a ripple of daylight races ahead of the petals. That’s the **moiré effect**.
+**In my garden, I’m after a light show.** I tilted the two rows of petals opposite ways. As the gaps line up, a ripple of daylight races ahead of the petals. That’s the **moiré effect**.
 
 | [![NASA Glenn · Tom Benson and team. A flat plate leaves a wider wake than a streamlined shape.](gallery/spin-drag.webp)](https://github.com/postmanpat-303/windcraft-plugin/blob/main/CREDITS.md#nasa-glenn) | [![NASA Lewis · James H. Dittmar. The rear propeller meets the wake of the front one in the F7–A7 spacing study.](gallery/spin-wake.webp)](https://github.com/postmanpat-303/windcraft-plugin/blob/main/CREDITS.md#nasa-lewis) |
 | :---: | :---: |
@@ -180,7 +184,7 @@ Each turbine blade works like a wing. Lift turns the rotor, which drives a gener
 
 **NASA Glenn** showed us how shape changes drag. **NASA Lewis** got us thinking about the wake reaching the rear blades. **MIT Lincoln Laboratory** inspired our loops. **Boston University’s Project LITE** helped explain the ripple.
 
-[WindCraft research notes and original studies](https://github.com/postmanpat-303/windcraft-plugin/blob/main/CREDITS.md#why-three-blades)
+[Green power or green money?](https://github.com/postmanpat-303/windcraft-plugin/blob/main/CREDITS.md#green-power-or-green-money)
 
 ---
 
